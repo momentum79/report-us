@@ -1,240 +1,236 @@
 {
-    "avg_sco": -3.7,
+    "avg_sco": -6.9,
     "total_cnt": 151,
     "valid_cnt": 150,
     "atr_excl_cnt": 0,
-    "sco_pos": 34,
-    "sco_neg": 116,
-    "sco_strong": 8,
-    "sco_zone_neg": 116,
-    "sco_zone_weak": 20,
-    "sco_zone_mid": 6,
-    "sco_zone_strong": 8,
-    "strong_count": 8,
-    "top3_avg_sco": 15.0,
-    "top3_avg_pos": 1.33,
-    "kospi_trend": "-",
+    "sco_pos": 25,
+    "sco_neg": 125,
+    "sco_strong": 3,
+    "sco_zone_neg": 125,
+    "sco_zone_weak": 19,
+    "sco_zone_mid": 3,
+    "sco_zone_strong": 3,
+    "strong_count": 3,
+    "top3_avg_sco": 14.17,
+    "top3_avg_pos": 1.0,
+    "kospi_trend": "PURPLE",
     "kosdaq_trend": "-",
     "sp500_trend": "RED",
     "nasdaq_trend": "RED",
     "euro_trend": "-",
     "india_trend": "-",
     "nikkei_trend": "-",
-    "kospi_mult": 0.2,
+    "kospi_mult": 0.1,
     "nasdaq_mult": 0.0,
-    "invest_pct": 33.4,
-    "invest_amount_total": 33371132,
+    "invest_pct": 21.7,
+    "invest_amount_total": 21749359,
     "internal_weights": [
-        36.0825,
-        29.3814,
-        25.7732,
-        8.7629
+        43.734,
+        30.6905,
+        25.5754
     ],
-    "n_holdings": 4,
+    "n_holdings": 3,
     "holdings_tickers": [
-        "CME",
+        "053800",
         "136540",
-        "ICE",
-        "PTC"
+        "328130"
     ],
     "final_ratios": {
-        "CME": 8.66,
-        "136540": 17.63,
-        "ICE": 5.15,
-        "PTC": 1.93
+        "053800": 10.5,
+        "136540": 6.14,
+        "328130": 5.12
     },
     "top3_tickers": [
-        "CME",
+        "053800",
         "136540",
-        "ICE"
+        "328130"
     ],
     "allocation_map_used": [
-        35,
+        45,
         30,
-        25,
-        10
+        25
     ],
-    "ai_core_score": 4.7,
-    "ai_core_dedup_score": 1.88,
-    "ai_core_gap": 2.82,
+    "ai_core_score": 1.49,
+    "ai_core_dedup_score": -0.78,
+    "ai_core_gap": 2.27,
     "ai_core_state": "AI Weak",
     "ai_breadth_state": "Negative",
     "ai_breadth_strong": 0,
-    "ai_breadth_mid": 0,
-    "ai_breadth_weak": 15,
-    "ai_breadth_negative": 19,
+    "ai_breadth_mid": 2,
+    "ai_breadth_weak": 3,
+    "ai_breadth_negative": 29,
     "ai_duplicate_impact": {
-        "total_entries": 49,
-        "unique_ticker_count": 39,
-        "duplicate_ratio": 0.2041,
-        "duplicate_level": "보통",
-        "top_contributor": "018260",
+        "total_entries": 50,
+        "unique_ticker_count": 43,
+        "duplicate_ratio": 0.14,
+        "duplicate_level": "낮음",
+        "top_contributor": "053800",
         "top_contributor_count": 2,
         "top_contributors": [
             {
-                "ticker": "018260",
-                "count": 2,
-                "Signal_sco": 11.0
-            },
-            {
-                "ticker": "042510",
-                "count": 2,
-                "Signal_sco": 1.0
-            },
-            {
                 "ticker": "053800",
                 "count": 2,
-                "Signal_sco": 9.5
-            },
-            {
-                "ticker": "064400",
-                "count": 2,
-                "Signal_sco": 6.0
+                "Signal_sco": 16.0
             },
             {
                 "ticker": "136540",
                 "count": 2,
-                "Signal_sco": 15.0
+                "Signal_sco": 13.5
+            },
+            {
+                "ticker": "277810",
+                "count": 2,
+                "Signal_sco": 9.75
+            },
+            {
+                "ticker": "454910",
+                "count": 2,
+                "Signal_sco": -2.75
+            },
+            {
+                "ticker": "469070",
+                "count": 2,
+                "Signal_sco": 1.5
             }
         ]
     },
     "top_ai_baskets": [
         {
-            "basket": "AI_FINTECH_TRADING",
-            "basket_name_kr": "AI_핀테크",
-            "score": 7.29,
-            "valid_count": 5
+            "basket": "AI_CYBER_SECURITY",
+            "basket_name_kr": "AI_사이버보안",
+            "score": 9.54,
+            "valid_count": 12
         },
         {
             "basket": "AI_DATA_IDENTITY_SECURITY",
             "basket_name_kr": "AI_데이터보안",
-            "score": 7.25,
+            "score": 9.29,
             "valid_count": 9
         },
         {
-            "basket": "AI_DIGITAL_TWIN_SIMULATION",
-            "basket_name_kr": "AI_디지털트윈",
-            "score": 6.33,
-            "valid_count": 5
+            "basket": "AI_ROBOT_COMPONENT",
+            "basket_name_kr": "AI_로봇부품",
+            "score": 5.26,
+            "valid_count": 8
         },
         {
-            "basket": "AI_CYBER_SECURITY",
-            "basket_name_kr": "AI_사이버보안",
-            "score": 5.67,
-            "valid_count": 12
+            "basket": "AI_HEALTHCARE_BIO",
+            "basket_name_kr": "AI_헬스케어바이오",
+            "score": 3.78,
+            "valid_count": 10
         },
         {
-            "basket": "AI_DATA_PIPELINE_DATABASE",
-            "basket_name_kr": "AI_데이터플랫폼",
-            "score": 5.47,
+            "basket": "AI_HUMANOID_ROBOT",
+            "basket_name_kr": "AI_휴머노이드",
+            "score": 2.02,
             "valid_count": 7
         }
     ],
     "top_ai_tickers": [
         {
-            "ticker": "CME",
-            "name": "CME",
+            "ticker": "053800",
+            "name": "안랩",
             "Signal_sco": 16.0,
-            "return_3m": 16.69,
-            "Final_score": 0.9918,
+            "return_3m": 194.92,
+            "Final_score": 1.0,
             "baskets": [
-                "AI_FINTECH_TRADING"
+                "AI_CYBER_SECURITY",
+                "AI_DATA_IDENTITY_SECURITY"
             ]
         },
         {
             "ticker": "136540",
             "name": "윈스",
-            "Signal_sco": 15.0,
-            "return_3m": 14.91,
-            "Final_score": 0.975,
+            "Signal_sco": 13.5,
+            "return_3m": 23.11,
+            "Final_score": 0.9509,
             "baskets": [
                 "AI_CYBER_SECURITY",
                 "AI_DATA_IDENTITY_SECURITY"
+            ]
+        },
+        {
+            "ticker": "328130",
+            "name": "루닛",
+            "Signal_sco": 13.0,
+            "return_3m": 95.05,
+            "Final_score": 0.9411,
+            "baskets": [
+                "AI_HEALTHCARE_BIO"
+            ]
+        },
+        {
+            "ticker": "277810",
+            "name": "레인보우로보틱스",
+            "Signal_sco": 9.75,
+            "return_3m": 14.66,
+            "Final_score": 0.8615,
+            "baskets": [
+                "AI_HUMANOID_ROBOT",
+                "AI_ROBOT_COMPONENT"
+            ]
+        },
+        {
+            "ticker": "389500",
+            "name": "에스비비테크",
+            "Signal_sco": 7.5,
+            "return_3m": 1.05,
+            "Final_score": 0.7859,
+            "baskets": [
+                "AI_ROBOT_COMPONENT"
             ]
         },
         {
             "ticker": "ICE",
             "name": "ICE",
-            "Signal_sco": 14.0,
-            "return_3m": 10.94,
-            "Final_score": 0.9464,
+            "Signal_sco": 6.0,
+            "return_3m": 11.78,
+            "Final_score": 0.7798,
             "baskets": [
                 "AI_FINTECH_TRADING"
             ]
         },
         {
-            "ticker": "007810",
-            "name": "코리아써키트",
-            "Signal_sco": 12.75,
-            "return_3m": 34.1,
-            "Final_score": 0.9362,
+            "ticker": "PTC",
+            "name": "PTC",
+            "Signal_sco": 8.5,
+            "return_3m": 28.26,
+            "Final_score": 0.7755,
             "baskets": [
-                "AI_ADV_PACKAGING_SUBSTRATE"
+                "AI_DIGITAL_TWIN_SIMULATION"
+            ]
+        },
+        {
+            "ticker": "058610",
+            "name": "에스피지",
+            "Signal_sco": 7.0,
+            "return_3m": -0.21,
+            "Final_score": 0.7732,
+            "baskets": [
+                "AI_ROBOT_COMPONENT"
             ]
         },
         {
             "ticker": "AAPL",
             "name": "AAPL",
-            "Signal_sco": 15.0,
-            "return_3m": 14.13,
-            "Final_score": 0.9291,
+            "Signal_sco": 8.0,
+            "return_3m": 9.45,
+            "Final_score": 0.7546,
             "baskets": [
                 "AI_EDGE_DEVICE_ONDEVICE"
             ]
         },
         {
-            "ticker": "PTC",
-            "name": "PTC",
-            "Signal_sco": 14.0,
-            "return_3m": 26.96,
-            "Final_score": 0.9077,
+            "ticker": "CME",
+            "name": "CME",
+            "Signal_sco": 5.75,
+            "return_3m": 9.34,
+            "Final_score": 0.7244,
             "baskets": [
-                "AI_DIGITAL_TWIN_SIMULATION"
-            ]
-        },
-        {
-            "ticker": "053800",
-            "name": "안랩",
-            "Signal_sco": 9.5,
-            "return_3m": 84.44,
-            "Final_score": 0.8723,
-            "baskets": [
-                "AI_CYBER_SECURITY",
-                "AI_DATA_IDENTITY_SECURITY"
-            ]
-        },
-        {
-            "ticker": "ADSK",
-            "name": "ADSK",
-            "Signal_sco": 10.5,
-            "return_3m": 4.61,
-            "Final_score": 0.8614,
-            "baskets": [
-                "AI_DIGITAL_TWIN_SIMULATION"
-            ]
-        },
-        {
-            "ticker": "018260",
-            "name": "삼성에스디에스",
-            "Signal_sco": 11.0,
-            "return_3m": -0.44,
-            "Final_score": 0.8582,
-            "baskets": [
-                "AI_DATA_PIPELINE_DATABASE",
-                "AI_SOFTWARE_PLATFORM"
-            ]
-        },
-        {
-            "ticker": "TTD",
-            "name": "TTD",
-            "Signal_sco": 9.0,
-            "return_3m": 12.52,
-            "Final_score": 0.8523,
-            "baskets": [
-                "AI_CONTENT_ADS_MEDIA"
+                "AI_FINTECH_TRADING"
             ]
         }
     ],
     "ai_basket_count": 34,
-    "update_time": "2026-11-17 07:04:12"
+    "update_time": "2026-11-27 19:09:00"
 }
