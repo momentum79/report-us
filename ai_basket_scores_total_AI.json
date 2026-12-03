@@ -1,49 +1,49 @@
 {
-  "update_time": "2026-12-02 07:56:45",
-  "ai_core_score": 6.21,
-  "ai_core_raw_score": 6.21,
-  "ai_core_dedup_score": 4.17,
-  "ai_core_gap": 2.04,
-  "ai_core_state": "AI Weak",
+  "update_time": "2026-12-03 22:18:36",
+  "ai_core_score": 8.21,
+  "ai_core_raw_score": 8.21,
+  "ai_core_dedup_score": 6.54,
+  "ai_core_gap": 1.67,
+  "ai_core_state": "AI Constructive",
   "ai_breadth_state": "Negative",
   "basket_count": 34,
   "valid_basket_count": 34,
   "ai_breadth_strong": 2,
-  "ai_breadth_mid": 2,
-  "ai_breadth_weak": 8,
-  "ai_breadth_negative": 22,
+  "ai_breadth_mid": 3,
+  "ai_breadth_weak": 15,
+  "ai_breadth_negative": 14,
   "duplicate_impact": {
     "total_entries": 50,
-    "unique_ticker_count": 43,
-    "duplicate_ratio": 0.14,
-    "duplicate_level": "낮음",
-    "top_contributor": "042510",
+    "unique_ticker_count": 39,
+    "duplicate_ratio": 0.22,
+    "duplicate_level": "보통",
+    "top_contributor": "018260",
     "top_contributor_count": 2,
     "top_contributors": [
       {
+        "ticker": "018260",
+        "count": 2,
+        "Signal_sco": 2.5
+      },
+      {
         "ticker": "042510",
         "count": 2,
-        "Signal_sco": 12.5
+        "Signal_sco": 15.0
       },
       {
         "ticker": "053800",
         "count": 2,
-        "Signal_sco": 16.0
+        "Signal_sco": 14.0
+      },
+      {
+        "ticker": "064400",
+        "count": 2,
+        "Signal_sco": 6.75
       },
       {
         "ticker": "136540",
         "count": 2,
-        "Signal_sco": 15.5
-      },
-      {
-        "ticker": "277810",
-        "count": 2,
-        "Signal_sco": 11.0
-      },
-      {
-        "ticker": "454910",
-        "count": 2,
-        "Signal_sco": 2.25
+        "Signal_sco": 15.0
       }
     ]
   },
@@ -51,40 +51,40 @@
     {
       "basket": "AI_CYBER_SECURITY",
       "basket_name_kr": "AI_사이버보안",
-      "score": 13.21,
+      "score": 13.85,
       "valid_count": 12
     },
     {
       "basket": "AI_DATA_IDENTITY_SECURITY",
       "basket_name_kr": "AI_데이터보안",
-      "score": 13.07,
+      "score": 13.78,
       "valid_count": 9
-    },
-    {
-      "basket": "AI_HEALTHCARE_BIO",
-      "basket_name_kr": "AI_헬스케어바이오",
-      "score": 9.08,
-      "valid_count": 10
     },
     {
       "basket": "AI_ROBOT_COMPONENT",
       "basket_name_kr": "AI_로봇부품",
-      "score": 8.31,
+      "score": 9.93,
       "valid_count": 8
+    },
+    {
+      "basket": "AI_HEALTHCARE_BIO",
+      "basket_name_kr": "AI_헬스케어바이오",
+      "score": 9.65,
+      "valid_count": 10
     },
     {
       "basket": "AI_HUMANOID_ROBOT",
       "basket_name_kr": "AI_휴머노이드",
-      "score": 5.96,
+      "score": 8.47,
       "valid_count": 7
     }
   ],
   "top_ai_tickers": [
     {
-      "ticker": "053800",
-      "name": "안랩",
-      "Signal_sco": 16.0,
-      "return_3m": 218.07,
+      "ticker": "042510",
+      "name": "라온시큐어",
+      "Signal_sco": 15.0,
+      "return_3m": 129.24,
       "Final_score": 1.0,
       "baskets": [
         "AI_CYBER_SECURITY",
@@ -92,32 +92,33 @@
       ]
     },
     {
-      "ticker": "042510",
-      "name": "라온시큐어",
-      "Signal_sco": 12.5,
-      "return_3m": 147.4,
-      "Final_score": 0.9267,
+      "ticker": "053800",
+      "name": "안랩",
+      "Signal_sco": 14.0,
+      "return_3m": 199.83,
+      "Final_score": 0.9782,
       "baskets": [
         "AI_CYBER_SECURITY",
         "AI_DATA_IDENTITY_SECURITY"
       ]
     },
     {
-      "ticker": "328130",
-      "name": "루닛",
-      "Signal_sco": 15.0,
-      "return_3m": 100.81,
-      "Final_score": 0.8978,
+      "ticker": "203650",
+      "name": "드림시큐리티",
+      "Signal_sco": 12.0,
+      "return_3m": 77.78,
+      "Final_score": 0.9347,
       "baskets": [
-        "AI_HEALTHCARE_BIO"
+        "AI_CYBER_SECURITY",
+        "AI_DATA_IDENTITY_SECURITY"
       ]
     },
     {
       "ticker": "277810",
       "name": "레인보우로보틱스",
-      "Signal_sco": 11.0,
-      "return_3m": 34.94,
-      "Final_score": 0.8909,
+      "Signal_sco": 12.0,
+      "return_3m": 29.41,
+      "Final_score": 0.9213,
       "baskets": [
         "AI_HUMANOID_ROBOT",
         "AI_ROBOT_COMPONENT"
@@ -126,9 +127,9 @@
     {
       "ticker": "136540",
       "name": "윈스",
-      "Signal_sco": 15.5,
+      "Signal_sco": 15.0,
       "return_3m": 27.19,
-      "Final_score": 0.884,
+      "Final_score": 0.913,
       "baskets": [
         "AI_CYBER_SECURITY",
         "AI_DATA_IDENTITY_SECURITY"
@@ -137,30 +138,30 @@
     {
       "ticker": "ZS",
       "name": "ZS",
-      "Signal_sco": 13.0,
-      "return_3m": 51.88,
-      "Final_score": 0.8646,
+      "Signal_sco": 14.75,
+      "return_3m": 63.6,
+      "Final_score": 0.8908,
       "baskets": [
         "AI_CYBER_SECURITY",
         "AI_DATA_IDENTITY_SECURITY"
       ]
     },
     {
-      "ticker": "058610",
-      "name": "에스피지",
-      "Signal_sco": 11.25,
-      "return_3m": 18.76,
-      "Final_score": 0.8636,
+      "ticker": "389500",
+      "name": "에스비비테크",
+      "Signal_sco": 11.0,
+      "return_3m": 20.53,
+      "Final_score": 0.8817,
       "baskets": [
         "AI_ROBOT_COMPONENT"
       ]
     },
     {
-      "ticker": "389500",
-      "name": "에스비비테크",
-      "Signal_sco": 9.25,
-      "return_3m": 27.53,
-      "Final_score": 0.8394,
+      "ticker": "058610",
+      "name": "에스피지",
+      "Signal_sco": 12.5,
+      "return_3m": 4.99,
+      "Final_score": 0.869,
       "baskets": [
         "AI_ROBOT_COMPONENT"
       ]
@@ -168,21 +169,21 @@
     {
       "ticker": "117730",
       "name": "티로보틱스",
-      "Signal_sco": 9.75,
-      "return_3m": 17.48,
-      "Final_score": 0.8296,
+      "Signal_sco": 10.75,
+      "return_3m": 13.16,
+      "Final_score": 0.8614,
       "baskets": [
         "AI_FACTORY_AUTOMATION"
       ]
     },
     {
-      "ticker": "S",
-      "name": "S",
-      "Signal_sco": 10.75,
-      "return_3m": 30.63,
-      "Final_score": 0.7827,
+      "ticker": "328130",
+      "name": "루닛",
+      "Signal_sco": 12.0,
+      "return_3m": 93.44,
+      "Final_score": 0.8345,
       "baskets": [
-        "AI_CYBER_SECURITY"
+        "AI_HEALTHCARE_BIO"
       ]
     }
   ],
@@ -190,23 +191,23 @@
     "basis": "price_signal_score",
     "note": "뉴스 확정이 아니라 기존 Signal_sco/basket_score 기반의 시장 가격 판독입니다.",
     "market_read": {
-      "headline": "AI 전체 위험회피",
-      "location": "RISK_OFF",
-      "interpretation": "레이어 전반의 가격/score가 약해 병목 이동보다 AI 투자심리 훼손으로 봅니다.",
+      "headline": "혼합/확산 국면",
+      "location": "MIXED",
+      "interpretation": "특정 병목으로 돈이 몰리기보다 AI 레이어 전반에 강도가 분산되어 있습니다.",
       "confidence": "HIGH",
-      "confidence_gap": 4.78,
-      "demand_score": 0.36,
-      "silicon_score": -4.82,
-      "memory_packaging_score": -4.35,
-      "network_optics_score": -4.0,
-      "power_cooling_score": -3.27,
-      "datacenter_deploy_score": -6.6
+      "confidence_gap": 3.87,
+      "demand_score": 3.4,
+      "silicon_score": -1.84,
+      "memory_packaging_score": -0.11,
+      "network_optics_score": -0.62,
+      "power_cooling_score": 0.29,
+      "datacenter_deploy_score": -3.63
     },
     "layers": [
       {
         "layer": "DEMAND_CAPEX",
         "name_kr": "수요/CAPEX",
-        "score": 0.36,
+        "score": 3.4,
         "state": "SOFT",
         "state_kr": "약함",
         "note": "하이퍼스케일러와 AI 사용처가 CAPEX를 유지하는지 보는 수요 레이어",
@@ -219,46 +220,46 @@
         "hot_basket_count": 0,
         "top_basket": "AI_CLOUD_HYPERSCALER",
         "top_basket_kr": "AI_클라우드",
-        "top_basket_score": 0.42,
+        "top_basket_score": 3.98,
         "leaders": [
           {
             "ticker": "META",
             "name": "META",
             "display": "META",
-            "Signal_sco": 5.75,
-            "Final_score": 0.5893,
+            "Signal_sco": 9.0,
+            "Final_score": 0.6292,
             "trend": "GREEN"
           },
           {
             "ticker": "AMZN",
             "name": "AMZN",
             "display": "AMZN",
-            "Signal_sco": 2.75,
-            "Final_score": 0.5196,
+            "Signal_sco": 8.0,
+            "Final_score": 0.6042,
             "trend": "-"
           },
           {
             "ticker": "TTD",
             "name": "TTD",
             "display": "TTD",
-            "Signal_sco": 2.0,
-            "Final_score": 0.583,
+            "Signal_sco": 3.5,
+            "Final_score": 0.5576,
             "trend": "-"
           },
           {
             "ticker": "GOOGL",
             "name": "GOOGL",
             "display": "GOOGL",
-            "Signal_sco": -4.0,
-            "Final_score": 0.3569,
+            "Signal_sco": -0.25,
+            "Final_score": 0.3894,
             "trend": "GREEN"
           },
           {
             "ticker": "NFLX",
             "name": "NFLX",
             "display": "NFLX",
-            "Signal_sco": -5.5,
-            "Final_score": 0.2364,
+            "Signal_sco": -4.0,
+            "Final_score": 0.2415,
             "trend": "-"
           }
         ]
@@ -266,7 +267,7 @@
       {
         "layer": "SILICON_COMPUTE",
         "name_kr": "칩/ASIC",
-        "score": -4.82,
+        "score": -1.84,
         "state": "WEAK",
         "state_kr": "위험",
         "note": "GPU, ASIC, CPU, 파운드리 쪽 시장 선호",
@@ -282,46 +283,46 @@
         "hot_basket_count": 0,
         "top_basket": "AI_ASIC_CUSTOM_CHIP",
         "top_basket_kr": "AI_맞춤칩ASIC",
-        "top_basket_score": -2.49,
+        "top_basket_score": 1.43,
         "leaders": [
           {
             "ticker": "AMZN",
             "name": "AMZN",
             "display": "AMZN",
-            "Signal_sco": 2.75,
-            "Final_score": 0.5196,
+            "Signal_sco": 8.0,
+            "Final_score": 0.6042,
             "trend": "-"
           },
           {
             "ticker": "QCOM",
             "name": "QCOM",
             "display": "QCOM",
-            "Signal_sco": 2.75,
-            "Final_score": 0.5079,
-            "trend": "GREEN"
-          },
-          {
-            "ticker": "GOOGL",
-            "name": "GOOGL",
-            "display": "GOOGL",
-            "Signal_sco": -4.0,
-            "Final_score": 0.3569,
+            "Signal_sco": 2.0,
+            "Final_score": 0.442,
             "trend": "GREEN"
           },
           {
             "ticker": "091160",
             "name": "KODEX반도체",
             "display": "091160(KODEX반도체)",
-            "Signal_sco": -4.25,
-            "Final_score": 0.218,
-            "trend": "-"
+            "Signal_sco": 0.75,
+            "Final_score": 0.4126,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "GOOGL",
+            "name": "GOOGL",
+            "display": "GOOGL",
+            "Signal_sco": -0.25,
+            "Final_score": 0.3894,
+            "trend": "GREEN"
           },
           {
             "ticker": "INTC",
             "name": "INTC",
             "display": "INTC",
-            "Signal_sco": -4.25,
-            "Final_score": 0.282,
+            "Signal_sco": -1.25,
+            "Final_score": 0.2946,
             "trend": "GREEN"
           }
         ]
@@ -329,7 +330,7 @@
       {
         "layer": "MEMORY_PACKAGING",
         "name_kr": "HBM/패키징/MLCC",
-        "score": -4.35,
+        "score": -0.11,
         "state": "WEAK",
         "state_kr": "위험",
         "note": "HBM, CoWoS/기판, 서버 전력 안정화 부품 병목",
@@ -344,54 +345,54 @@
         "hot_basket_count": 0,
         "top_basket": "AI_ADV_PACKAGING_SUBSTRATE",
         "top_basket_kr": "AI_첨단패키징",
-        "top_basket_score": -2.85,
+        "top_basket_score": 1.26,
         "leaders": [
-          {
-            "ticker": "007810",
-            "name": "코리아써키트",
-            "display": "007810(코리아써키트)",
-            "Signal_sco": 0.0,
-            "Final_score": 0.5633,
-            "trend": "PURPLE"
-          },
           {
             "ticker": "222800",
             "name": "심텍",
             "display": "222800(심텍)",
-            "Signal_sco": -2.25,
-            "Final_score": 0.3345,
-            "trend": "-"
+            "Signal_sco": 4.0,
+            "Final_score": 0.6213,
+            "trend": "GREEN"
           },
           {
-            "ticker": "001820",
-            "name": "삼화콘덴서",
-            "display": "001820(삼화콘덴서)",
-            "Signal_sco": -3.75,
-            "Final_score": 0.1795,
-            "trend": "-"
-          },
-          {
-            "ticker": "009150",
-            "name": "삼성전기",
-            "display": "009150(삼성전기)",
-            "Signal_sco": -3.75,
-            "Final_score": 0.1639,
-            "trend": "-"
+            "ticker": "007810",
+            "name": "코리아써키트",
+            "display": "007810(코리아써키트)",
+            "Signal_sco": 1.25,
+            "Final_score": 0.6249,
+            "trend": "PURPLE"
           },
           {
             "ticker": "000660",
             "name": "SK하이닉스",
             "display": "000660(SK하이닉스)",
-            "Signal_sco": -4.25,
-            "Final_score": 0.2174,
-            "trend": "-"
+            "Signal_sco": 0.75,
+            "Final_score": 0.4082,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "001820",
+            "name": "삼화콘덴서",
+            "display": "001820(삼화콘덴서)",
+            "Signal_sco": 0.75,
+            "Final_score": 0.4537,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "009150",
+            "name": "삼성전기",
+            "display": "009150(삼성전기)",
+            "Signal_sco": 0.75,
+            "Final_score": 0.4374,
+            "trend": "GREEN"
           }
         ]
       },
       {
         "layer": "NETWORK_OPTICS",
         "name_kr": "네트워크/광통신",
-        "score": -4.0,
+        "score": -0.62,
         "state": "WEAK",
         "state_kr": "위험",
         "note": "AI 클러스터 확장에 필요한 scale-out 네트워크와 광통신",
@@ -404,46 +405,46 @@
         "hot_basket_count": 0,
         "top_basket": "AI_NETWORKING_SWITCH_DPU",
         "top_basket_kr": "AI_네트워크",
-        "top_basket_score": -3.54,
+        "top_basket_score": -0.13,
         "leaders": [
           {
             "ticker": "ANET",
             "name": "ANET",
             "display": "ANET",
-            "Signal_sco": -1.0,
-            "Final_score": 0.5268,
+            "Signal_sco": 4.5,
+            "Final_score": 0.5956,
             "trend": "LIME"
           },
           {
             "ticker": "COHR",
             "name": "COHR",
             "display": "COHR",
-            "Signal_sco": -1.75,
-            "Final_score": 0.5421,
+            "Signal_sco": 2.5,
+            "Final_score": 0.5676,
             "trend": "GREEN"
           },
           {
             "ticker": "CSCO",
             "name": "CSCO",
             "display": "CSCO",
-            "Signal_sco": -3.0,
-            "Final_score": 0.3352,
+            "Signal_sco": -0.5,
+            "Final_score": 0.3673,
             "trend": "GREEN"
           },
           {
             "ticker": "AVGO",
             "name": "AVGO",
             "display": "AVGO",
-            "Signal_sco": -5.5,
-            "Final_score": 0.3296,
+            "Signal_sco": -2.5,
+            "Final_score": 0.344,
             "trend": "GREEN"
           },
           {
             "ticker": "CIEN",
             "name": "CIEN",
             "display": "CIEN",
-            "Signal_sco": -5.5,
-            "Final_score": 0.309,
+            "Signal_sco": -2.5,
+            "Final_score": 0.3,
             "trend": "GREEN"
           }
         ]
@@ -451,9 +452,9 @@
       {
         "layer": "POWER_COOLING",
         "name_kr": "전력/냉각",
-        "score": -3.27,
-        "state": "WEAK",
-        "state_kr": "위험",
+        "score": 0.29,
+        "state": "SOFT",
+        "state_kr": "약함",
         "note": "변압기, 스위치기어, 자가발전, 액체냉각 등 물리 인프라 병목",
         "baskets": [
           "AI_POWER_GRID_TRANSFORMER",
@@ -464,48 +465,48 @@
         "basket_count": 4,
         "valid_basket_count": 4,
         "hot_basket_count": 0,
-        "top_basket": "AI_COOLING_THERMAL",
-        "top_basket_kr": "AI_냉각",
-        "top_basket_score": -1.27,
+        "top_basket": "AI_POWER_GRID_TRANSFORMER",
+        "top_basket_kr": "AI_전력망",
+        "top_basket_score": 2.63,
         "leaders": [
-          {
-            "ticker": "MOD",
-            "name": "MOD",
-            "display": "MOD",
-            "Signal_sco": 2.5,
-            "Final_score": 0.5374,
-            "trend": "GREEN"
-          },
-          {
-            "ticker": "HUBB",
-            "name": "HUBB",
-            "display": "HUBB",
-            "Signal_sco": 0.0,
-            "Final_score": 0.4345,
-            "trend": "GREEN"
-          },
-          {
-            "ticker": "CARR",
-            "name": "CARR",
-            "display": "CARR",
-            "Signal_sco": -0.5,
-            "Final_score": 0.3568,
-            "trend": "GREEN"
-          },
           {
             "ticker": "103590",
             "name": "일진전기",
             "display": "103590(일진전기)",
-            "Signal_sco": -1.5,
-            "Final_score": 0.4407,
+            "Signal_sco": 4.75,
+            "Final_score": 0.7079,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "MOD",
+            "name": "MOD",
+            "display": "MOD",
+            "Signal_sco": 4.0,
+            "Final_score": 0.5127,
             "trend": "GREEN"
           },
           {
             "ticker": "267260",
             "name": "HD현대일렉트릭",
             "display": "267260(HD현대일렉트릭)",
-            "Signal_sco": -1.75,
-            "Final_score": 0.3846,
+            "Signal_sco": 3.5,
+            "Final_score": 0.6459,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "298040",
+            "name": "효성중공업",
+            "display": "298040(효성중공업)",
+            "Signal_sco": 2.75,
+            "Final_score": 0.6351,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "HUBB",
+            "name": "HUBB",
+            "display": "HUBB",
+            "Signal_sco": 2.5,
+            "Final_score": 0.4493,
             "trend": "GREEN"
           }
         ]
@@ -513,7 +514,7 @@
       {
         "layer": "DATACENTER_DEPLOY",
         "name_kr": "데이터센터/서버",
-        "score": -6.6,
+        "score": -3.63,
         "state": "WEAK",
         "state_kr": "위험",
         "note": "전력 확보 후 실제 랙/서버/데이터센터 가동 수혜",
@@ -525,54 +526,54 @@
         "hot_basket_count": 0,
         "top_basket": "AI_DATACENTER_REIT_SERVER",
         "top_basket_kr": "AI_데이터센터",
-        "top_basket_score": -6.6,
+        "top_basket_score": -3.63,
         "leaders": [
           {
             "ticker": "DELL",
             "name": "DELL",
             "display": "DELL",
-            "Signal_sco": -5.5,
-            "Final_score": 0.1589,
+            "Signal_sco": -2.5,
+            "Final_score": 0.2101,
             "trend": "-"
           },
           {
             "ticker": "HPE",
             "name": "HPE",
             "display": "HPE",
-            "Signal_sco": -6.75,
-            "Final_score": 0.1871,
-            "trend": "-"
-          },
-          {
-            "ticker": "SMCI",
-            "name": "SMCI",
-            "display": "SMCI",
-            "Signal_sco": -6.75,
-            "Final_score": 0.0873,
+            "Signal_sco": -3.25,
+            "Final_score": 0.2219,
             "trend": "-"
           },
           {
             "ticker": "VRT",
             "name": "VRT",
             "display": "VRT",
-            "Signal_sco": -6.75,
-            "Final_score": 0.1463,
+            "Signal_sco": -3.75,
+            "Final_score": 0.181,
             "trend": "-"
           },
           {
             "ticker": "EQIX",
             "name": "EQIX",
             "display": "EQIX",
-            "Signal_sco": -7.25,
-            "Final_score": 0.2698,
+            "Signal_sco": -4.75,
+            "Final_score": 0.2918,
             "trend": "PURPLE"
+          },
+          {
+            "ticker": "SMCI",
+            "name": "SMCI",
+            "display": "SMCI",
+            "Signal_sco": -4.75,
+            "Final_score": 0.1242,
+            "trend": "-"
           }
         ]
       },
       {
         "layer": "SOFTWARE_ADOPTION",
         "name_kr": "SW/데이터플랫폼",
-        "score": 5.14,
+        "score": 7.27,
         "state": "SOFT",
         "state_kr": "약함",
         "note": "AI 인프라 위에서 실제 사용과 데이터 플랫폼 확산을 보는 레이어",
@@ -588,13 +589,13 @@
         "hot_basket_count": 2,
         "top_basket": "AI_CYBER_SECURITY",
         "top_basket_kr": "AI_사이버보안",
-        "top_basket_score": 13.21,
+        "top_basket_score": 13.85,
         "leaders": [
           {
-            "ticker": "053800",
-            "name": "안랩",
-            "display": "053800(안랩)",
-            "Signal_sco": 16.0,
+            "ticker": "042510",
+            "name": "라온시큐어",
+            "display": "042510(라온시큐어)",
+            "Signal_sco": 15.0,
             "Final_score": 1.0,
             "trend": "LIME"
           },
@@ -602,32 +603,32 @@
             "ticker": "136540",
             "name": "윈스",
             "display": "136540(윈스)",
-            "Signal_sco": 15.5,
-            "Final_score": 0.884,
+            "Signal_sco": 15.0,
+            "Final_score": 0.913,
             "trend": "LIME"
           },
           {
             "ticker": "ZS",
             "name": "ZS",
             "display": "ZS",
-            "Signal_sco": 13.0,
-            "Final_score": 0.8646,
+            "Signal_sco": 14.75,
+            "Final_score": 0.8908,
             "trend": "LIME"
           },
           {
-            "ticker": "042510",
-            "name": "라온시큐어",
-            "display": "042510(라온시큐어)",
-            "Signal_sco": 12.5,
-            "Final_score": 0.9267,
-            "trend": "LIME"
+            "ticker": "053800",
+            "name": "안랩",
+            "display": "053800(안랩)",
+            "Signal_sco": 14.0,
+            "Final_score": 0.9782,
+            "trend": "-"
           },
           {
             "ticker": "OKTA",
             "name": "OKTA",
             "display": "OKTA",
-            "Signal_sco": 10.75,
-            "Final_score": 0.7593,
+            "Signal_sco": 12.0,
+            "Final_score": 0.7723,
             "trend": "LIME"
           }
         ]
@@ -637,7 +638,7 @@
       {
         "layer": "SOFTWARE_ADOPTION",
         "name_kr": "SW/데이터플랫폼",
-        "score": 5.14,
+        "score": 7.27,
         "state": "SOFT",
         "state_kr": "약함",
         "note": "AI 인프라 위에서 실제 사용과 데이터 플랫폼 확산을 보는 레이어",
@@ -653,13 +654,13 @@
         "hot_basket_count": 2,
         "top_basket": "AI_CYBER_SECURITY",
         "top_basket_kr": "AI_사이버보안",
-        "top_basket_score": 13.21,
+        "top_basket_score": 13.85,
         "leaders": [
           {
-            "ticker": "053800",
-            "name": "안랩",
-            "display": "053800(안랩)",
-            "Signal_sco": 16.0,
+            "ticker": "042510",
+            "name": "라온시큐어",
+            "display": "042510(라온시큐어)",
+            "Signal_sco": 15.0,
             "Final_score": 1.0,
             "trend": "LIME"
           },
@@ -667,32 +668,32 @@
             "ticker": "136540",
             "name": "윈스",
             "display": "136540(윈스)",
-            "Signal_sco": 15.5,
-            "Final_score": 0.884,
+            "Signal_sco": 15.0,
+            "Final_score": 0.913,
             "trend": "LIME"
           },
           {
             "ticker": "ZS",
             "name": "ZS",
             "display": "ZS",
-            "Signal_sco": 13.0,
-            "Final_score": 0.8646,
+            "Signal_sco": 14.75,
+            "Final_score": 0.8908,
             "trend": "LIME"
           },
           {
-            "ticker": "042510",
-            "name": "라온시큐어",
-            "display": "042510(라온시큐어)",
-            "Signal_sco": 12.5,
-            "Final_score": 0.9267,
-            "trend": "LIME"
+            "ticker": "053800",
+            "name": "안랩",
+            "display": "053800(안랩)",
+            "Signal_sco": 14.0,
+            "Final_score": 0.9782,
+            "trend": "-"
           },
           {
             "ticker": "OKTA",
             "name": "OKTA",
             "display": "OKTA",
-            "Signal_sco": 10.75,
-            "Final_score": 0.7593,
+            "Signal_sco": 12.0,
+            "Final_score": 0.7723,
             "trend": "LIME"
           }
         ]
@@ -700,7 +701,7 @@
       {
         "layer": "DEMAND_CAPEX",
         "name_kr": "수요/CAPEX",
-        "score": 0.36,
+        "score": 3.4,
         "state": "SOFT",
         "state_kr": "약함",
         "note": "하이퍼스케일러와 AI 사용처가 CAPEX를 유지하는지 보는 수요 레이어",
@@ -713,46 +714,46 @@
         "hot_basket_count": 0,
         "top_basket": "AI_CLOUD_HYPERSCALER",
         "top_basket_kr": "AI_클라우드",
-        "top_basket_score": 0.42,
+        "top_basket_score": 3.98,
         "leaders": [
           {
             "ticker": "META",
             "name": "META",
             "display": "META",
-            "Signal_sco": 5.75,
-            "Final_score": 0.5893,
+            "Signal_sco": 9.0,
+            "Final_score": 0.6292,
             "trend": "GREEN"
           },
           {
             "ticker": "AMZN",
             "name": "AMZN",
             "display": "AMZN",
-            "Signal_sco": 2.75,
-            "Final_score": 0.5196,
+            "Signal_sco": 8.0,
+            "Final_score": 0.6042,
             "trend": "-"
           },
           {
             "ticker": "TTD",
             "name": "TTD",
             "display": "TTD",
-            "Signal_sco": 2.0,
-            "Final_score": 0.583,
+            "Signal_sco": 3.5,
+            "Final_score": 0.5576,
             "trend": "-"
           },
           {
             "ticker": "GOOGL",
             "name": "GOOGL",
             "display": "GOOGL",
-            "Signal_sco": -4.0,
-            "Final_score": 0.3569,
+            "Signal_sco": -0.25,
+            "Final_score": 0.3894,
             "trend": "GREEN"
           },
           {
             "ticker": "NFLX",
             "name": "NFLX",
             "display": "NFLX",
-            "Signal_sco": -5.5,
-            "Final_score": 0.2364,
+            "Signal_sco": -4.0,
+            "Final_score": 0.2415,
             "trend": "-"
           }
         ]
@@ -760,9 +761,9 @@
       {
         "layer": "POWER_COOLING",
         "name_kr": "전력/냉각",
-        "score": -3.27,
-        "state": "WEAK",
-        "state_kr": "위험",
+        "score": 0.29,
+        "state": "SOFT",
+        "state_kr": "약함",
         "note": "변압기, 스위치기어, 자가발전, 액체냉각 등 물리 인프라 병목",
         "baskets": [
           "AI_POWER_GRID_TRANSFORMER",
@@ -773,108 +774,48 @@
         "basket_count": 4,
         "valid_basket_count": 4,
         "hot_basket_count": 0,
-        "top_basket": "AI_COOLING_THERMAL",
-        "top_basket_kr": "AI_냉각",
-        "top_basket_score": -1.27,
+        "top_basket": "AI_POWER_GRID_TRANSFORMER",
+        "top_basket_kr": "AI_전력망",
+        "top_basket_score": 2.63,
         "leaders": [
-          {
-            "ticker": "MOD",
-            "name": "MOD",
-            "display": "MOD",
-            "Signal_sco": 2.5,
-            "Final_score": 0.5374,
-            "trend": "GREEN"
-          },
-          {
-            "ticker": "HUBB",
-            "name": "HUBB",
-            "display": "HUBB",
-            "Signal_sco": 0.0,
-            "Final_score": 0.4345,
-            "trend": "GREEN"
-          },
-          {
-            "ticker": "CARR",
-            "name": "CARR",
-            "display": "CARR",
-            "Signal_sco": -0.5,
-            "Final_score": 0.3568,
-            "trend": "GREEN"
-          },
           {
             "ticker": "103590",
             "name": "일진전기",
             "display": "103590(일진전기)",
-            "Signal_sco": -1.5,
-            "Final_score": 0.4407,
+            "Signal_sco": 4.75,
+            "Final_score": 0.7079,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "MOD",
+            "name": "MOD",
+            "display": "MOD",
+            "Signal_sco": 4.0,
+            "Final_score": 0.5127,
             "trend": "GREEN"
           },
           {
             "ticker": "267260",
             "name": "HD현대일렉트릭",
             "display": "267260(HD현대일렉트릭)",
-            "Signal_sco": -1.75,
-            "Final_score": 0.3846,
-            "trend": "GREEN"
-          }
-        ]
-      },
-      {
-        "layer": "NETWORK_OPTICS",
-        "name_kr": "네트워크/광통신",
-        "score": -4.0,
-        "state": "WEAK",
-        "state_kr": "위험",
-        "note": "AI 클러스터 확장에 필요한 scale-out 네트워크와 광통신",
-        "baskets": [
-          "AI_NETWORKING_SWITCH_DPU",
-          "AI_OPTICAL_PHOTONICS"
-        ],
-        "basket_count": 2,
-        "valid_basket_count": 2,
-        "hot_basket_count": 0,
-        "top_basket": "AI_NETWORKING_SWITCH_DPU",
-        "top_basket_kr": "AI_네트워크",
-        "top_basket_score": -3.54,
-        "leaders": [
-          {
-            "ticker": "ANET",
-            "name": "ANET",
-            "display": "ANET",
-            "Signal_sco": -1.0,
-            "Final_score": 0.5268,
-            "trend": "LIME"
-          },
-          {
-            "ticker": "COHR",
-            "name": "COHR",
-            "display": "COHR",
-            "Signal_sco": -1.75,
-            "Final_score": 0.5421,
+            "Signal_sco": 3.5,
+            "Final_score": 0.6459,
             "trend": "GREEN"
           },
           {
-            "ticker": "CSCO",
-            "name": "CSCO",
-            "display": "CSCO",
-            "Signal_sco": -3.0,
-            "Final_score": 0.3352,
+            "ticker": "298040",
+            "name": "효성중공업",
+            "display": "298040(효성중공업)",
+            "Signal_sco": 2.75,
+            "Final_score": 0.6351,
             "trend": "GREEN"
           },
           {
-            "ticker": "AVGO",
-            "name": "AVGO",
-            "display": "AVGO",
-            "Signal_sco": -5.5,
-            "Final_score": 0.3296,
-            "trend": "GREEN"
-          },
-          {
-            "ticker": "CIEN",
-            "name": "CIEN",
-            "display": "CIEN",
-            "Signal_sco": -5.5,
-            "Final_score": 0.309,
+            "ticker": "HUBB",
+            "name": "HUBB",
+            "display": "HUBB",
+            "Signal_sco": 2.5,
+            "Final_score": 0.4493,
             "trend": "GREEN"
           }
         ]
@@ -882,7 +823,7 @@
       {
         "layer": "MEMORY_PACKAGING",
         "name_kr": "HBM/패키징/MLCC",
-        "score": -4.35,
+        "score": -0.11,
         "state": "WEAK",
         "state_kr": "위험",
         "note": "HBM, CoWoS/기판, 서버 전력 안정화 부품 병목",
@@ -897,54 +838,114 @@
         "hot_basket_count": 0,
         "top_basket": "AI_ADV_PACKAGING_SUBSTRATE",
         "top_basket_kr": "AI_첨단패키징",
-        "top_basket_score": -2.85,
+        "top_basket_score": 1.26,
         "leaders": [
-          {
-            "ticker": "007810",
-            "name": "코리아써키트",
-            "display": "007810(코리아써키트)",
-            "Signal_sco": 0.0,
-            "Final_score": 0.5633,
-            "trend": "PURPLE"
-          },
           {
             "ticker": "222800",
             "name": "심텍",
             "display": "222800(심텍)",
-            "Signal_sco": -2.25,
-            "Final_score": 0.3345,
-            "trend": "-"
+            "Signal_sco": 4.0,
+            "Final_score": 0.6213,
+            "trend": "GREEN"
           },
           {
-            "ticker": "001820",
-            "name": "삼화콘덴서",
-            "display": "001820(삼화콘덴서)",
-            "Signal_sco": -3.75,
-            "Final_score": 0.1795,
-            "trend": "-"
-          },
-          {
-            "ticker": "009150",
-            "name": "삼성전기",
-            "display": "009150(삼성전기)",
-            "Signal_sco": -3.75,
-            "Final_score": 0.1639,
-            "trend": "-"
+            "ticker": "007810",
+            "name": "코리아써키트",
+            "display": "007810(코리아써키트)",
+            "Signal_sco": 1.25,
+            "Final_score": 0.6249,
+            "trend": "PURPLE"
           },
           {
             "ticker": "000660",
             "name": "SK하이닉스",
             "display": "000660(SK하이닉스)",
-            "Signal_sco": -4.25,
-            "Final_score": 0.2174,
-            "trend": "-"
+            "Signal_sco": 0.75,
+            "Final_score": 0.4082,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "001820",
+            "name": "삼화콘덴서",
+            "display": "001820(삼화콘덴서)",
+            "Signal_sco": 0.75,
+            "Final_score": 0.4537,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "009150",
+            "name": "삼성전기",
+            "display": "009150(삼성전기)",
+            "Signal_sco": 0.75,
+            "Final_score": 0.4374,
+            "trend": "GREEN"
+          }
+        ]
+      },
+      {
+        "layer": "NETWORK_OPTICS",
+        "name_kr": "네트워크/광통신",
+        "score": -0.62,
+        "state": "WEAK",
+        "state_kr": "위험",
+        "note": "AI 클러스터 확장에 필요한 scale-out 네트워크와 광통신",
+        "baskets": [
+          "AI_NETWORKING_SWITCH_DPU",
+          "AI_OPTICAL_PHOTONICS"
+        ],
+        "basket_count": 2,
+        "valid_basket_count": 2,
+        "hot_basket_count": 0,
+        "top_basket": "AI_NETWORKING_SWITCH_DPU",
+        "top_basket_kr": "AI_네트워크",
+        "top_basket_score": -0.13,
+        "leaders": [
+          {
+            "ticker": "ANET",
+            "name": "ANET",
+            "display": "ANET",
+            "Signal_sco": 4.5,
+            "Final_score": 0.5956,
+            "trend": "LIME"
+          },
+          {
+            "ticker": "COHR",
+            "name": "COHR",
+            "display": "COHR",
+            "Signal_sco": 2.5,
+            "Final_score": 0.5676,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "CSCO",
+            "name": "CSCO",
+            "display": "CSCO",
+            "Signal_sco": -0.5,
+            "Final_score": 0.3673,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "AVGO",
+            "name": "AVGO",
+            "display": "AVGO",
+            "Signal_sco": -2.5,
+            "Final_score": 0.344,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "CIEN",
+            "name": "CIEN",
+            "display": "CIEN",
+            "Signal_sco": -2.5,
+            "Final_score": 0.3,
+            "trend": "GREEN"
           }
         ]
       },
       {
         "layer": "SILICON_COMPUTE",
         "name_kr": "칩/ASIC",
-        "score": -4.82,
+        "score": -1.84,
         "state": "WEAK",
         "state_kr": "위험",
         "note": "GPU, ASIC, CPU, 파운드리 쪽 시장 선호",
@@ -960,46 +961,46 @@
         "hot_basket_count": 0,
         "top_basket": "AI_ASIC_CUSTOM_CHIP",
         "top_basket_kr": "AI_맞춤칩ASIC",
-        "top_basket_score": -2.49,
+        "top_basket_score": 1.43,
         "leaders": [
           {
             "ticker": "AMZN",
             "name": "AMZN",
             "display": "AMZN",
-            "Signal_sco": 2.75,
-            "Final_score": 0.5196,
+            "Signal_sco": 8.0,
+            "Final_score": 0.6042,
             "trend": "-"
           },
           {
             "ticker": "QCOM",
             "name": "QCOM",
             "display": "QCOM",
-            "Signal_sco": 2.75,
-            "Final_score": 0.5079,
-            "trend": "GREEN"
-          },
-          {
-            "ticker": "GOOGL",
-            "name": "GOOGL",
-            "display": "GOOGL",
-            "Signal_sco": -4.0,
-            "Final_score": 0.3569,
+            "Signal_sco": 2.0,
+            "Final_score": 0.442,
             "trend": "GREEN"
           },
           {
             "ticker": "091160",
             "name": "KODEX반도체",
             "display": "091160(KODEX반도체)",
-            "Signal_sco": -4.25,
-            "Final_score": 0.218,
-            "trend": "-"
+            "Signal_sco": 0.75,
+            "Final_score": 0.4126,
+            "trend": "GREEN"
+          },
+          {
+            "ticker": "GOOGL",
+            "name": "GOOGL",
+            "display": "GOOGL",
+            "Signal_sco": -0.25,
+            "Final_score": 0.3894,
+            "trend": "GREEN"
           },
           {
             "ticker": "INTC",
             "name": "INTC",
             "display": "INTC",
-            "Signal_sco": -4.25,
-            "Final_score": 0.282,
+            "Signal_sco": -1.25,
+            "Final_score": 0.2946,
             "trend": "GREEN"
           }
         ]
@@ -1007,7 +1008,7 @@
       {
         "layer": "DATACENTER_DEPLOY",
         "name_kr": "데이터센터/서버",
-        "score": -6.6,
+        "score": -3.63,
         "state": "WEAK",
         "state_kr": "위험",
         "note": "전력 확보 후 실제 랙/서버/데이터센터 가동 수혜",
@@ -1019,47 +1020,47 @@
         "hot_basket_count": 0,
         "top_basket": "AI_DATACENTER_REIT_SERVER",
         "top_basket_kr": "AI_데이터센터",
-        "top_basket_score": -6.6,
+        "top_basket_score": -3.63,
         "leaders": [
           {
             "ticker": "DELL",
             "name": "DELL",
             "display": "DELL",
-            "Signal_sco": -5.5,
-            "Final_score": 0.1589,
+            "Signal_sco": -2.5,
+            "Final_score": 0.2101,
             "trend": "-"
           },
           {
             "ticker": "HPE",
             "name": "HPE",
             "display": "HPE",
-            "Signal_sco": -6.75,
-            "Final_score": 0.1871,
-            "trend": "-"
-          },
-          {
-            "ticker": "SMCI",
-            "name": "SMCI",
-            "display": "SMCI",
-            "Signal_sco": -6.75,
-            "Final_score": 0.0873,
+            "Signal_sco": -3.25,
+            "Final_score": 0.2219,
             "trend": "-"
           },
           {
             "ticker": "VRT",
             "name": "VRT",
             "display": "VRT",
-            "Signal_sco": -6.75,
-            "Final_score": 0.1463,
+            "Signal_sco": -3.75,
+            "Final_score": 0.181,
             "trend": "-"
           },
           {
             "ticker": "EQIX",
             "name": "EQIX",
             "display": "EQIX",
-            "Signal_sco": -7.25,
-            "Final_score": 0.2698,
+            "Signal_sco": -4.75,
+            "Final_score": 0.2918,
             "trend": "PURPLE"
+          },
+          {
+            "ticker": "SMCI",
+            "name": "SMCI",
+            "display": "SMCI",
+            "Signal_sco": -4.75,
+            "Final_score": 0.1242,
+            "trend": "-"
           }
         ]
       }
@@ -1070,18 +1071,18 @@
       "basket": "AI_CYBER_SECURITY",
       "basket_kr": "AI_사이버보안",
       "basket_name_kr": "AI_사이버보안",
-      "score": 13.21,
-      "top3_avg": 14.83,
-      "all_avg": 9.44,
+      "score": 13.85,
+      "top3_avg": 14.92,
+      "all_avg": 11.35,
       "valid_count": 12,
       "member_count": 12,
       "top_members": [
         {
-          "ticker": "053800",
-          "name": "안랩",
-          "display": "053800(안랩)",
-          "Signal_sco": 16.0,
-          "return_3m": 218.07,
+          "ticker": "042510",
+          "name": "라온시큐어",
+          "display": "042510(라온시큐어)",
+          "Signal_sco": 15.0,
+          "return_3m": 129.24,
           "Final_score": 1.0,
           "trend": "LIME"
         },
@@ -1089,36 +1090,36 @@
           "ticker": "136540",
           "name": "윈스",
           "display": "136540(윈스)",
-          "Signal_sco": 15.5,
+          "Signal_sco": 15.0,
           "return_3m": 27.19,
-          "Final_score": 0.884,
+          "Final_score": 0.913,
           "trend": "LIME"
         },
         {
           "ticker": "ZS",
           "name": "ZS",
           "display": "ZS",
-          "Signal_sco": 13.0,
-          "return_3m": 51.88,
-          "Final_score": 0.8646,
+          "Signal_sco": 14.75,
+          "return_3m": 63.6,
+          "Final_score": 0.8908,
           "trend": "LIME"
         },
         {
-          "ticker": "042510",
-          "name": "라온시큐어",
-          "display": "042510(라온시큐어)",
-          "Signal_sco": 12.5,
-          "return_3m": 147.4,
-          "Final_score": 0.9267,
-          "trend": "LIME"
+          "ticker": "053800",
+          "name": "안랩",
+          "display": "053800(안랩)",
+          "Signal_sco": 14.0,
+          "return_3m": 199.83,
+          "Final_score": 0.9782,
+          "trend": "-"
         },
         {
           "ticker": "S",
           "name": "S",
           "display": "S",
-          "Signal_sco": 10.75,
-          "return_3m": 30.63,
-          "Final_score": 0.7827,
+          "Signal_sco": 12.0,
+          "return_3m": 31.91,
+          "Final_score": 0.7852,
           "trend": "LIME"
         }
       ]
@@ -1127,18 +1128,18 @@
       "basket": "AI_DATA_IDENTITY_SECURITY",
       "basket_kr": "AI_데이터보안",
       "basket_name_kr": "AI_데이터보안",
-      "score": 13.07,
-      "top3_avg": 14.83,
-      "all_avg": 8.97,
+      "score": 13.78,
+      "top3_avg": 14.92,
+      "all_avg": 11.14,
       "valid_count": 9,
       "member_count": 9,
       "top_members": [
         {
-          "ticker": "053800",
-          "name": "안랩",
-          "display": "053800(안랩)",
-          "Signal_sco": 16.0,
-          "return_3m": 218.07,
+          "ticker": "042510",
+          "name": "라온시큐어",
+          "display": "042510(라온시큐어)",
+          "Signal_sco": 15.0,
+          "return_3m": 129.24,
           "Final_score": 1.0,
           "trend": "LIME"
         },
@@ -1146,94 +1147,37 @@
           "ticker": "136540",
           "name": "윈스",
           "display": "136540(윈스)",
-          "Signal_sco": 15.5,
+          "Signal_sco": 15.0,
           "return_3m": 27.19,
-          "Final_score": 0.884,
+          "Final_score": 0.913,
           "trend": "LIME"
         },
         {
           "ticker": "ZS",
           "name": "ZS",
           "display": "ZS",
-          "Signal_sco": 13.0,
-          "return_3m": 51.88,
-          "Final_score": 0.8646,
+          "Signal_sco": 14.75,
+          "return_3m": 63.6,
+          "Final_score": 0.8908,
           "trend": "LIME"
         },
         {
-          "ticker": "042510",
-          "name": "라온시큐어",
-          "display": "042510(라온시큐어)",
-          "Signal_sco": 12.5,
-          "return_3m": 147.4,
-          "Final_score": 0.9267,
-          "trend": "LIME"
+          "ticker": "053800",
+          "name": "안랩",
+          "display": "053800(안랩)",
+          "Signal_sco": 14.0,
+          "return_3m": 199.83,
+          "Final_score": 0.9782,
+          "trend": "-"
         },
         {
           "ticker": "OKTA",
           "name": "OKTA",
           "display": "OKTA",
-          "Signal_sco": 10.75,
-          "return_3m": 20.91,
-          "Final_score": 0.7593,
+          "Signal_sco": 12.0,
+          "return_3m": 25.5,
+          "Final_score": 0.7723,
           "trend": "LIME"
-        }
-      ]
-    },
-    {
-      "basket": "AI_HEALTHCARE_BIO",
-      "basket_kr": "AI_헬스케어바이오",
-      "basket_name_kr": "AI_헬스케어바이오",
-      "score": 9.08,
-      "top3_avg": 11.83,
-      "all_avg": 2.65,
-      "valid_count": 10,
-      "member_count": 10,
-      "top_members": [
-        {
-          "ticker": "328130",
-          "name": "루닛",
-          "display": "328130(루닛)",
-          "Signal_sco": 15.0,
-          "return_3m": 100.81,
-          "Final_score": 0.8978,
-          "trend": "-"
-        },
-        {
-          "ticker": "IBB",
-          "name": "IBB",
-          "display": "IBB",
-          "Signal_sco": 12.25,
-          "return_3m": 3.59,
-          "Final_score": 0.6934,
-          "trend": "LIME"
-        },
-        {
-          "ticker": "XBI",
-          "name": "XBI",
-          "display": "XBI",
-          "Signal_sco": 8.25,
-          "return_3m": -2.11,
-          "Final_score": 0.6177,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "338220",
-          "name": "뷰노",
-          "display": "338220(뷰노)",
-          "Signal_sco": 5.0,
-          "return_3m": 43.57,
-          "Final_score": 0.6637,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "TDOC",
-          "name": "TDOC",
-          "display": "TDOC",
-          "Signal_sco": 2.0,
-          "return_3m": 22.61,
-          "Final_score": 0.4224,
-          "trend": "PURPLE"
         }
       ]
     },
@@ -1241,9 +1185,9 @@
       "basket": "AI_ROBOT_COMPONENT",
       "basket_kr": "AI_로봇부품",
       "basket_name_kr": "AI_로봇부품",
-      "score": 8.31,
-      "top3_avg": 10.5,
-      "all_avg": 3.19,
+      "score": 9.93,
+      "top3_avg": 11.83,
+      "all_avg": 5.5,
       "valid_count": 8,
       "member_count": 8,
       "top_members": [
@@ -1251,45 +1195,102 @@
           "ticker": "058610",
           "name": "에스피지",
           "display": "058610(에스피지)",
-          "Signal_sco": 11.25,
-          "return_3m": 18.76,
-          "Final_score": 0.8636,
+          "Signal_sco": 12.5,
+          "return_3m": 4.99,
+          "Final_score": 0.869,
           "trend": "GREEN"
         },
         {
           "ticker": "277810",
           "name": "레인보우로보틱스",
           "display": "277810(레인보우로보틱스)",
-          "Signal_sco": 11.0,
-          "return_3m": 34.94,
-          "Final_score": 0.8909,
+          "Signal_sco": 12.0,
+          "return_3m": 29.41,
+          "Final_score": 0.9213,
           "trend": "LIME"
         },
         {
           "ticker": "389500",
           "name": "에스비비테크",
           "display": "389500(에스비비테크)",
-          "Signal_sco": 9.25,
-          "return_3m": 27.53,
-          "Final_score": 0.8394,
+          "Signal_sco": 11.0,
+          "return_3m": 20.53,
+          "Final_score": 0.8817,
           "trend": "GREEN"
         },
         {
           "ticker": "469070",
           "name": "AI로봇ETF",
           "display": "469070(AI로봇ETF)",
-          "Signal_sco": 3.5,
-          "return_3m": -2.13,
-          "Final_score": 0.5971,
+          "Signal_sco": 6.25,
+          "return_3m": -3.42,
+          "Final_score": 0.6597,
           "trend": "GREEN"
         },
         {
           "ticker": "HXGBY",
           "name": "HXGBY",
           "display": "HXGBY",
-          "Signal_sco": 2.0,
-          "return_3m": 2.59,
-          "Final_score": 0.4042,
+          "Signal_sco": 4.25,
+          "return_3m": 7.11,
+          "Final_score": 0.4804,
+          "trend": "PURPLE"
+        }
+      ]
+    },
+    {
+      "basket": "AI_HEALTHCARE_BIO",
+      "basket_kr": "AI_헬스케어바이오",
+      "basket_name_kr": "AI_헬스케어바이오",
+      "score": 9.65,
+      "top3_avg": 12.0,
+      "all_avg": 4.17,
+      "valid_count": 10,
+      "member_count": 10,
+      "top_members": [
+        {
+          "ticker": "IBB",
+          "name": "IBB",
+          "display": "IBB",
+          "Signal_sco": 14.0,
+          "return_3m": 9.17,
+          "Final_score": 0.7509,
+          "trend": "LIME"
+        },
+        {
+          "ticker": "328130",
+          "name": "루닛",
+          "display": "328130(루닛)",
+          "Signal_sco": 12.0,
+          "return_3m": 93.44,
+          "Final_score": 0.8345,
+          "trend": "-"
+        },
+        {
+          "ticker": "XBI",
+          "name": "XBI",
+          "display": "XBI",
+          "Signal_sco": 10.0,
+          "return_3m": 1.46,
+          "Final_score": 0.6536,
+          "trend": "LIME"
+        },
+        {
+          "ticker": "338220",
+          "name": "뷰노",
+          "display": "338220(뷰노)",
+          "Signal_sco": 8.75,
+          "return_3m": 40.19,
+          "Final_score": 0.7796,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "TDOC",
+          "name": "TDOC",
+          "display": "TDOC",
+          "Signal_sco": 1.5,
+          "return_3m": 24.28,
+          "Final_score": 0.4127,
           "trend": "PURPLE"
         }
       ]
@@ -1298,227 +1299,56 @@
       "basket": "AI_HUMANOID_ROBOT",
       "basket_kr": "AI_휴머노이드",
       "basket_name_kr": "AI_휴머노이드",
-      "score": 5.96,
-      "top3_avg": 7.58,
-      "all_avg": 2.18,
+      "score": 8.47,
+      "top3_avg": 10.33,
+      "all_avg": 4.11,
       "valid_count": 7,
       "member_count": 7,
       "top_members": [
         {
-          "ticker": "277810",
-          "name": "레인보우로보틱스",
-          "display": "277810(레인보우로보틱스)",
-          "Signal_sco": 11.0,
-          "return_3m": 34.94,
-          "Final_score": 0.8909,
-          "trend": "LIME"
-        },
-        {
           "ticker": "TSLA",
           "name": "TSLA",
           "display": "TSLA",
-          "Signal_sco": 8.25,
-          "return_3m": 19.88,
-          "Final_score": 0.6594,
+          "Signal_sco": 12.75,
+          "return_3m": 15.33,
+          "Final_score": 0.7443,
           "trend": "GREEN"
+        },
+        {
+          "ticker": "277810",
+          "name": "레인보우로보틱스",
+          "display": "277810(레인보우로보틱스)",
+          "Signal_sco": 12.0,
+          "return_3m": 29.41,
+          "Final_score": 0.9213,
+          "trend": "LIME"
         },
         {
           "ticker": "469070",
           "name": "AI로봇ETF",
           "display": "469070(AI로봇ETF)",
-          "Signal_sco": 3.5,
-          "return_3m": -2.13,
-          "Final_score": 0.5971,
+          "Signal_sco": 6.25,
+          "return_3m": -3.42,
+          "Final_score": 0.6597,
           "trend": "GREEN"
         },
         {
           "ticker": "454910",
           "name": "두산로보틱스",
           "display": "454910(두산로보틱스)",
-          "Signal_sco": 2.25,
-          "return_3m": -10.76,
-          "Final_score": 0.5115,
+          "Signal_sco": 3.5,
+          "return_3m": -10.09,
+          "Final_score": 0.5651,
           "trend": "GREEN"
         },
         {
           "ticker": "ISRG",
           "name": "ISRG",
           "display": "ISRG",
-          "Signal_sco": 1.5,
-          "return_3m": 13.58,
-          "Final_score": 0.4367,
-          "trend": "RED"
-        }
-      ]
-    },
-    {
-      "basket": "AI_FACTORY_AUTOMATION",
-      "basket_kr": "AI_공장자동화",
-      "basket_name_kr": "AI_공장자동화",
-      "score": 4.33,
-      "top3_avg": 6.5,
-      "all_avg": -0.72,
-      "valid_count": 10,
-      "member_count": 10,
-      "top_members": [
-        {
-          "ticker": "117730",
-          "name": "티로보틱스",
-          "display": "117730(티로보틱스)",
-          "Signal_sco": 9.75,
-          "return_3m": 17.48,
-          "Final_score": 0.8296,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "EMR",
-          "name": "EMR",
-          "display": "EMR",
-          "Signal_sco": 5.25,
-          "return_3m": 11.77,
-          "Final_score": 0.5649,
-          "trend": "LIME"
-        },
-        {
-          "ticker": "090360",
-          "name": "로보스타",
-          "display": "090360(로보스타)",
-          "Signal_sco": 4.5,
-          "return_3m": -4.56,
-          "Final_score": 0.6635,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "454910",
-          "name": "두산로보틱스",
-          "display": "454910(두산로보틱스)",
-          "Signal_sco": 2.25,
-          "return_3m": -10.76,
-          "Final_score": 0.5115,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "0048K0",
-          "name": "중국로봇",
-          "display": "0048K0(중국로봇)",
-          "Signal_sco": -1.75,
-          "return_3m": -8.53,
-          "Final_score": 0.3901,
-          "trend": "-"
-        }
-      ]
-    },
-    {
-      "basket": "AI_FINTECH_TRADING",
-      "basket_kr": "AI_핀테크",
-      "basket_name_kr": "AI_핀테크",
-      "score": 3.94,
-      "top3_avg": 5.58,
-      "all_avg": 0.1,
-      "valid_count": 5,
-      "member_count": 5,
-      "top_members": [
-        {
-          "ticker": "ICE",
-          "name": "ICE",
-          "display": "ICE",
-          "Signal_sco": 11.5,
-          "return_3m": 11.22,
-          "Final_score": 0.7006,
-          "trend": "LIME"
-        },
-        {
-          "ticker": "CME",
-          "name": "CME",
-          "display": "CME",
-          "Signal_sco": 10.0,
-          "return_3m": 13.88,
-          "Final_score": 0.677,
-          "trend": "LIME"
-        },
-        {
-          "ticker": "IBKR",
-          "name": "IBKR",
-          "display": "IBKR",
-          "Signal_sco": -4.75,
-          "return_3m": -17.94,
-          "Final_score": 0.2861,
-          "trend": "-"
-        },
-        {
-          "ticker": "HOOD",
-          "name": "HOOD",
-          "display": "HOOD",
-          "Signal_sco": -7.25,
-          "return_3m": -39.54,
-          "Final_score": 0.0995,
-          "trend": "-"
-        },
-        {
-          "ticker": "COIN",
-          "name": "COIN",
-          "display": "COIN",
-          "Signal_sco": -9.0,
-          "return_3m": -40.65,
-          "Final_score": 0.0262,
-          "trend": "-"
-        }
-      ]
-    },
-    {
-      "basket": "AI_DIGITAL_TWIN_SIMULATION",
-      "basket_kr": "AI_디지털트윈",
-      "basket_name_kr": "AI_디지털트윈",
-      "score": 1.64,
-      "top3_avg": 2.75,
-      "all_avg": -0.95,
-      "valid_count": 5,
-      "member_count": 5,
-      "top_members": [
-        {
-          "ticker": "PTC",
-          "name": "PTC",
-          "display": "PTC",
-          "Signal_sco": 13.5,
-          "return_3m": 39.24,
-          "Final_score": 0.7755,
-          "trend": "LIME"
-        },
-        {
-          "ticker": "ADSK",
-          "name": "ADSK",
-          "display": "ADSK",
           "Signal_sco": 0.0,
-          "return_3m": 13.66,
-          "Final_score": 0.4103,
-          "trend": "PURPLE"
-        },
-        {
-          "ticker": "CDNS",
-          "name": "CDNS",
-          "display": "CDNS",
-          "Signal_sco": -5.25,
-          "return_3m": 6.64,
-          "Final_score": 0.277,
-          "trend": "PURPLE"
-        },
-        {
-          "ticker": "SNPS",
-          "name": "SNPS",
-          "display": "SNPS",
-          "Signal_sco": -6.0,
-          "return_3m": 10.68,
-          "Final_score": 0.261,
+          "return_3m": 20.09,
+          "Final_score": 0.4149,
           "trend": "RED"
-        },
-        {
-          "ticker": "NVDA",
-          "name": "NVDA",
-          "display": "NVDA",
-          "Signal_sco": -7.0,
-          "return_3m": -31.91,
-          "Final_score": 0.0794,
-          "trend": "-"
         }
       ]
     },
@@ -1526,113 +1356,170 @@
       "basket": "AI_DATA_PIPELINE_DATABASE",
       "basket_kr": "AI_데이터플랫폼",
       "basket_name_kr": "AI_데이터플랫폼",
-      "score": 1.6,
-      "top3_avg": 2.67,
-      "all_avg": -0.89,
+      "score": 6.58,
+      "top3_avg": 8.08,
+      "all_avg": 3.07,
       "valid_count": 7,
       "member_count": 7,
       "top_members": [
         {
-          "ticker": "PLTR",
-          "name": "PLTR",
-          "display": "PLTR",
-          "Signal_sco": 4.75,
-          "return_3m": 3.57,
-          "Final_score": 0.5261,
-          "trend": "GREEN"
-        },
-        {
           "ticker": "NET",
           "name": "NET",
           "display": "NET",
-          "Signal_sco": 4.25,
-          "return_3m": 19.21,
-          "Final_score": 0.7167,
+          "Signal_sco": 9.5,
+          "return_3m": 16.07,
+          "Final_score": 0.7522,
           "trend": "LIME"
         },
         {
-          "ticker": "SNOW",
-          "name": "SNOW",
-          "display": "SNOW",
-          "Signal_sco": -1.0,
-          "return_3m": -11.11,
-          "Final_score": 0.3893,
-          "trend": "GREEN"
+          "ticker": "PLTR",
+          "name": "PLTR",
+          "display": "PLTR",
+          "Signal_sco": 8.0,
+          "return_3m": 7.95,
+          "Final_score": 0.6165,
+          "trend": "LIME"
         },
         {
           "ticker": "064400",
           "name": "LG씨엔에스",
           "display": "064400(LG씨엔에스)",
-          "Signal_sco": -1.25,
-          "return_3m": 2.15,
-          "Final_score": 0.402,
-          "trend": "PURPLE"
+          "Signal_sco": 6.75,
+          "return_3m": 25.51,
+          "Final_score": 0.7506,
+          "trend": "LIME"
         },
         {
-          "ticker": "MDB",
-          "name": "MDB",
-          "display": "MDB",
-          "Signal_sco": -2.0,
-          "return_3m": -8.88,
-          "Final_score": 0.3628,
+          "ticker": "018260",
+          "name": "삼성에스디에스",
+          "display": "018260(삼성에스디에스)",
+          "Signal_sco": 2.5,
+          "return_3m": -2.1,
+          "Final_score": 0.5251,
+          "trend": "-"
+        },
+        {
+          "ticker": "SNOW",
+          "name": "SNOW",
+          "display": "SNOW",
+          "Signal_sco": 2.25,
+          "return_3m": -10.95,
+          "Final_score": 0.4338,
           "trend": "GREEN"
         }
       ]
     },
     {
-      "basket": "AI_EDGE_DEVICE_ONDEVICE",
-      "basket_kr": "AI_온디바이스",
-      "basket_name_kr": "AI_온디바이스",
-      "score": 0.99,
-      "top3_avg": 2.17,
-      "all_avg": -1.75,
+      "basket": "AI_FACTORY_AUTOMATION",
+      "basket_kr": "AI_공장자동화",
+      "basket_name_kr": "AI_공장자동화",
+      "score": 6.34,
+      "top3_avg": 8.25,
+      "all_avg": 1.9,
+      "valid_count": 10,
+      "member_count": 10,
+      "top_members": [
+        {
+          "ticker": "117730",
+          "name": "티로보틱스",
+          "display": "117730(티로보틱스)",
+          "Signal_sco": 10.75,
+          "return_3m": 13.16,
+          "Final_score": 0.8614,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "EMR",
+          "name": "EMR",
+          "display": "EMR",
+          "Signal_sco": 9.0,
+          "return_3m": 10.68,
+          "Final_score": 0.624,
+          "trend": "LIME"
+        },
+        {
+          "ticker": "090360",
+          "name": "로보스타",
+          "display": "090360(로보스타)",
+          "Signal_sco": 5.0,
+          "return_3m": -8.38,
+          "Final_score": 0.6695,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "454910",
+          "name": "두산로보틱스",
+          "display": "454910(두산로보틱스)",
+          "Signal_sco": 3.5,
+          "return_3m": -10.09,
+          "Final_score": 0.5651,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "0048K0",
+          "name": "중국로봇",
+          "display": "0048K0(중국로봇)",
+          "Signal_sco": 3.25,
+          "return_3m": -9.3,
+          "Final_score": 0.4244,
+          "trend": "GREEN"
+        }
+      ]
+    },
+    {
+      "basket": "AI_FINTECH_TRADING",
+      "basket_kr": "AI_핀테크",
+      "basket_name_kr": "AI_핀테크",
+      "score": 5.69,
+      "top3_avg": 7.25,
+      "all_avg": 2.05,
       "valid_count": 5,
       "member_count": 5,
       "top_members": [
         {
-          "ticker": "AAPL",
-          "name": "AAPL",
-          "display": "AAPL",
-          "Signal_sco": 10.5,
-          "return_3m": 9.84,
-          "Final_score": 0.6778,
-          "trend": "GREEN"
+          "ticker": "CME",
+          "name": "CME",
+          "display": "CME",
+          "Signal_sco": 12.5,
+          "return_3m": 16.86,
+          "Final_score": 0.7414,
+          "trend": "LIME"
         },
         {
-          "ticker": "QCOM",
-          "name": "QCOM",
-          "display": "QCOM",
-          "Signal_sco": 2.75,
-          "return_3m": 1.14,
-          "Final_score": 0.5079,
-          "trend": "GREEN"
+          "ticker": "ICE",
+          "name": "ICE",
+          "display": "ICE",
+          "Signal_sco": 12.5,
+          "return_3m": 14.39,
+          "Final_score": 0.7297,
+          "trend": "LIME"
         },
         {
-          "ticker": "005930",
-          "name": "삼성전자",
-          "display": "005930(삼성전자)",
-          "Signal_sco": -6.75,
-          "return_3m": -22.24,
-          "Final_score": 0.1386,
+          "ticker": "IBKR",
+          "name": "IBKR",
+          "display": "IBKR",
+          "Signal_sco": -3.25,
+          "return_3m": -15.63,
+          "Final_score": 0.2927,
           "trend": "-"
         },
         {
-          "ticker": "ARM",
-          "name": "ARM",
-          "display": "ARM",
+          "ticker": "HOOD",
+          "name": "HOOD",
+          "display": "HOOD",
+          "Signal_sco": -4.25,
+          "return_3m": -35.73,
+          "Final_score": 0.1697,
+          "trend": "-"
+        },
+        {
+          "ticker": "COIN",
+          "name": "COIN",
+          "display": "COIN",
           "Signal_sco": -7.25,
-          "return_3m": -28.8,
-          "Final_score": 0.1392,
+          "return_3m": -39.59,
+          "Final_score": 0.0653,
           "trend": "-"
-        },
-        {
-          "ticker": "AMD",
-          "name": "AMD",
-          "display": "AMD",
-          "Signal_sco": -8.0,
-          "return_3m": -2.9,
-          "Final_score": 0.2325,
-          "trend": "PURPLE"
         }
       ]
     },
@@ -1640,9 +1527,9 @@
       "basket": "AI_CLOUD_HYPERSCALER",
       "basket_kr": "AI_클라우드",
       "basket_name_kr": "AI_클라우드",
-      "score": 0.42,
-      "top3_avg": 1.5,
-      "all_avg": -2.1,
+      "score": 3.98,
+      "top3_avg": 5.58,
+      "all_avg": 0.25,
       "valid_count": 5,
       "member_count": 5,
       "top_members": [
@@ -1650,36 +1537,36 @@
           "ticker": "META",
           "name": "META",
           "display": "META",
-          "Signal_sco": 5.75,
-          "return_3m": 5.14,
-          "Final_score": 0.5893,
+          "Signal_sco": 9.0,
+          "return_3m": 5.43,
+          "Final_score": 0.6292,
           "trend": "GREEN"
         },
         {
           "ticker": "AMZN",
           "name": "AMZN",
           "display": "AMZN",
-          "Signal_sco": 2.75,
-          "return_3m": 1.54,
-          "Final_score": 0.5196,
+          "Signal_sco": 8.0,
+          "return_3m": 2.14,
+          "Final_score": 0.6042,
           "trend": "-"
         },
         {
           "ticker": "GOOGL",
           "name": "GOOGL",
           "display": "GOOGL",
-          "Signal_sco": -4.0,
-          "return_3m": -11.37,
-          "Final_score": 0.3569,
+          "Signal_sco": -0.25,
+          "return_3m": -13.81,
+          "Final_score": 0.3894,
           "trend": "GREEN"
         },
         {
           "ticker": "MSFT",
           "name": "MSFT",
           "display": "MSFT",
-          "Signal_sco": -5.75,
-          "return_3m": -4.67,
-          "Final_score": 0.2383,
+          "Signal_sco": -6.25,
+          "return_3m": -3.34,
+          "Final_score": 0.2111,
           "trend": "PURPLE"
         },
         {
@@ -1687,65 +1574,8 @@
           "name": "ORCL",
           "display": "ORCL",
           "Signal_sco": -9.25,
-          "return_3m": -30.95,
-          "Final_score": 0.0959,
-          "trend": "RED"
-        }
-      ]
-    },
-    {
-      "basket": "AI_CONTENT_ADS_MEDIA",
-      "basket_kr": "AI_광고미디어",
-      "basket_name_kr": "AI_광고미디어",
-      "score": 0.31,
-      "top3_avg": 1.25,
-      "all_avg": -1.9,
-      "valid_count": 5,
-      "member_count": 5,
-      "top_members": [
-        {
-          "ticker": "META",
-          "name": "META",
-          "display": "META",
-          "Signal_sco": 5.75,
-          "return_3m": 5.14,
-          "Final_score": 0.5893,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "TTD",
-          "name": "TTD",
-          "display": "TTD",
-          "Signal_sco": 2.0,
-          "return_3m": 2.49,
-          "Final_score": 0.583,
-          "trend": "-"
-        },
-        {
-          "ticker": "GOOGL",
-          "name": "GOOGL",
-          "display": "GOOGL",
-          "Signal_sco": -4.0,
-          "return_3m": -11.37,
-          "Final_score": 0.3569,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "NFLX",
-          "name": "NFLX",
-          "display": "NFLX",
-          "Signal_sco": -5.5,
-          "return_3m": -22.02,
-          "Final_score": 0.2364,
-          "trend": "-"
-        },
-        {
-          "ticker": "ADBE",
-          "name": "ADBE",
-          "display": "ADBE",
-          "Signal_sco": -7.75,
-          "return_3m": -16.27,
-          "Final_score": 0.1365,
+          "return_3m": -33.8,
+          "Final_score": 0.0477,
           "trend": "RED"
         }
       ]
@@ -1754,9 +1584,9 @@
       "basket": "AI_SOFTWARE_PLATFORM",
       "basket_kr": "AI_소프트웨어",
       "basket_name_kr": "AI_소프트웨어",
-      "score": -0.37,
-      "top3_avg": 0.83,
-      "all_avg": -3.18,
+      "score": 3.84,
+      "top3_avg": 5.75,
+      "all_avg": -0.61,
       "valid_count": 7,
       "member_count": 7,
       "top_members": [
@@ -1764,216 +1594,159 @@
           "ticker": "PLTR",
           "name": "PLTR",
           "display": "PLTR",
-          "Signal_sco": 4.75,
-          "return_3m": 3.57,
-          "Final_score": 0.5261,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "SNOW",
-          "name": "SNOW",
-          "display": "SNOW",
-          "Signal_sco": -1.0,
-          "return_3m": -11.11,
-          "Final_score": 0.3893,
-          "trend": "GREEN"
+          "Signal_sco": 8.0,
+          "return_3m": 7.95,
+          "Final_score": 0.6165,
+          "trend": "LIME"
         },
         {
           "ticker": "064400",
           "name": "LG씨엔에스",
           "display": "064400(LG씨엔에스)",
-          "Signal_sco": -1.25,
-          "return_3m": 2.15,
-          "Final_score": 0.402,
-          "trend": "PURPLE"
-        },
-        {
-          "ticker": "CRM",
-          "name": "CRM",
-          "display": "CRM",
-          "Signal_sco": -4.0,
-          "return_3m": -24.84,
-          "Final_score": 0.1786,
-          "trend": "-"
+          "Signal_sco": 6.75,
+          "return_3m": 25.51,
+          "Final_score": 0.7506,
+          "trend": "LIME"
         },
         {
           "ticker": "018260",
           "name": "삼성에스디에스",
           "display": "018260(삼성에스디에스)",
-          "Signal_sco": -4.25,
-          "return_3m": -7.94,
-          "Final_score": 0.3437,
-          "trend": "PURPLE"
-        }
-      ]
-    },
-    {
-      "basket": "AI_AUTONOMOUS_VEHICLE_DRONE",
-      "basket_kr": "AI_자율주행드론",
-      "basket_name_kr": "AI_자율주행드론",
-      "score": -0.94,
-      "top3_avg": 0.25,
-      "all_avg": -3.71,
-      "valid_count": 6,
-      "member_count": 6,
-      "top_members": [
-        {
-          "ticker": "TSLA",
-          "name": "TSLA",
-          "display": "TSLA",
-          "Signal_sco": 8.25,
-          "return_3m": 19.88,
-          "Final_score": 0.6594,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "RIVN",
-          "name": "RIVN",
-          "display": "RIVN",
-          "Signal_sco": -1.25,
-          "return_3m": -20.84,
-          "Final_score": 0.3038,
-          "trend": "-"
-        },
-        {
-          "ticker": "478150",
-          "name": "우주방위",
-          "display": "478150(우주방위)",
-          "Signal_sco": -6.25,
-          "return_3m": -11.86,
-          "Final_score": 0.2296,
-          "trend": "RED"
-        },
-        {
-          "ticker": "ACHR",
-          "name": "ACHR",
-          "display": "ACHR",
-          "Signal_sco": -6.75,
-          "return_3m": -38.53,
-          "Final_score": 0.0827,
-          "trend": "RED"
-        },
-        {
-          "ticker": "JOBY",
-          "name": "JOBY",
-          "display": "JOBY",
-          "Signal_sco": -6.75,
-          "return_3m": -39.32,
-          "Final_score": 0.0887,
-          "trend": "RED"
-        }
-      ]
-    },
-    {
-      "basket": "AI_COOLING_THERMAL",
-      "basket_kr": "AI_냉각",
-      "basket_name_kr": "AI_냉각",
-      "score": -1.27,
-      "top3_avg": -0.33,
-      "all_avg": -3.46,
-      "valid_count": 6,
-      "member_count": 6,
-      "top_members": [
-        {
-          "ticker": "MOD",
-          "name": "MOD",
-          "display": "MOD",
           "Signal_sco": 2.5,
-          "return_3m": -25.34,
-          "Final_score": 0.5374,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "CARR",
-          "name": "CARR",
-          "display": "CARR",
-          "Signal_sco": -0.5,
-          "return_3m": -10.24,
-          "Final_score": 0.3568,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "TT",
-          "name": "TT",
-          "display": "TT",
-          "Signal_sco": -3.0,
-          "return_3m": -6.98,
-          "Final_score": 0.3395,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "NVT",
-          "name": "NVT",
-          "display": "NVT",
-          "Signal_sco": -6.25,
-          "return_3m": -23.86,
-          "Final_score": 0.2029,
+          "return_3m": -2.1,
+          "Final_score": 0.5251,
           "trend": "-"
         },
         {
-          "ticker": "VRT",
-          "name": "VRT",
-          "display": "VRT",
-          "Signal_sco": -6.75,
-          "return_3m": -27.71,
-          "Final_score": 0.1463,
-          "trend": "-"
-        }
-      ]
-    },
-    {
-      "basket": "AI_AGENT_AUTOMATION_RPA",
-      "basket_kr": "AI_에이전트자동화",
-      "basket_name_kr": "AI_에이전트자동화",
-      "score": -1.82,
-      "top3_avg": -1.08,
-      "all_avg": -3.55,
-      "valid_count": 5,
-      "member_count": 5,
-      "top_members": [
-        {
-          "ticker": "PLTR",
-          "name": "PLTR",
-          "display": "PLTR",
-          "Signal_sco": 4.75,
-          "return_3m": 3.57,
-          "Final_score": 0.5261,
+          "ticker": "SNOW",
+          "name": "SNOW",
+          "display": "SNOW",
+          "Signal_sco": 2.25,
+          "return_3m": -10.95,
+          "Final_score": 0.4338,
           "trend": "GREEN"
-        },
-        {
-          "ticker": "PATH",
-          "name": "PATH",
-          "display": "PATH",
-          "Signal_sco": -4.0,
-          "return_3m": -19.22,
-          "Final_score": 0.232,
-          "trend": "-"
         },
         {
           "ticker": "CRM",
           "name": "CRM",
           "display": "CRM",
-          "Signal_sco": -4.0,
-          "return_3m": -24.84,
-          "Final_score": 0.1786,
+          "Signal_sco": -4.75,
+          "return_3m": -22.64,
+          "Final_score": 0.1771,
+          "trend": "PURPLE"
+        }
+      ]
+    },
+    {
+      "basket": "AI_CONTENT_ADS_MEDIA",
+      "basket_kr": "AI_광고미디어",
+      "basket_name_kr": "AI_광고미디어",
+      "score": 2.81,
+      "top3_avg": 4.08,
+      "all_avg": -0.15,
+      "valid_count": 5,
+      "member_count": 5,
+      "top_members": [
+        {
+          "ticker": "META",
+          "name": "META",
+          "display": "META",
+          "Signal_sco": 9.0,
+          "return_3m": 5.43,
+          "Final_score": 0.6292,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "TTD",
+          "name": "TTD",
+          "display": "TTD",
+          "Signal_sco": 3.5,
+          "return_3m": 3.99,
+          "Final_score": 0.5576,
           "trend": "-"
         },
         {
-          "ticker": "MSFT",
-          "name": "MSFT",
-          "display": "MSFT",
-          "Signal_sco": -5.75,
-          "return_3m": -4.67,
-          "Final_score": 0.2383,
+          "ticker": "GOOGL",
+          "name": "GOOGL",
+          "display": "GOOGL",
+          "Signal_sco": -0.25,
+          "return_3m": -13.81,
+          "Final_score": 0.3894,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "NFLX",
+          "name": "NFLX",
+          "display": "NFLX",
+          "Signal_sco": -4.0,
+          "return_3m": -21.58,
+          "Final_score": 0.2415,
+          "trend": "-"
+        },
+        {
+          "ticker": "ADBE",
+          "name": "ADBE",
+          "display": "ADBE",
+          "Signal_sco": -9.0,
+          "return_3m": -13.39,
+          "Final_score": 0.1248,
+          "trend": "PURPLE"
+        }
+      ]
+    },
+    {
+      "basket": "AI_DIGITAL_TWIN_SIMULATION",
+      "basket_kr": "AI_디지털트윈",
+      "basket_name_kr": "AI_디지털트윈",
+      "score": 2.8,
+      "top3_avg": 3.92,
+      "all_avg": 0.2,
+      "valid_count": 5,
+      "member_count": 5,
+      "top_members": [
+        {
+          "ticker": "PTC",
+          "name": "PTC",
+          "display": "PTC",
+          "Signal_sco": 15.0,
+          "return_3m": 47.74,
+          "Final_score": 0.807,
+          "trend": "LIME"
+        },
+        {
+          "ticker": "ADSK",
+          "name": "ADSK",
+          "display": "ADSK",
+          "Signal_sco": -1.0,
+          "return_3m": 16.33,
+          "Final_score": 0.399,
           "trend": "PURPLE"
         },
         {
-          "ticker": "NOW",
-          "name": "NOW",
-          "display": "NOW",
-          "Signal_sco": -8.75,
-          "return_3m": -35.88,
-          "Final_score": 0.0531,
+          "ticker": "CDNS",
+          "name": "CDNS",
+          "display": "CDNS",
+          "Signal_sco": -2.25,
+          "return_3m": 8.09,
+          "Final_score": 0.3388,
+          "trend": "PURPLE"
+        },
+        {
+          "ticker": "SNPS",
+          "name": "SNPS",
+          "display": "SNPS",
+          "Signal_sco": -3.75,
+          "return_3m": 9.01,
+          "Final_score": 0.2941,
+          "trend": "RED"
+        },
+        {
+          "ticker": "NVDA",
+          "name": "NVDA",
+          "display": "NVDA",
+          "Signal_sco": -7.0,
+          "return_3m": -32.6,
+          "Final_score": 0.0829,
           "trend": "RED"
         }
       ]
@@ -1982,56 +1755,113 @@
       "basket": "AI_POWER_GRID_TRANSFORMER",
       "basket_kr": "AI_전력망",
       "basket_name_kr": "AI_전력망",
-      "score": -2.06,
-      "top3_avg": -1.08,
-      "all_avg": -4.33,
+      "score": 2.63,
+      "top3_avg": 3.67,
+      "all_avg": 0.21,
       "valid_count": 12,
       "member_count": 12,
       "top_members": [
         {
-          "ticker": "HUBB",
-          "name": "HUBB",
-          "display": "HUBB",
-          "Signal_sco": 0.0,
-          "return_3m": -2.1,
-          "Final_score": 0.4345,
-          "trend": "GREEN"
-        },
-        {
           "ticker": "103590",
           "name": "일진전기",
           "display": "103590(일진전기)",
-          "Signal_sco": -1.5,
-          "return_3m": -9.78,
-          "Final_score": 0.4407,
+          "Signal_sco": 4.75,
+          "return_3m": 1.76,
+          "Final_score": 0.7079,
           "trend": "GREEN"
         },
         {
           "ticker": "267260",
           "name": "HD현대일렉트릭",
           "display": "267260(HD현대일렉트릭)",
-          "Signal_sco": -1.75,
-          "return_3m": -30.73,
-          "Final_score": 0.3846,
+          "Signal_sco": 3.5,
+          "return_3m": -15.55,
+          "Final_score": 0.6459,
           "trend": "GREEN"
         },
         {
           "ticker": "298040",
           "name": "효성중공업",
           "display": "298040(효성중공업)",
-          "Signal_sco": -3.5,
-          "return_3m": -27.41,
-          "Final_score": 0.2851,
+          "Signal_sco": 2.75,
+          "return_3m": -10.91,
+          "Final_score": 0.6351,
           "trend": "GREEN"
         },
         {
           "ticker": "PWR",
           "name": "PWR",
           "display": "PWR",
-          "Signal_sco": -3.75,
-          "return_3m": 4.51,
-          "Final_score": 0.3765,
+          "Signal_sco": 2.5,
+          "return_3m": 6.39,
+          "Final_score": 0.4862,
           "trend": "LIME"
+        },
+        {
+          "ticker": "HUBB",
+          "name": "HUBB",
+          "display": "HUBB",
+          "Signal_sco": 2.5,
+          "return_3m": -3.11,
+          "Final_score": 0.4493,
+          "trend": "GREEN"
+        }
+      ]
+    },
+    {
+      "basket": "AI_AUTONOMOUS_VEHICLE_DRONE",
+      "basket_kr": "AI_자율주행드론",
+      "basket_name_kr": "AI_자율주행드론",
+      "score": 1.7,
+      "top3_avg": 3.17,
+      "all_avg": -1.71,
+      "valid_count": 6,
+      "member_count": 6,
+      "top_members": [
+        {
+          "ticker": "TSLA",
+          "name": "TSLA",
+          "display": "TSLA",
+          "Signal_sco": 12.75,
+          "return_3m": 15.33,
+          "Final_score": 0.7443,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "RIVN",
+          "name": "RIVN",
+          "display": "RIVN",
+          "Signal_sco": -0.75,
+          "return_3m": -24.06,
+          "Final_score": 0.2934,
+          "trend": "-"
+        },
+        {
+          "ticker": "478150",
+          "name": "우주방위",
+          "display": "478150(우주방위)",
+          "Signal_sco": -2.5,
+          "return_3m": -8.5,
+          "Final_score": 0.3278,
+          "trend": "-"
+        },
+        {
+          "ticker": "ACHR",
+          "name": "ACHR",
+          "display": "ACHR",
+          "Signal_sco": -5.5,
+          "return_3m": -39.79,
+          "Final_score": 0.12,
+          "trend": "RED"
+        },
+        {
+          "ticker": "JOBY",
+          "name": "JOBY",
+          "display": "JOBY",
+          "Signal_sco": -6.5,
+          "return_3m": -43.27,
+          "Final_score": 0.0817,
+          "trend": "RED"
         }
       ]
     },
@@ -2039,9 +1869,9 @@
       "basket": "AI_ASIC_CUSTOM_CHIP",
       "basket_kr": "AI_맞춤칩ASIC",
       "basket_name_kr": "AI_맞춤칩ASIC",
-      "score": -2.49,
-      "top3_avg": -2.25,
-      "all_avg": -3.06,
+      "score": 1.43,
+      "top3_avg": 1.75,
+      "all_avg": 0.69,
       "valid_count": 4,
       "member_count": 4,
       "top_members": [
@@ -2049,36 +1879,36 @@
           "ticker": "AMZN",
           "name": "AMZN",
           "display": "AMZN",
-          "Signal_sco": 2.75,
-          "return_3m": 1.54,
-          "Final_score": 0.5196,
+          "Signal_sco": 8.0,
+          "return_3m": 2.14,
+          "Final_score": 0.6042,
           "trend": "-"
         },
         {
           "ticker": "GOOGL",
           "name": "GOOGL",
           "display": "GOOGL",
-          "Signal_sco": -4.0,
-          "return_3m": -11.37,
-          "Final_score": 0.3569,
+          "Signal_sco": -0.25,
+          "return_3m": -13.81,
+          "Final_score": 0.3894,
           "trend": "GREEN"
         },
         {
           "ticker": "AVGO",
           "name": "AVGO",
           "display": "AVGO",
-          "Signal_sco": -5.5,
-          "return_3m": -4.31,
-          "Final_score": 0.3296,
+          "Signal_sco": -2.5,
+          "return_3m": -7.48,
+          "Final_score": 0.344,
           "trend": "GREEN"
         },
         {
           "ticker": "MRVL",
           "name": "MRVL",
           "display": "MRVL",
-          "Signal_sco": -5.5,
-          "return_3m": -31.24,
-          "Final_score": 0.16,
+          "Signal_sco": -2.5,
+          "return_3m": -31.7,
+          "Final_score": 0.2241,
           "trend": "-"
         }
       ]
@@ -2087,170 +1917,113 @@
       "basket": "AI_ADV_PACKAGING_SUBSTRATE",
       "basket_kr": "AI_첨단패키징",
       "basket_name_kr": "AI_첨단패키징",
-      "score": -2.85,
-      "top3_avg": -2.17,
-      "all_avg": -4.44,
+      "score": 1.26,
+      "top3_avg": 2.0,
+      "all_avg": -0.47,
       "valid_count": 9,
       "member_count": 9,
       "top_members": [
         {
-          "ticker": "007810",
-          "name": "코리아써키트",
-          "display": "007810(코리아써키트)",
-          "Signal_sco": 0.0,
-          "return_3m": 41.36,
-          "Final_score": 0.5633,
-          "trend": "PURPLE"
-        },
-        {
           "ticker": "222800",
           "name": "심텍",
           "display": "222800(심텍)",
-          "Signal_sco": -2.25,
-          "return_3m": -6.48,
-          "Final_score": 0.3345,
-          "trend": "-"
+          "Signal_sco": 4.0,
+          "return_3m": 5.51,
+          "Final_score": 0.6213,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "007810",
+          "name": "코리아써키트",
+          "display": "007810(코리아써키트)",
+          "Signal_sco": 1.25,
+          "return_3m": 60.39,
+          "Final_score": 0.6249,
+          "trend": "PURPLE"
         },
         {
           "ticker": "091160",
           "name": "KODEX반도체",
           "display": "091160(KODEX반도체)",
-          "Signal_sco": -4.25,
-          "return_3m": -22.18,
-          "Final_score": 0.218,
-          "trend": "-"
-        },
-        {
-          "ticker": "AMKR",
-          "name": "AMKR",
-          "display": "AMKR",
-          "Signal_sco": -5.0,
-          "return_3m": -22.65,
-          "Final_score": 0.2602,
-          "trend": "-"
+          "Signal_sco": 0.75,
+          "return_3m": -19.81,
+          "Final_score": 0.4126,
+          "trend": "GREEN"
         },
         {
           "ticker": "042700",
           "name": "한미반도체",
           "display": "042700(한미반도체)",
-          "Signal_sco": -5.0,
-          "return_3m": -17.66,
-          "Final_score": 0.2417,
-          "trend": "-"
+          "Signal_sco": 0.0,
+          "return_3m": -20.65,
+          "Final_score": 0.4054,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "353200",
+          "name": "대덕전자",
+          "display": "353200(대덕전자)",
+          "Signal_sco": -1.25,
+          "return_3m": -7.94,
+          "Final_score": 0.4309,
+          "trend": "GREEN"
         }
       ]
     },
     {
-      "basket": "AI_INFERENCE_OPTIMIZATION",
-      "basket_kr": "AI_추론최적화",
-      "basket_name_kr": "AI_추론최적화",
-      "score": -3.27,
-      "top3_avg": -2.75,
-      "all_avg": -4.5,
+      "basket": "AI_EDGE_DEVICE_ONDEVICE",
+      "basket_kr": "AI_온디바이스",
+      "basket_name_kr": "AI_온디바이스",
+      "score": 1.2,
+      "top3_avg": 2.17,
+      "all_avg": -1.05,
       "valid_count": 5,
       "member_count": 5,
       "top_members": [
         {
-          "ticker": "QCOM",
-          "name": "QCOM",
-          "display": "QCOM",
-          "Signal_sco": 2.75,
-          "return_3m": 1.14,
-          "Final_score": 0.5079,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "AVGO",
-          "name": "AVGO",
-          "display": "AVGO",
-          "Signal_sco": -5.5,
-          "return_3m": -4.31,
-          "Final_score": 0.3296,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "MRVL",
-          "name": "MRVL",
-          "display": "MRVL",
-          "Signal_sco": -5.5,
-          "return_3m": -31.24,
-          "Final_score": 0.16,
+          "ticker": "AAPL",
+          "name": "AAPL",
+          "display": "AAPL",
+          "Signal_sco": 6.5,
+          "return_3m": 11.07,
+          "Final_score": 0.5956,
           "trend": "-"
         },
         {
-          "ticker": "NVDA",
-          "name": "NVDA",
-          "display": "NVDA",
-          "Signal_sco": -7.0,
-          "return_3m": -31.91,
-          "Final_score": 0.0794,
+          "ticker": "QCOM",
+          "name": "QCOM",
+          "display": "QCOM",
+          "Signal_sco": 2.0,
+          "return_3m": -4.3,
+          "Final_score": 0.442,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "005930",
+          "name": "삼성전자",
+          "display": "005930(삼성전자)",
+          "Signal_sco": -2.0,
+          "return_3m": -21.72,
+          "Final_score": 0.3086,
           "trend": "-"
         },
         {
           "ticker": "ARM",
           "name": "ARM",
           "display": "ARM",
-          "Signal_sco": -7.25,
-          "return_3m": -28.8,
-          "Final_score": 0.1392,
-          "trend": "-"
-        }
-      ]
-    },
-    {
-      "basket": "AI_NETWORKING_SWITCH_DPU",
-      "basket_kr": "AI_네트워크",
-      "basket_name_kr": "AI_네트워크",
-      "score": -3.54,
-      "top3_avg": -3.17,
-      "all_avg": -4.4,
-      "valid_count": 5,
-      "member_count": 5,
-      "top_members": [
-        {
-          "ticker": "ANET",
-          "name": "ANET",
-          "display": "ANET",
-          "Signal_sco": -1.0,
-          "return_3m": 1.0,
-          "Final_score": 0.5268,
-          "trend": "LIME"
-        },
-        {
-          "ticker": "CSCO",
-          "name": "CSCO",
-          "display": "CSCO",
-          "Signal_sco": -3.0,
-          "return_3m": -6.53,
-          "Final_score": 0.3352,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "MRVL",
-          "name": "MRVL",
-          "display": "MRVL",
           "Signal_sco": -5.5,
-          "return_3m": -31.24,
-          "Final_score": 0.16,
+          "return_3m": -33.54,
+          "Final_score": 0.1349,
           "trend": "-"
         },
         {
-          "ticker": "AVGO",
-          "name": "AVGO",
-          "display": "AVGO",
-          "Signal_sco": -5.5,
-          "return_3m": -4.31,
-          "Final_score": 0.3296,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "NVDA",
-          "name": "NVDA",
-          "display": "NVDA",
-          "Signal_sco": -7.0,
-          "return_3m": -31.91,
-          "Final_score": 0.0794,
-          "trend": "-"
+          "ticker": "AMD",
+          "name": "AMD",
+          "display": "AMD",
+          "Signal_sco": -6.25,
+          "return_3m": -9.49,
+          "Final_score": 0.215,
+          "trend": "PURPLE"
         }
       ]
     },
@@ -2258,9 +2031,9 @@
       "basket": "AI_PASSIVE_COMPONENT_MLCC",
       "basket_kr": "AI_MLCC수동부품",
       "basket_name_kr": "AI_MLCC수동부품",
-      "score": -3.75,
-      "top3_avg": -3.75,
-      "all_avg": -3.75,
+      "score": 0.75,
+      "top3_avg": 0.75,
+      "all_avg": 0.75,
       "valid_count": 2,
       "member_count": 2,
       "top_members": [
@@ -2268,18 +2041,75 @@
           "ticker": "009150",
           "name": "삼성전기",
           "display": "009150(삼성전기)",
-          "Signal_sco": -3.75,
-          "return_3m": -31.57,
-          "Final_score": 0.1639,
-          "trend": "-"
+          "Signal_sco": 0.75,
+          "return_3m": -23.7,
+          "Final_score": 0.4374,
+          "trend": "GREEN"
         },
         {
           "ticker": "001820",
           "name": "삼화콘덴서",
           "display": "001820(삼화콘덴서)",
+          "Signal_sco": 0.75,
+          "return_3m": -14.12,
+          "Final_score": 0.4537,
+          "trend": "GREEN"
+        }
+      ]
+    },
+    {
+      "basket": "AI_COOLING_THERMAL",
+      "basket_kr": "AI_냉각",
+      "basket_name_kr": "AI_냉각",
+      "score": 0.74,
+      "top3_avg": 1.5,
+      "all_avg": -1.04,
+      "valid_count": 6,
+      "member_count": 6,
+      "top_members": [
+        {
+          "ticker": "MOD",
+          "name": "MOD",
+          "display": "MOD",
+          "Signal_sco": 4.0,
+          "return_3m": -25.62,
+          "Final_score": 0.5127,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "TT",
+          "name": "TT",
+          "display": "TT",
+          "Signal_sco": 0.25,
+          "return_3m": -3.97,
+          "Final_score": 0.4116,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "CARR",
+          "name": "CARR",
+          "display": "CARR",
+          "Signal_sco": 0.25,
+          "return_3m": -7.18,
+          "Final_score": 0.3835,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "NVT",
+          "name": "NVT",
+          "display": "NVT",
+          "Signal_sco": -3.25,
+          "return_3m": -28.18,
+          "Final_score": 0.2185,
+          "trend": "-"
+        },
+        {
+          "ticker": "VRT",
+          "name": "VRT",
+          "display": "VRT",
           "Signal_sco": -3.75,
-          "return_3m": -24.39,
-          "Final_score": 0.1795,
+          "return_3m": -30.16,
+          "Final_score": 0.181,
           "trend": "-"
         }
       ]
@@ -2288,9 +2118,9 @@
       "basket": "AI_SEMI_EQUIPMENT",
       "basket_kr": "AI_반도체장비",
       "basket_name_kr": "AI_반도체장비",
-      "score": -3.92,
-      "top3_avg": -3.08,
-      "all_avg": -5.88,
+      "score": 0.28,
+      "top3_avg": 1.5,
+      "all_avg": -2.56,
       "valid_count": 13,
       "member_count": 13,
       "top_members": [
@@ -2298,180 +2128,102 @@
           "ticker": "403870",
           "name": "HPSP",
           "display": "403870(HPSP)",
-          "Signal_sco": -3.0,
-          "return_3m": -16.07,
-          "Final_score": 0.3477,
+          "Signal_sco": 2.25,
+          "return_3m": -11.91,
+          "Final_score": 0.5482,
           "trend": "GREEN"
         },
         {
           "ticker": "036930",
           "name": "주성엔지니어링",
           "display": "036930(주성엔지니어링)",
-          "Signal_sco": -3.0,
-          "return_3m": -3.57,
-          "Final_score": 0.3778,
+          "Signal_sco": 1.5,
+          "return_3m": -4.21,
+          "Final_score": 0.5152,
           "trend": "GREEN"
-        },
-        {
-          "ticker": "058470",
-          "name": "리노공업",
-          "display": "058470(리노공업)",
-          "Signal_sco": -3.25,
-          "return_3m": -16.15,
-          "Final_score": 0.3063,
-          "trend": "-"
         },
         {
           "ticker": "091160",
           "name": "KODEX반도체",
           "display": "091160(KODEX반도체)",
-          "Signal_sco": -4.25,
-          "return_3m": -22.18,
-          "Final_score": 0.218,
-          "trend": "-"
+          "Signal_sco": 0.75,
+          "return_3m": -19.81,
+          "Final_score": 0.4126,
+          "trend": "GREEN"
         },
         {
           "ticker": "240810",
           "name": "원익IPS",
           "display": "240810(원익IPS)",
-          "Signal_sco": -4.25,
-          "return_3m": -31.72,
-          "Final_score": 0.1652,
-          "trend": "-"
+          "Signal_sco": 0.75,
+          "return_3m": -31.97,
+          "Final_score": 0.3848,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "084370",
+          "name": "유진테크",
+          "display": "084370(유진테크)",
+          "Signal_sco": 0.75,
+          "return_3m": -36.26,
+          "Final_score": 0.3497,
+          "trend": "GREEN"
         }
       ]
     },
     {
-      "basket": "AI_OPTICAL_PHOTONICS",
-      "basket_kr": "AI_광통신",
-      "basket_name_kr": "AI_광통신",
-      "score": -4.47,
-      "top3_avg": -4.25,
-      "all_avg": -5.0,
+      "basket": "AI_NETWORKING_SWITCH_DPU",
+      "basket_kr": "AI_네트워크",
+      "basket_name_kr": "AI_네트워크",
+      "score": -0.13,
+      "top3_avg": 0.5,
+      "all_avg": -1.6,
       "valid_count": 5,
       "member_count": 5,
       "top_members": [
         {
-          "ticker": "COHR",
-          "name": "COHR",
-          "display": "COHR",
-          "Signal_sco": -1.75,
-          "return_3m": -5.68,
-          "Final_score": 0.5421,
-          "trend": "GREEN"
+          "ticker": "ANET",
+          "name": "ANET",
+          "display": "ANET",
+          "Signal_sco": 4.5,
+          "return_3m": 2.01,
+          "Final_score": 0.5956,
+          "trend": "LIME"
         },
         {
-          "ticker": "CIEN",
-          "name": "CIEN",
-          "display": "CIEN",
-          "Signal_sco": -5.5,
-          "return_3m": -7.75,
-          "Final_score": 0.309,
-          "trend": "GREEN"
-        },
-        {
-          "ticker": "AVGO",
-          "name": "AVGO",
-          "display": "AVGO",
-          "Signal_sco": -5.5,
-          "return_3m": -4.31,
-          "Final_score": 0.3296,
+          "ticker": "CSCO",
+          "name": "CSCO",
+          "display": "CSCO",
+          "Signal_sco": -0.5,
+          "return_3m": -6.72,
+          "Final_score": 0.3673,
           "trend": "GREEN"
         },
         {
           "ticker": "MRVL",
           "name": "MRVL",
           "display": "MRVL",
-          "Signal_sco": -5.5,
-          "return_3m": -31.24,
-          "Final_score": 0.16,
+          "Signal_sco": -2.5,
+          "return_3m": -31.7,
+          "Final_score": 0.2241,
           "trend": "-"
         },
         {
-          "ticker": "LITE",
-          "name": "LITE",
-          "display": "LITE",
-          "Signal_sco": -6.75,
-          "return_3m": -34.15,
-          "Final_score": 0.0939,
-          "trend": "-"
-        }
-      ]
-    },
-    {
-      "basket": "AI_ONSITE_POWER_FUELCELL",
-      "basket_kr": "AI_자가발전",
-      "basket_name_kr": "AI_자가발전",
-      "score": -4.75,
-      "top3_avg": -4.75,
-      "all_avg": -4.75,
-      "valid_count": 1,
-      "member_count": 1,
-      "top_members": [
-        {
-          "ticker": "BE",
-          "name": "BE",
-          "display": "BE",
-          "Signal_sco": -4.75,
-          "return_3m": -10.14,
-          "Final_score": 0.4016,
-          "trend": "GREEN"
-        }
-      ]
-    },
-    {
-      "basket": "AI_ENERGY_NUCLEAR_SMR_GAS",
-      "basket_kr": "AI_에너지",
-      "basket_name_kr": "AI_에너지",
-      "score": -4.99,
-      "top3_avg": -4.42,
-      "all_avg": -6.33,
-      "valid_count": 6,
-      "member_count": 6,
-      "top_members": [
-        {
-          "ticker": "NRG",
-          "name": "NRG",
-          "display": "NRG",
-          "Signal_sco": -3.25,
-          "return_3m": -14.27,
-          "Final_score": 0.3652,
+          "ticker": "AVGO",
+          "name": "AVGO",
+          "display": "AVGO",
+          "Signal_sco": -2.5,
+          "return_3m": -7.48,
+          "Final_score": 0.344,
           "trend": "GREEN"
         },
         {
-          "ticker": "434730",
-          "name": "원자력ETF",
-          "display": "434730(원자력ETF)",
-          "Signal_sco": -4.25,
-          "return_3m": -29.87,
-          "Final_score": 0.2355,
-          "trend": "-"
-        },
-        {
-          "ticker": "VST",
-          "name": "VST",
-          "display": "VST",
-          "Signal_sco": -5.75,
-          "return_3m": -12.11,
-          "Final_score": 0.2471,
-          "trend": "-"
-        },
-        {
-          "ticker": "0051G0",
-          "name": "S&P500AI",
-          "display": "0051G0(S&P500AI)",
-          "Signal_sco": -7.75,
-          "return_3m": -32.49,
-          "Final_score": 0.112,
-          "trend": "RED"
-        },
-        {
-          "ticker": "SMR",
-          "name": "SMR",
-          "display": "SMR",
-          "Signal_sco": -8.0,
-          "return_3m": -60.31,
-          "Final_score": 0.0471,
+          "ticker": "NVDA",
+          "name": "NVDA",
+          "display": "NVDA",
+          "Signal_sco": -7.0,
+          "return_3m": -32.6,
+          "Final_score": 0.0829,
           "trend": "RED"
         }
       ]
@@ -2480,9 +2232,9 @@
       "basket": "AI_MEMORY_HBM_DRAM",
       "basket_kr": "AI_메모리",
       "basket_name_kr": "AI_메모리",
-      "score": -5.21,
-      "top3_avg": -5.08,
-      "all_avg": -5.5,
+      "score": -0.44,
+      "top3_avg": -0.17,
+      "all_avg": -1.06,
       "valid_count": 4,
       "member_count": 4,
       "top_members": [
@@ -2490,37 +2242,286 @@
           "ticker": "000660",
           "name": "SK하이닉스",
           "display": "000660(SK하이닉스)",
-          "Signal_sco": -4.25,
-          "return_3m": -20.27,
-          "Final_score": 0.2174,
-          "trend": "-"
+          "Signal_sco": 0.75,
+          "return_3m": -19.13,
+          "Final_score": 0.4082,
+          "trend": "GREEN"
         },
         {
           "ticker": "091160",
           "name": "KODEX반도체",
           "display": "091160(KODEX반도체)",
-          "Signal_sco": -4.25,
-          "return_3m": -22.18,
-          "Final_score": 0.218,
+          "Signal_sco": 0.75,
+          "return_3m": -19.81,
+          "Final_score": 0.4126,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "005930",
+          "name": "삼성전자",
+          "display": "005930(삼성전자)",
+          "Signal_sco": -2.0,
+          "return_3m": -21.72,
+          "Final_score": 0.3086,
           "trend": "-"
         },
         {
           "ticker": "MU",
           "name": "MU",
           "display": "MU",
-          "Signal_sco": -6.75,
-          "return_3m": -28.02,
-          "Final_score": 0.127,
+          "Signal_sco": -3.75,
+          "return_3m": -28.06,
+          "Final_score": 0.1747,
+          "trend": "-"
+        }
+      ]
+    },
+    {
+      "basket": "AI_ONSITE_POWER_FUELCELL",
+      "basket_kr": "AI_자가발전",
+      "basket_name_kr": "AI_자가발전",
+      "score": -1.0,
+      "top3_avg": -1.0,
+      "all_avg": -1.0,
+      "valid_count": 1,
+      "member_count": 1,
+      "top_members": [
+        {
+          "ticker": "BE",
+          "name": "BE",
+          "display": "BE",
+          "Signal_sco": -1.0,
+          "return_3m": -18.55,
+          "Final_score": 0.371,
+          "trend": "GREEN"
+        }
+      ]
+    },
+    {
+      "basket": "AI_OPTICAL_PHOTONICS",
+      "basket_kr": "AI_광통신",
+      "basket_name_kr": "AI_광통신",
+      "score": -1.11,
+      "top3_avg": -0.83,
+      "all_avg": -1.75,
+      "valid_count": 5,
+      "member_count": 5,
+      "top_members": [
+        {
+          "ticker": "COHR",
+          "name": "COHR",
+          "display": "COHR",
+          "Signal_sco": 2.5,
+          "return_3m": -13.66,
+          "Final_score": 0.5676,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "CIEN",
+          "name": "CIEN",
+          "display": "CIEN",
+          "Signal_sco": -2.5,
+          "return_3m": -14.64,
+          "Final_score": 0.3,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "AVGO",
+          "name": "AVGO",
+          "display": "AVGO",
+          "Signal_sco": -2.5,
+          "return_3m": -7.48,
+          "Final_score": 0.344,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "MRVL",
+          "name": "MRVL",
+          "display": "MRVL",
+          "Signal_sco": -2.5,
+          "return_3m": -31.7,
+          "Final_score": 0.2241,
           "trend": "-"
         },
         {
-          "ticker": "005930",
-          "name": "삼성전자",
-          "display": "005930(삼성전자)",
-          "Signal_sco": -6.75,
-          "return_3m": -22.24,
-          "Final_score": 0.1386,
+          "ticker": "LITE",
+          "name": "LITE",
+          "display": "LITE",
+          "Signal_sco": -3.75,
+          "return_3m": -39.98,
+          "Final_score": 0.1656,
           "trend": "-"
+        }
+      ]
+    },
+    {
+      "basket": "AI_ENERGY_NUCLEAR_SMR_GAS",
+      "basket_kr": "AI_에너지",
+      "basket_name_kr": "AI_에너지",
+      "score": -1.22,
+      "top3_avg": -0.5,
+      "all_avg": -2.92,
+      "valid_count": 6,
+      "member_count": 6,
+      "top_members": [
+        {
+          "ticker": "NRG",
+          "name": "NRG",
+          "display": "NRG",
+          "Signal_sco": 1.0,
+          "return_3m": -14.51,
+          "Final_score": 0.424,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "434730",
+          "name": "원자력ETF",
+          "display": "434730(원자력ETF)",
+          "Signal_sco": 0.75,
+          "return_3m": -20.6,
+          "Final_score": 0.472,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "VST",
+          "name": "VST",
+          "display": "VST",
+          "Signal_sco": -3.25,
+          "return_3m": -11.44,
+          "Final_score": 0.2846,
+          "trend": "-"
+        },
+        {
+          "ticker": "0051G0",
+          "name": "S&P500AI",
+          "display": "0051G0(S&P500AI)",
+          "Signal_sco": -3.5,
+          "return_3m": -29.8,
+          "Final_score": 0.2641,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "CEG",
+          "name": "CEG",
+          "display": "CEG",
+          "Signal_sco": -6.25,
+          "return_3m": -12.54,
+          "Final_score": 0.2346,
+          "trend": "RED"
+        }
+      ]
+    },
+    {
+      "basket": "AI_INFERENCE_OPTIMIZATION",
+      "basket_kr": "AI_추론최적화",
+      "basket_name_kr": "AI_추론최적화",
+      "score": -1.63,
+      "top3_avg": -1.0,
+      "all_avg": -3.1,
+      "valid_count": 5,
+      "member_count": 5,
+      "top_members": [
+        {
+          "ticker": "QCOM",
+          "name": "QCOM",
+          "display": "QCOM",
+          "Signal_sco": 2.0,
+          "return_3m": -4.3,
+          "Final_score": 0.442,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "AVGO",
+          "name": "AVGO",
+          "display": "AVGO",
+          "Signal_sco": -2.5,
+          "return_3m": -7.48,
+          "Final_score": 0.344,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "MRVL",
+          "name": "MRVL",
+          "display": "MRVL",
+          "Signal_sco": -2.5,
+          "return_3m": -31.7,
+          "Final_score": 0.2241,
+          "trend": "-"
+        },
+        {
+          "ticker": "ARM",
+          "name": "ARM",
+          "display": "ARM",
+          "Signal_sco": -5.5,
+          "return_3m": -33.54,
+          "Final_score": 0.1349,
+          "trend": "-"
+        },
+        {
+          "ticker": "NVDA",
+          "name": "NVDA",
+          "display": "NVDA",
+          "Signal_sco": -7.0,
+          "return_3m": -32.6,
+          "Final_score": 0.0829,
+          "trend": "RED"
+        }
+      ]
+    },
+    {
+      "basket": "AI_AGENT_AUTOMATION_RPA",
+      "basket_kr": "AI_에이전트자동화",
+      "basket_name_kr": "AI_에이전트자동화",
+      "score": -1.71,
+      "top3_avg": -0.83,
+      "all_avg": -3.75,
+      "valid_count": 5,
+      "member_count": 5,
+      "top_members": [
+        {
+          "ticker": "PLTR",
+          "name": "PLTR",
+          "display": "PLTR",
+          "Signal_sco": 8.0,
+          "return_3m": 7.95,
+          "Final_score": 0.6165,
+          "trend": "LIME"
+        },
+        {
+          "ticker": "CRM",
+          "name": "CRM",
+          "display": "CRM",
+          "Signal_sco": -4.75,
+          "return_3m": -22.64,
+          "Final_score": 0.1771,
+          "trend": "PURPLE"
+        },
+        {
+          "ticker": "PATH",
+          "name": "PATH",
+          "display": "PATH",
+          "Signal_sco": -5.75,
+          "return_3m": -15.06,
+          "Final_score": 0.1929,
+          "trend": "PURPLE"
+        },
+        {
+          "ticker": "MSFT",
+          "name": "MSFT",
+          "display": "MSFT",
+          "Signal_sco": -6.25,
+          "return_3m": -3.34,
+          "Final_score": 0.2111,
+          "trend": "PURPLE"
+        },
+        {
+          "ticker": "NOW",
+          "name": "NOW",
+          "display": "NOW",
+          "Signal_sco": -10.0,
+          "return_3m": -32.91,
+          "Final_score": 0.0197,
+          "trend": "RED"
         }
       ]
     },
@@ -2528,9 +2529,9 @@
       "basket": "AI_STORAGE_CXL_SSD",
       "basket_kr": "AI_스토리지",
       "basket_name_kr": "AI_스토리지",
-      "score": -5.58,
-      "top3_avg": -5.58,
-      "all_avg": -5.58,
+      "score": -2.0,
+      "top3_avg": -2.0,
+      "all_avg": -2.0,
       "valid_count": 3,
       "member_count": 4,
       "top_members": [
@@ -2538,27 +2539,114 @@
           "ticker": "WDC",
           "name": "WDC",
           "display": "WDC",
-          "Signal_sco": -5.0,
-          "return_3m": -27.84,
-          "Final_score": 0.2472,
+          "Signal_sco": -2.0,
+          "return_3m": -32.29,
+          "Final_score": 0.2532,
           "trend": "-"
         },
         {
           "ticker": "STX",
           "name": "STX",
           "display": "STX",
-          "Signal_sco": -5.0,
-          "return_3m": -30.04,
-          "Final_score": 0.2454,
+          "Signal_sco": -2.0,
+          "return_3m": -36.11,
+          "Final_score": 0.2575,
           "trend": "-"
         },
         {
           "ticker": "005930",
           "name": "삼성전자",
           "display": "005930(삼성전자)",
-          "Signal_sco": -6.75,
-          "return_3m": -22.24,
-          "Final_score": 0.1386,
+          "Signal_sco": -2.0,
+          "return_3m": -21.72,
+          "Final_score": 0.3086,
+          "trend": "-"
+        }
+      ]
+    },
+    {
+      "basket": "AI_FOUNDRY",
+      "basket_kr": "AI_파운드리",
+      "basket_name_kr": "AI_파운드리",
+      "score": -2.75,
+      "top3_avg": -2.75,
+      "all_avg": -2.75,
+      "valid_count": 2,
+      "member_count": 2,
+      "top_members": [
+        {
+          "ticker": "005930",
+          "name": "삼성전자",
+          "display": "005930(삼성전자)",
+          "Signal_sco": -2.0,
+          "return_3m": -21.72,
+          "Final_score": 0.3086,
+          "trend": "-"
+        },
+        {
+          "ticker": "TSM",
+          "name": "TSM",
+          "display": "TSM",
+          "Signal_sco": -3.5,
+          "return_3m": -15.35,
+          "Final_score": 0.2464,
+          "trend": "-"
+        }
+      ]
+    },
+    {
+      "basket": "AI_CPU_SERVER",
+      "basket_kr": "AI_CPU서버",
+      "basket_name_kr": "AI_CPU서버",
+      "score": -2.81,
+      "top3_avg": -2.33,
+      "all_avg": -3.92,
+      "valid_count": 6,
+      "member_count": 6,
+      "top_members": [
+        {
+          "ticker": "INTC",
+          "name": "INTC",
+          "display": "INTC",
+          "Signal_sco": -1.25,
+          "return_3m": -42.09,
+          "Final_score": 0.2946,
+          "trend": "GREEN"
+        },
+        {
+          "ticker": "DELL",
+          "name": "DELL",
+          "display": "DELL",
+          "Signal_sco": -2.5,
+          "return_3m": -33.01,
+          "Final_score": 0.2101,
+          "trend": "-"
+        },
+        {
+          "ticker": "HPE",
+          "name": "HPE",
+          "display": "HPE",
+          "Signal_sco": -3.25,
+          "return_3m": -17.46,
+          "Final_score": 0.2219,
+          "trend": "-"
+        },
+        {
+          "ticker": "SMCI",
+          "name": "SMCI",
+          "display": "SMCI",
+          "Signal_sco": -4.75,
+          "return_3m": -36.46,
+          "Final_score": 0.1242,
+          "trend": "-"
+        },
+        {
+          "ticker": "ARM",
+          "name": "ARM",
+          "display": "ARM",
+          "Signal_sco": -5.5,
+          "return_3m": -33.54,
+          "Final_score": 0.1349,
           "trend": "-"
         }
       ]
@@ -2567,9 +2655,9 @@
       "basket": "AI_EDA_DESIGN_TOOLS",
       "basket_kr": "AI_EDA설계",
       "basket_name_kr": "AI_EDA설계",
-      "score": -5.62,
-      "top3_avg": -5.62,
-      "all_avg": -5.62,
+      "score": -3.0,
+      "top3_avg": -3.0,
+      "all_avg": -3.0,
       "valid_count": 2,
       "member_count": 2,
       "top_members": [
@@ -2577,75 +2665,132 @@
           "ticker": "CDNS",
           "name": "CDNS",
           "display": "CDNS",
-          "Signal_sco": -5.25,
-          "return_3m": 6.64,
-          "Final_score": 0.277,
+          "Signal_sco": -2.25,
+          "return_3m": 8.09,
+          "Final_score": 0.3388,
           "trend": "PURPLE"
         },
         {
           "ticker": "SNPS",
           "name": "SNPS",
           "display": "SNPS",
-          "Signal_sco": -6.0,
-          "return_3m": 10.68,
-          "Final_score": 0.261,
+          "Signal_sco": -3.75,
+          "return_3m": 9.01,
+          "Final_score": 0.2941,
           "trend": "RED"
         }
       ]
     },
     {
-      "basket": "AI_CPU_SERVER",
-      "basket_kr": "AI_CPU서버",
-      "basket_name_kr": "AI_CPU서버",
-      "score": -5.77,
-      "top3_avg": -5.5,
-      "all_avg": -6.42,
+      "basket": "AI_GPU_ACCELERATOR",
+      "basket_kr": "AI_GPU",
+      "basket_name_kr": "AI_GPU",
+      "score": -3.43,
+      "top3_avg": -2.92,
+      "all_avg": -4.62,
       "valid_count": 6,
       "member_count": 6,
       "top_members": [
         {
-          "ticker": "INTC",
-          "name": "INTC",
-          "display": "INTC",
-          "Signal_sco": -4.25,
-          "return_3m": -34.72,
-          "Final_score": 0.282,
+          "ticker": "091160",
+          "name": "KODEX반도체",
+          "display": "091160(KODEX반도체)",
+          "Signal_sco": 0.75,
+          "return_3m": -19.81,
+          "Final_score": 0.4126,
           "trend": "GREEN"
         },
+        {
+          "ticker": "SOXX",
+          "name": "SOXX",
+          "display": "SOXX",
+          "Signal_sco": -4.5,
+          "return_3m": -19.8,
+          "Final_score": 0.213,
+          "trend": "-"
+        },
+        {
+          "ticker": "SMH",
+          "name": "SMH",
+          "display": "SMH",
+          "Signal_sco": -5.0,
+          "return_3m": -20.62,
+          "Final_score": 0.1827,
+          "trend": "-"
+        },
+        {
+          "ticker": "446770",
+          "name": "ACE글로벌반도체TOP4",
+          "display": "446770(ACE글로벌반도체TOP4)",
+          "Signal_sco": -5.75,
+          "return_3m": -22.41,
+          "Final_score": 0.1838,
+          "trend": "-"
+        },
+        {
+          "ticker": "AMD",
+          "name": "AMD",
+          "display": "AMD",
+          "Signal_sco": -6.25,
+          "return_3m": -9.49,
+          "Final_score": 0.215,
+          "trend": "PURPLE"
+        }
+      ]
+    },
+    {
+      "basket": "AI_DATACENTER_REIT_SERVER",
+      "basket_kr": "AI_데이터센터",
+      "basket_name_kr": "AI_데이터센터",
+      "score": -3.63,
+      "top3_avg": -3.17,
+      "all_avg": -4.71,
+      "valid_count": 7,
+      "member_count": 7,
+      "top_members": [
         {
           "ticker": "DELL",
           "name": "DELL",
           "display": "DELL",
-          "Signal_sco": -5.5,
-          "return_3m": -32.56,
-          "Final_score": 0.1589,
+          "Signal_sco": -2.5,
+          "return_3m": -33.01,
+          "Final_score": 0.2101,
           "trend": "-"
         },
         {
           "ticker": "HPE",
           "name": "HPE",
           "display": "HPE",
-          "Signal_sco": -6.75,
-          "return_3m": -10.02,
-          "Final_score": 0.1871,
+          "Signal_sco": -3.25,
+          "return_3m": -17.46,
+          "Final_score": 0.2219,
           "trend": "-"
+        },
+        {
+          "ticker": "VRT",
+          "name": "VRT",
+          "display": "VRT",
+          "Signal_sco": -3.75,
+          "return_3m": -30.16,
+          "Final_score": 0.181,
+          "trend": "-"
+        },
+        {
+          "ticker": "EQIX",
+          "name": "EQIX",
+          "display": "EQIX",
+          "Signal_sco": -4.75,
+          "return_3m": -2.5,
+          "Final_score": 0.2918,
+          "trend": "PURPLE"
         },
         {
           "ticker": "SMCI",
           "name": "SMCI",
           "display": "SMCI",
-          "Signal_sco": -6.75,
-          "return_3m": -35.27,
-          "Final_score": 0.0873,
-          "trend": "-"
-        },
-        {
-          "ticker": "ARM",
-          "name": "ARM",
-          "display": "ARM",
-          "Signal_sco": -7.25,
-          "return_3m": -28.8,
-          "Final_score": 0.1392,
+          "Signal_sco": -4.75,
+          "return_3m": -36.46,
+          "Final_score": 0.1242,
           "trend": "-"
         }
       ]
@@ -2654,9 +2799,9 @@
       "basket": "AI_RAW_MATERIALS_COPPER_RAREEARTH",
       "basket_kr": "AI_원자재",
       "basket_name_kr": "AI_원자재",
-      "score": -5.94,
-      "top3_avg": -5.83,
-      "all_avg": -6.2,
+      "score": -4.33,
+      "top3_avg": -4.17,
+      "all_avg": -4.7,
       "valid_count": 5,
       "member_count": 5,
       "top_members": [
@@ -2664,190 +2809,46 @@
           "ticker": "REMX",
           "name": "REMX",
           "display": "REMX",
-          "Signal_sco": -5.0,
-          "return_3m": -36.57,
-          "Final_score": 0.2007,
+          "Signal_sco": -2.5,
+          "return_3m": -36.48,
+          "Final_score": 0.2612,
           "trend": "-"
         },
         {
           "ticker": "PICK",
           "name": "PICK",
           "display": "PICK",
-          "Signal_sco": -6.25,
-          "return_3m": -22.06,
-          "Final_score": 0.1753,
+          "Signal_sco": -5.0,
+          "return_3m": -22.92,
+          "Final_score": 0.209,
           "trend": "-"
         },
         {
           "ticker": "SCCO",
           "name": "SCCO",
           "display": "SCCO",
-          "Signal_sco": -6.25,
-          "return_3m": -24.4,
-          "Final_score": 0.1168,
+          "Signal_sco": -5.0,
+          "return_3m": -27.05,
+          "Final_score": 0.1642,
           "trend": "-"
         },
         {
           "ticker": "COPX",
           "name": "COPX",
           "display": "COPX",
-          "Signal_sco": -6.75,
-          "return_3m": -30.18,
-          "Final_score": 0.1167,
+          "Signal_sco": -5.5,
+          "return_3m": -32.51,
+          "Final_score": 0.1534,
           "trend": "-"
         },
         {
           "ticker": "FCX",
           "name": "FCX",
           "display": "FCX",
-          "Signal_sco": -6.75,
-          "return_3m": -27.77,
-          "Final_score": 0.0958,
-          "trend": "-"
-        }
-      ]
-    },
-    {
-      "basket": "AI_GPU_ACCELERATOR",
-      "basket_kr": "AI_GPU",
-      "basket_name_kr": "AI_GPU",
-      "score": -6.18,
-      "top3_avg": -5.92,
-      "all_avg": -6.79,
-      "valid_count": 6,
-      "member_count": 6,
-      "top_members": [
-        {
-          "ticker": "091160",
-          "name": "KODEX반도체",
-          "display": "091160(KODEX반도체)",
-          "Signal_sco": -4.25,
-          "return_3m": -22.18,
-          "Final_score": 0.218,
-          "trend": "-"
-        },
-        {
-          "ticker": "SMH",
-          "name": "SMH",
-          "display": "SMH",
-          "Signal_sco": -6.75,
-          "return_3m": -17.62,
-          "Final_score": 0.177,
-          "trend": "-"
-        },
-        {
-          "ticker": "SOXX",
-          "name": "SOXX",
-          "display": "SOXX",
-          "Signal_sco": -6.75,
-          "return_3m": -16.35,
-          "Final_score": 0.2069,
-          "trend": "-"
-        },
-        {
-          "ticker": "NVDA",
-          "name": "NVDA",
-          "display": "NVDA",
-          "Signal_sco": -7.0,
-          "return_3m": -31.91,
-          "Final_score": 0.0794,
-          "trend": "-"
-        },
-        {
-          "ticker": "AMD",
-          "name": "AMD",
-          "display": "AMD",
-          "Signal_sco": -8.0,
-          "return_3m": -2.9,
-          "Final_score": 0.2325,
-          "trend": "PURPLE"
-        }
-      ]
-    },
-    {
-      "basket": "AI_FOUNDRY",
-      "basket_kr": "AI_파운드리",
-      "basket_name_kr": "AI_파운드리",
-      "score": -6.37,
-      "top3_avg": -6.38,
-      "all_avg": -6.38,
-      "valid_count": 2,
-      "member_count": 2,
-      "top_members": [
-        {
-          "ticker": "TSM",
-          "name": "TSM",
-          "display": "TSM",
-          "Signal_sco": -6.0,
-          "return_3m": -11.56,
-          "Final_score": 0.226,
-          "trend": "-"
-        },
-        {
-          "ticker": "005930",
-          "name": "삼성전자",
-          "display": "005930(삼성전자)",
-          "Signal_sco": -6.75,
-          "return_3m": -22.24,
-          "Final_score": 0.1386,
-          "trend": "-"
-        }
-      ]
-    },
-    {
-      "basket": "AI_DATACENTER_REIT_SERVER",
-      "basket_kr": "AI_데이터센터",
-      "basket_name_kr": "AI_데이터센터",
-      "score": -6.6,
-      "top3_avg": -6.33,
-      "all_avg": -7.21,
-      "valid_count": 7,
-      "member_count": 7,
-      "top_members": [
-        {
-          "ticker": "DELL",
-          "name": "DELL",
-          "display": "DELL",
           "Signal_sco": -5.5,
-          "return_3m": -32.56,
-          "Final_score": 0.1589,
+          "return_3m": -30.56,
+          "Final_score": 0.1415,
           "trend": "-"
-        },
-        {
-          "ticker": "HPE",
-          "name": "HPE",
-          "display": "HPE",
-          "Signal_sco": -6.75,
-          "return_3m": -10.02,
-          "Final_score": 0.1871,
-          "trend": "-"
-        },
-        {
-          "ticker": "SMCI",
-          "name": "SMCI",
-          "display": "SMCI",
-          "Signal_sco": -6.75,
-          "return_3m": -35.27,
-          "Final_score": 0.0873,
-          "trend": "-"
-        },
-        {
-          "ticker": "VRT",
-          "name": "VRT",
-          "display": "VRT",
-          "Signal_sco": -6.75,
-          "return_3m": -27.71,
-          "Final_score": 0.1463,
-          "trend": "-"
-        },
-        {
-          "ticker": "EQIX",
-          "name": "EQIX",
-          "display": "EQIX",
-          "Signal_sco": -7.25,
-          "return_3m": -2.03,
-          "Final_score": 0.2698,
-          "trend": "PURPLE"
         }
       ]
     }
