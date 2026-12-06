@@ -4,25 +4,113 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 
 🔄 v3 캐시 갱신(refresh) 시작...
 ================================================================
-🔄 v3 캐시 갱신  (최근 10일: 20261124~20261204)  [병렬 워커4]
+🔄 v3 캐시 갱신  (최근 10일: 20261127~20261207)  [병렬 워커4]
    대상: 909종목  (NXT _AL: 573 / KRX pykrx: 336)
-   기존 캐시 last_date: 2026-12-03
+   기존 캐시 last_date: 2026-12-04
 ================================================================
-  진행 100/909  ok=100 fail=0  (17s)
-  진행 200/909  ok=200 fail=0  (33s)
-  진행 300/909  ok=300 fail=0  (47s)
-  진행 400/909  ok=400 fail=0  (64s)
-  진행 500/909  ok=500 fail=0  (79s)
-  진행 600/909  ok=600 fail=0  (93s)
-  진행 700/909  ok=700 fail=0  (109s)
-  진행 800/909  ok=800 fail=0  (125s)
-  진행 900/909  ok=900 fail=0  (130s)
-  진행 909/909  ok=909 fail=0  (131s)
+[kr_nxt_ohlcv] ka10081 request failed 011200_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 298050_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 015360_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 294870_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 095340_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 175330_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 001060_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 035900_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 105560_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 060980_AL: HTTPSConnectionPool(host='api.kiwoom.com', port=443): Read timed out. (read timeout=15)
+[kr_nxt_ohlcv] ka10081 request failed 002380_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 344820_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 093050_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 003550_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 051900_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 373220_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 032640_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 011070_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 066570_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 051910_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 079550_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 006260_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 010120_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 060370_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 229640_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 108320_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 001120_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+  진행 100/909  ok=73 fail=27  (45s)
+[kr_nxt_ohlcv] ka10081 request failed 108670_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 383800_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+  진행 200/909  ok=171 fail=29  (63s)
+[kr_nxt_ohlcv] ka10081 request failed 078600_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 006650_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 084010_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 439260_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 034020_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 131970_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 336260_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 003160_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 110990_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 376300_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 277810_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 090360_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 108490_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 241560_AL: HTTPSConnectionPool(host='api.kiwoom.com', port=443): Read timed out. (read timeout=15)
+[kr_nxt_ohlcv] ka10081 request failed 376900_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 032350_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 089860_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 023530_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 020150_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 280360_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 286940_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 004000_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 004990_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 005300_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 011170_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 328130_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 141080_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 058470_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 439090_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+  진행 300/909  ok=242 fail=58  (107s)
+  진행 400/909  ok=342 fail=58  (123s)
+[kr_nxt_ohlcv] ka10081 request failed 336370_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 248070_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 357780_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 036830_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 126720_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 236200_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 253450_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 026890_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 388210_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 096530_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 090430_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 458870_AL: HTTPSConnectionPool(host='api.kiwoom.com', port=443): Read timed out. (read timeout=15)
+  진행 500/909  ok=430 fail=70  (154s)
+[kr_nxt_ohlcv] ka10081 request failed 211050_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 049070_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 189300_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 287840_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 101930_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 249420_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 003120_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 003200_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 103590_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 271940_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+  진행 600/909  ok=520 fail=80  (179s)
+[kr_nxt_ohlcv] ka10081 request failed 005070_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 192400_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 284740_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 372320_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 115180_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 445680_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 259960_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 214150_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+  진행 700/909  ok=612 fail=88  (203s)
+  진행 800/909  ok=712 fail=88  (220s)
+  진행 900/909  ok=812 fail=88  (225s)
+  진행 909/909  ok=821 fail=88  (226s)
 ----------------------------------------------------------------
-✅ 갱신 완료: 신규 수집 909종목 / 실패 0
-   갱신 후 last_date: 2026-12-04
-💾 저장 완료: D:\py\report-us\stock_kr_ohlcv_v3.parquet  (524,395행 / 1180종목)
-📦 v3 캐시 사용: 1180종목 / 524,395행 / last_date=2026-12-04  (expected_recent≈2026-12-04)
+✅ 갱신 완료: 신규 수집 821종목 / 실패 88
+   갱신 후 last_date: 2026-12-07
+💾 저장 완료: D:\py\report-us\stock_kr_ohlcv_v3.parquet  (524,470행 / 1180종목)
+📦 v3 캐시 사용: 1180종목 / 524,470행 / last_date=2026-12-07  (expected_recent≈2026-12-07)
 
 ============================================================
 총 909개 종목 분석 중...
@@ -54,8 +142,6 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 진행중... 230/909
 진행중... 240/909
 진행중... 250/909
-★ MOM: 203650** (드림시큐리티) + 거래량 급증
-🏆 주도주: 203650** (드림시큐리티) - 6개월신고가 + 거래량폭증 + MA10 NXT:
 진행중... 260/909
 진행중... 270/909
 진행중... 280/909
@@ -76,17 +162,14 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 진행중... 430/909
 진행중... 440/909
 진행중... 450/909
-★ MOM: 456010** (아이씨티케이) + 거래량 급증
 진행중... 460/909
 진행중... 470/909
 진행중... 480/909
 진행중... 490/909
-★ MOM: 356680** (엑스게이트) + 거래량 급증
 진행중... 500/909
 진행중... 510/909
 진행중... 520/909
 진행중... 530/909
-✓ 발견: 030530** (원익홀딩스) - LIME 신호 + 거래량 급증
 진행중... 540/909
 진행중... 550/909
 진행중... 560/909
@@ -94,6 +177,7 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 진행중... 580/909
 진행중... 590/909
 진행중... 600/909
+★ MOM: 000650** (천일고속) + 거래량 급증
 진행중... 610/909
 진행중... 620/909
 진행중... 630/909
@@ -107,6 +191,7 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 진행중... 710/909
 진행중... 720/909
 진행중... 730/909
+✓ 발견: 125490** (한라캐스트) - GREEN 신호 + 거래량 급증
 진행중... 740/909
 진행중... 750/909
 진행중... 760/909
@@ -119,6 +204,7 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 진행중... 830/909
 진행중... 840/909
 진행중... 850/909
+✓ 발견: 053300** (한국정보인증) - LIME 신호 + 거래량 급증
 진행중... 870/909
 진행중... 900/909
 진행중... 909/909
@@ -136,8 +222,8 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
   nxt_count      : 573
   krx_count      : 336
   processed_count: 862
-  cache_last_date    : 2026-12-04
-  expected_recent    : 2026-12-04
+  cache_last_date    : 2026-12-07
+  expected_recent    : 2026-12-07
 ⚠️ kr_all_signal_snapshot.json 저장 실패: cannot access local variable 'json' where it is not associated with a value
 
 ================================================================================
@@ -145,65 +231,80 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 ================================================================================
 Ticker      	Name                	 Signal_sco	    수익률(%)	Final_score	NewSig    
 ------------------------------------------------------------
-356680**  	엑스게이트  	      13.50	     29.25	       0.99	-         
-456010**  	아이씨티케이 	      13.00	     33.58	       0.97	-         
-203650**  	드림시큐리티 	      11.75	     31.39	       0.89	🚀         
-100790**  	미래에셋벤처투	      10.50	     16.06	       0.79	-         
-347700**  	스피어    	      10.50	      6.98	       0.73	🆕LIME     
-030530**  	원익홀딩스  	       9.00	      3.97	       0.61	🆕LIME     
-010170    	대한광통신  	       8.00	      7.16	       0.59	🆕LIME     
-064400**  	LG씨엔에스 	       6.75	     25.17	       0.59	🆕LIME     
-069540    	빛과전자   	       7.50	      8.02	       0.57	🆕LIME     
-178320**  	서진시스템  	       6.25	      2.37	       0.45	-         
-028050    	삼성E&A  	       5.75	      6.49	       0.44	-         
-006340**  	대원전선   	       4.00	      8.23	       0.38	🆕GRN🔥     
-006360**  	GS건설   	       2.50	     10.59	       0.31	🆕GRN      
-001440**  	대한전선   	       2.00	     20.76	       0.31	🔥         
-047040    	대우건설   	       2.25	     10.35	       0.29	-         
-098460    	고영     	       1.50	     14.08	       0.27	🆕GRN🔥     
-403870    	HPSP   	       2.25	      4.19	       0.23	🔥         
-036930    	주성엔지니어링	       1.50	      5.96	       0.19	-         
-043260**  	성호전자   	       1.50	      1.10	       0.17	-         
-080220    	제주반도체  	       0.75	      6.97	       0.16	🆕GRN      
-353200    	대덕전자   	      -1.25	     11.17	       0.10	🆕GRN      
-009830    	한화솔루션  	      -1.25	      8.10	       0.07	-         
+092870    	엑시콘    	      15.00	      5.27	       0.99	-         
+053300**  	한국정보인증 	      14.50	     27.58	       0.97	🆕LIME     
+356680**  	엑스게이트  	      13.75	     22.44	       0.93	-         
+456010**  	아이씨티케이 	      13.75	     -6.39	       0.87	-         
+203650**  	드림시큐리티 	      12.50	     -1.53	       0.83	-         
+069540**  	빛과전자   	       8.50	     -2.30	       0.62	🆕LIME🔥    
+028050    	삼성E&A  	       7.75	      2.29	       0.61	🚀         
+010170    	대한광통신  	       7.50	     -3.82	       0.55	🆕GRN      
+064400**  	LG씨엔에스 	       8.50	     -8.82	       0.54	🆕LIME🔥    
+006340**  	대원전선   	       5.75	     -6.66	       0.44	-         
+253590**  	네오셈    	       4.25	      1.70	       0.42	🆕GRN      
+006360**  	GS건설   	       4.25	     -1.41	       0.41	🆕GRN      
+030530**  	원익홀딩스  	       5.25	     -9.39	       0.36	🆕PURPLE   
+178320**  	서진시스템  	       3.75	    -11.01	       0.28	-         
+403870    	HPSP   	       2.50	     -7.04	       0.25	-         
+001440**  	대한전선   	       2.75	     -9.22	       0.24	-         
+036930    	주성엔지니어링	       1.75	     -7.73	       0.21	🔥         
+240810    	원익IPS  	       1.00	     -6.53	       0.20	🆕GRN      
+080220    	제주반도체  	       1.00	     -6.86	       0.19	🆕GRN      
+009830    	한화솔루션  	       0.00	     -2.63	       0.17	-         
+353200    	대덕전자   	       0.75	     -6.88	       0.17	🆕GRN      
+043260**  	성호전자   	      -1.50	     -8.06	       0.03	-         
 
 【MOM(모멘텀) 돌파 종목: sco stat + spot2 만족】
 ------------------------------------------------------------
-356680**	MOM	엑스게이트	+29.25%	3,745억	
-456010**	MOM	아이씨티케이	+33.58%	2,795억	
-203650**	MOM	드림시큐리티	+31.39%	2,086억	
+000650**	MOM	천일고속	+2.86%	358억	
 
 【매수 신호 종목 (거래량 조건 포함)】
 ----------------------------------------
 
 【LIME 신호 종목 + spot2】
 ------------------------------------------------------------
-030530**	LIME	원익홀딩스	+3.97%	911억	
+053300**	LIME	한국정보인증	+27.58%	1,031억	
 
 【GREEN 신호 종목 + spot2】
 ------------------------------------------------------------
-없음
+125490**	GREEN	한라캐스트	-11.50%	262억	
 
 【RED / PURPLE 신호 종목】
 ------------------------------------------------------------
+030530    	RED	원익홀딩스	거래대금:87,487,846,800
+041190    	RED	우리기술투자	거래대금:10,314,161,425
+200470    	RED	에이팩트	거래대금:9,635,071,680
+041960    	RED	코미팜	거래대금:1,832,222,640
+016380    	RED	KG스틸	거래대금:1,619,549,610
+003620    	RED	KG모빌리티	거래대금:979,969,660
+010580    	RED	에스엠벡셀	거래대금:621,519,975
+136480    	RED	하림	거래대금:516,529,530
+001390    	RED	KG케미칼	거래대금:474,165,300
+067630    	RED	HLB생명과학	거래대금:353,665,370
+377740    	RED	바이오노트	거래대금:330,442,490
+121440    	RED	골프존홀딩스	거래대금:198,498,300
+051500    	RED	CJ프레시웨이	거래대금:0
 344820    	RED	KCC글라스	거래대금:0
-026960    	RED	동서	거래대금:0
+007390    	RED	네이처셀	거래대금:0
 089860    	RED	롯데렌탈	거래대금:0
-031430    	RED	신세계인터내셔날	거래대금:0
-381970    	RED	KG모빌리티플랫폼	거래대금:0
-034950    	RED	한국기업평가	거래대금:0
+031210    	RED	서울보증보험	거래대금:0
+004170    	RED	신세계	거래대금:0
+003690    	RED	코리안리	거래대금:0
+131290    	RED	티에스이	거래대금:0
+441270    	RED	파인엠텍	거래대금:0
+078350    	RED	한양디지텍	거래대금:0
+183300    	RED	코미코	거래대금:0
 
 【📊 주도주 (6개월신고가98% + 거래량전일×8&5일평균×2.5 + 거래대금2000억 + MA10/20/60 위)】
 ------------------------------------------------------------
-203650**  	+31.39%	드림시큐리티	2,086억	MA10	11.8	
+없음
 
 【💥 SPOT 신호 종목 (9개월신고가98% + 거래량전일×6&20일평균×5 + 거래대금1000억 + MA10/20/60 위)】
 ------------------------------------------------------------
 없음
-✅ kr_52w_high.json 저장: 9개
- - 0kr_gann.txt          : 🔥 GANN(불기둥) 신호 종목 (총 33개, 거래대금 필터 적용)
- - 0kr_gann_tv.txt       : 🔥 GANN KRX:티커 형식 (총 33개, 거래대금 필터 적용)
+✅ kr_52w_high.json 저장: 6개
+ - 0kr_gann.txt          : 🔥 GANN(불기둥) 신호 종목 (총 19개, 거래대금 필터 적용)
+ - 0kr_gann_tv.txt       : 🔥 GANN KRX:티커 형식 (총 19개, 거래대금 필터 적용)
  - kr_gann_fire_set.json : 🔥 make_index_kr.py 전달용 저장 완료 (상세정보 포함)
 
 ✓ 파일 저장 완료!
@@ -213,14 +314,14 @@ Ticker      	Name                	 Signal_sco	    수익률(%)	Final_score	NewSi
  - kor_red.txt           : RED / PURPLE (티커만)
  - kor_spot.txt          : 💥 SPOT 신호 (티커만)
  - kor_spot_tv_input.txt : 💥 SPOT KRX:티커 형식 (TradingView용)
- - kor_mom_rocket.txt    : 🚀 inv3 신호 종목 (총 15개)
+ - kor_mom_rocket.txt    : 🚀 inv3 신호 종목 (총 19개)
  - 0_1887buy_momgreen.txt: MOM -> GREEN 순서, 거래대금 내림차순
- - 0_1887buy_momgreen.txt: MOM(3) + GREEN(0) 합산, 중복제거 총 3개
+ - 0_1887buy_momgreen.txt: MOM(1) + GREEN(1) 합산, 중복제거 총 2개
  - 0_1887buy_spotlime.txt: SPOT(0) + LIME(1) 합산, 중복제거 총 1개
- - kr_low_point_data.json             : 저점 신호 (14개)
+ - kr_low_point_data.json             : 저점 신호 (7개)
  - kr_afterflat_data.json             : 횡보돌파 신호 (0개)
  - bekta.txt / 0dolpa_afterflat.txt      : TradingView용 저장 완료
-요약: LIME:1 MOM:3 GREEN:0 RED:6 SPOT:0 주도주:1
+요약: LIME:1 MOM:1 GREEN:1 RED:23 SPOT:0 주도주:0
 
 ============================================================
 📊 SCO 기준 종목 분포
@@ -229,14 +330,14 @@ Ticker      	Name                	 Signal_sco	    수익률(%)	Final_score	NewSi
 실제 분석 완료: 862개
 
 분포:
-  sco >= 12: 78개 (9.0%)
-  0 <= sco < 12: 524개 (60.8%)
-  sco < 0: 260개 (30.2%)
+  sco >= 12: 53개 (6.1%)
+  0 <= sco < 12: 496개 (57.5%)
+  sco < 0: 313개 (36.3%)
 
 합계 검증: 862 == 862?
 
 ✅ report_kr.txt 저장 완료: D:\py\report-us\report_kr_summary.txt
 
 ============================================================
-⏱  총 실행시간: 4분 53초 (293.9s)  [v3 캐시 모드]
+⏱  총 실행시간: 6분 36초 (396.9s)  [v3 캐시 모드]
 ============================================================

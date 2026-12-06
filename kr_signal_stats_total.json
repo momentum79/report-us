@@ -1,64 +1,68 @@
 {
-    "avg_sco": -0.0,
+    "avg_sco": 0.3,
     "total_cnt": 130,
     "valid_cnt": 130,
     "atr_excl_cnt": 0,
-    "sco_pos": 63,
-    "sco_neg": 67,
-    "sco_strong": 6,
-    "sco_zone_neg": 67,
-    "sco_zone_weak": 53,
-    "sco_zone_mid": 4,
-    "sco_zone_strong": 6,
+    "sco_pos": 71,
+    "sco_neg": 59,
+    "sco_strong": 5,
+    "sco_zone_neg": 59,
+    "sco_zone_weak": 60,
+    "sco_zone_mid": 6,
+    "sco_zone_strong": 5,
     "strong_count": 5,
-    "top3_avg_sco": 13.0,
+    "top3_avg_sco": 13.75,
     "top3_avg_pos": 1.0,
     "kospi_trend": "GREEN",
     "kosdaq_trend": "GREEN",
     "sp500_trend": "-",
-    "nasdaq_trend": "-",
-    "kospi_sco": 0.75,
-    "kosdaq_sco": 3.0,
-    "sp500_sco": 0.0,
-    "nasdaq_sco": -1.25,
+    "nasdaq_trend": "GREEN",
+    "kospi_sco": 1.0,
+    "kosdaq_sco": 2.0,
+    "sp500_sco": -0.75,
+    "nasdaq_sco": -0.25,
     "euro_trend": "RED",
     "india_trend": "-",
     "nikkei_trend": "-",
     "shanghai_trend": "RED",
     "hongkong_trend": "RED",
     "brazil_trend": "GREEN",
-    "kospi_mult": 0.6,
-    "nasdaq_mult": 0.3,
-    "invest_pct": 0.0,
-    "invest_amount_total": 0,
+    "kospi_mult": 0.5,
+    "nasdaq_mult": 0.4,
+    "invest_pct": 6.3,
+    "invest_amount_total": 6325187,
     "internal_weights": [
-        31.9035,
-        30.563,
-        26.8097,
-        10.7239
+        34.2679,
+        25.2336,
+        19.73,
+        10.3842,
+        10.3842
     ],
-    "n_holdings": 4,
+    "n_holdings": 5,
     "holdings_tickers": [
-        "CIBR",
         "IBB",
+        "CIBR",
+        "XBI",
         "XLU",
         "XLY"
     ],
     "final_ratios": {
-        "CIBR": 0.0,
-        "IBB": 0.0,
-        "XLU": 0.0,
-        "XLY": 0.0
+        "IBB": 2.63,
+        "CIBR": 1.62,
+        "XBI": 1.01,
+        "XLU": 0.53,
+        "XLY": 0.53
     },
     "top3_tickers": [
-        "CIBR",
         "IBB",
-        "XLU"
+        "CIBR",
+        "XBI"
     ],
     "allocation_map_used": [
-        35,
-        30,
-        25,
+        33,
+        27,
+        20,
+        10,
         10
     ],
     "score_model": {
@@ -67,24 +71,14 @@
         "stability": "downside_vol63_45 + mdd126_35 + vol_spike_20",
         "final": "base * (0.80 + 0.20 * stability) * atr_penalty"
     },
-    "update_time": "2026-12-04 07:03:15",
-    "liq_rejected": [
-        {
-            "ticker": "475050",
-            "name": "K팝",
-            "avg_tv_eok": 138.7,
-            "min_tv_eok": 66.3,
-            "min_eok": 200,
-            "min_day_eok": 80,
-            "fail_on": "avg"
-        }
-    ],
+    "update_time": "2026-12-07 07:46:52",
+    "liq_rejected": [],
     "liq_thresholds": {
         "KR": 200,
         "US": 1000,
         "KR_min_day": 80,
         "US_min_day": 400,
         "lookback": 20,
-        "usd_krw": 1336.1
+        "usd_krw": 1331.0
     }
 }
