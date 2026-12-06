@@ -235,6 +235,8 @@ TAG_ORDER = [
     "업비트SCO-Top3", "업비트SCO-15분", "바이낸스SCO-Top3",
     # BTC/ETH 국면 비중봇 v6 (2026-10-05, 매일 09:01) - btceth_regime_v6_orders.jsonl replay
     "업비트국면v6",
+    # 김프 수렴차익 (2026-12-06, coin/kimp_arb/conv_live.py) - 업비트 현물 + 바이낸스 선물 동시, 분 단위. 일지 jsonl replay
+    "김프차익",
     # ── 자산배분 (리밸런싱) ──
     "통합ETF",
     # ── 수동 (사람이 직접 매수) ──
@@ -264,7 +266,7 @@ TAG_UNIT = {
     "5minHL": "min", "5minHL2": "min", "5minHL_동시": "min", "5minHL_미분류": "min",
     "기타(8042)": "min", "저점사다리": "min", "통합": "mix", "수동합계": "mix",
     "업비트SCO-Top3": "day", "업비트SCO-15분": "min", "바이낸스SCO-Top3": "day",
-    "업비트국면v6": "day",
+    "업비트국면v6": "day", "김프차익": "min",
     "KR_TR_CHART": "day", "US_TR_CHART": "day", "UP_TR_CHART": "day", "BN_TR_CHART": "day",
 }
 
@@ -1068,6 +1070,10 @@ COIN_SCO15_CSV = os.path.join(BASE_DIR, "coin", "0order", "0_upbit_sco15m_trades
 COIN_BOT_UP_RG6 = "업비트국면v6"
 COIN_RG6_JSONL = os.path.join(BASE_DIR, "coin", "0order", "btceth_regime_v6_orders.jsonl")
 BINAN_TR_LEDGER = os.path.join(BASE_DIR, "coin_binan", "ledger", "binan_tr_futures_live.json")
+# 김프 수렴차익 (2026-12-06). 일지 1줄 = 완결 1건(TRADE_CLOSE) 또는 진입취소(TRADE_ABORT). pnl_krw 는 두 다리 수수료·펀딩까지 뺀 원화 순손익.
+# 코인빌리기 수수료(LEND_REPAY_DONE.final_fee_krw_est)는 금액(REALIZATIONS)에만 넣고 건수·승률엔 안 넣는다.
+COIN_BOT_KIMP = "김프차익"
+KIMP_JOURNAL = os.path.join(BASE_DIR, "coin", "kimp_arb", "journal", "kimp_conv_journal.jsonl")
 BINAN_FEE_BUY = 0.0002     # USDT-M 선물 maker (진입=지정가)
 BINAN_FEE_SELL = 0.0005    # taker (청산=시장가)
 COIN_DUST = 1e-9
@@ -1237,6 +1243,42 @@ def build_coin_bot_trips(verbose=True):
             t, r = _coin_replay(COIN_BOT_UP_RG6, "coin_rg6", code, evs, COIN_FEE, COIN_FEE, "KRW")
             trips.extend(t)
             reals.extend(r)
+
+    if os.path.exists(KIMP_JOURNAL):
+        with open(KIMP_JOURNAL, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                if e.get("mode") != "LIVE":
+                    continue
+                ev = e.get("event")
+                if ev in ("TRADE_CLOSE", "TRADE_ABORT"):
+                    t_in = datetime.fromtimestamp(float(e.get("t_in") or e.get("ts")))
+                    t_out = datetime.fromtimestamp(float(e.get("t_out") or e.get("ts")))
+                    net = float(e.get("pnl_krw") or 0)
+                    fees = float(e.get("up_fee_krw") or 0) + float(e.get("bn_fee_usdt") or 0) * float(e.get("k_out") or 0)
+                    basis = float(e.get("size_krw") or 0) or 1.0
+                    code = f"{e.get('coin')}-{e.get('side')}" + ("-취소" if ev == "TRADE_ABORT" else "")
+                    t = {"bot": COIN_BOT_KIMP, "source": "kimp_conv", "code": code, "name": code,
+                         "entry_dt": t_in, "exit_dt": t_out,
+                         "avg_entry": float(e.get("up_in") or 0), "avg_exit": float(e.get("up_out") or 0),
+                         "qty": float(e.get("up_qty") or 0),
+                         "pnl_pct": (net + fees) / basis * 100.0, "pnl_amt": net + fees,
+                         "kind": "COIN", "ccy": "KRW", "fee_tax": fees,
+                         "net_pnl_amt": net, "net_pnl_pct": net / basis * 100.0,
+                         "hold_min": max(0.0, (t_out - t_in).total_seconds() / 60.0),
+                         "hold_day": max(0, (t_out.date() - t_in.date()).days)}
+                    trips.append(t)
+                    reals.append(dict(t))
+                elif ev == "LEND_REPAY_DONE" and not e.get("auto") and float(e.get("final_fee_krw_est") or 0) > 0:   # 자동대여 수수료는 거래 pnl_krw 에 포함
+                    dt = datetime.fromtimestamp(float(e["ts"]))
+                    fee = float(e["final_fee_krw_est"])
+                    reals.append({"bot": COIN_BOT_KIMP, "source": "kimp_lend", "code": f"{e.get('coin')}-대여수수료",
+                                  "name": f"{e.get('coin')}-대여수수료", "entry_dt": dt, "exit_dt": dt, "avg_entry": 0.0,
+                                  "avg_exit": 0.0, "qty": 0.0, "pnl_pct": 0.0, "pnl_amt": 0.0, "kind": "COIN", "ccy": "KRW",
+                                  "fee_tax": fee, "net_pnl_amt": -fee, "net_pnl_pct": 0.0, "hold_min": 0.0, "hold_day": 0})
 
     # 부분청산 회계는 컷오프 도래 후에만 켜진다(build_report 가 rf 로 거른다).
     REALIZATIONS.extend(reals)
