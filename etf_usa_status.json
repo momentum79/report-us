@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07 07:53",
+  "generated_at": "2026-12-08 07:10",
   "sections": [
     {
       "num": "1",
@@ -50,7 +50,7 @@
       ],
       "rows": [],
       "dropped": [],
-      "error": "return_code=7, return_msg=서비스를 처리하는 중에 오류가 발생했습니다[1631]"
+      "error": null
     },
     {
       "num": "2",
@@ -99,9 +99,70 @@
           "kind": "text"
         }
       ],
-      "rows": [],
+      "rows": [
+        {
+          "rank": "1",
+          "stk_cd": "SOXL",
+          "_end_price": "-33.4500",
+          "flu_rt": "-12.43",
+          "_trde_amt": "-4274485051.2000003",
+          "_start_volume": "335871940",
+          "_end_volume": "127787296",
+          "stk_nm": "미국 반도체 3배 디렉시온 ETF"
+        },
+        {
+          "rank": "2",
+          "stk_cd": "TQQQ",
+          "_end_price": "-47.0600",
+          "flu_rt": "-4.72",
+          "_trde_amt": "-2716465462.88",
+          "_start_volume": "111920354",
+          "_end_volume": "57723448",
+          "stk_nm": "QQQ 레버리지 3배 프로셰어즈 ETF"
+        },
+        {
+          "rank": "3",
+          "stk_cd": "SOXS",
+          "_end_price": "+52.2600",
+          "flu_rt": "+12.61",
+          "_trde_amt": "2642129671.74",
+          "_start_volume": "126305399",
+          "_end_volume": "50557399",
+          "stk_nm": "미국 반도체 인버스 3배 디렉시온 ETF"
+        },
+        {
+          "rank": "4",
+          "stk_cd": "SQQQ",
+          "_end_price": "+46.8484",
+          "flu_rt": "+4.71",
+          "_trde_amt": "1549069096.4364",
+          "_start_volume": "64800343",
+          "_end_volume": "33065571",
+          "stk_nm": "QQQ 인버스 3배 프로셰어즈 ETF"
+        },
+        {
+          "rank": "5",
+          "stk_cd": "NVDL",
+          "_end_price": "-10.2100",
+          "flu_rt": "-11.83",
+          "_trde_amt": "-387628245.08000004",
+          "_start_volume": "61946350",
+          "_end_volume": "37965548",
+          "stk_nm": "엔비디아 2배 그래닛셰어즈 ETF"
+        },
+        {
+          "rank": "6",
+          "stk_cd": "MUU",
+          "_end_price": "-11.5007",
+          "flu_rt": "-14.75",
+          "_trde_amt": "-285270654.2438",
+          "_start_volume": "43830597",
+          "_end_volume": "24804634",
+          "stk_nm": "마이크론 테크놀로지 2배 디렉시온 ETF"
+        }
+      ],
       "dropped": [],
-      "error": "return_code=7, return_msg=서비스를 처리하는 중에 오류가 발생했습니다[1631]"
+      "error": null
     },
     {
       "num": "3",
@@ -140,19 +201,360 @@
           "kind": "change"
         }
       ],
-      "rows": [],
+      "rows": [
+        {
+          "rank": "1",
+          "stk_nm": "자동차관련부품",
+          "perf_1d": "0.65",
+          "perf_5d": "1.87",
+          "perf_1m": "6.40",
+          "perf_3m": "-12.57"
+        },
+        {
+          "rank": "2",
+          "stk_nm": "해운",
+          "perf_1d": "-0.39",
+          "perf_5d": "4.75",
+          "perf_1m": "3.40",
+          "perf_3m": "-6.06"
+        },
+        {
+          "rank": "3",
+          "stk_nm": "가정및개인용품",
+          "perf_1d": "0.13",
+          "perf_5d": "1.66",
+          "perf_1m": "3.00",
+          "perf_3m": "16.38"
+        },
+        {
+          "rank": "4",
+          "stk_nm": "바이오",
+          "perf_1d": "-0.33",
+          "perf_5d": "2.68",
+          "perf_1m": "2.90",
+          "perf_3m": "18.97"
+        },
+        {
+          "rank": "5",
+          "stk_nm": "음식료소매",
+          "perf_1d": "-0.62",
+          "perf_5d": "1.96",
+          "perf_1m": "2.70",
+          "perf_3m": "17.07"
+        },
+        {
+          "rank": "6",
+          "stk_nm": "우주항공및국방",
+          "perf_1d": "-1.97",
+          "perf_5d": "0.99",
+          "perf_1m": "0.98",
+          "perf_3m": "1.59"
+        },
+        {
+          "rank": "7",
+          "stk_nm": "상업및전문서비스",
+          "perf_1d": "-0.10",
+          "perf_5d": "0.0",
+          "perf_1m": "0.52",
+          "perf_3m": "10.29"
+        },
+        {
+          "rank": "8",
+          "stk_nm": "건설및건축제폼",
+          "perf_1d": "-3.69",
+          "perf_5d": "0.56",
+          "perf_1m": "0.48",
+          "perf_3m": "-6.86"
+        },
+        {
+          "rank": "9",
+          "stk_nm": "레져서비스및제품",
+          "perf_1d": "-0.41",
+          "perf_5d": "0.91",
+          "perf_1m": "0.33",
+          "perf_3m": "12.45"
+        },
+        {
+          "rank": "10",
+          "stk_nm": "미디어",
+          "perf_1d": "1.57",
+          "perf_5d": "-1.18",
+          "perf_1m": "0.22",
+          "perf_3m": "-9.23"
+        },
+        {
+          "rank": "11",
+          "stk_nm": "보험",
+          "perf_1d": "-0.04",
+          "perf_5d": "-1.04",
+          "perf_1m": "0.11",
+          "perf_3m": "5.29"
+        },
+        {
+          "rank": "12",
+          "stk_nm": "에너지및관련서비스",
+          "perf_1d": "-0.13",
+          "perf_5d": "0.95",
+          "perf_1m": "-0.08",
+          "perf_3m": "-4.35"
+        },
+        {
+          "rank": "13",
+          "stk_nm": "제약",
+          "perf_1d": "0.04",
+          "perf_5d": "1.59",
+          "perf_1m": "-0.29",
+          "perf_3m": "12.87"
+        },
+        {
+          "rank": "14",
+          "stk_nm": "무역회사",
+          "perf_1d": "-1.42",
+          "perf_5d": "2.28",
+          "perf_1m": "-0.55",
+          "perf_3m": "8.04"
+        },
+        {
+          "rank": "15",
+          "stk_nm": "운송인프라(도로선로)",
+          "perf_1d": "-1.33",
+          "perf_5d": "0.08",
+          "perf_1m": "-0.62",
+          "perf_3m": "-0.23"
+        },
+        {
+          "rank": "16",
+          "stk_nm": "음식료및담배생산",
+          "perf_1d": "0.12",
+          "perf_5d": "1.41",
+          "perf_1m": "-0.63",
+          "perf_3m": "5.19"
+        },
+        {
+          "rank": "17",
+          "stk_nm": "복합기업",
+          "perf_1d": "-1.52",
+          "perf_5d": "-0.15",
+          "perf_1m": "-0.85",
+          "perf_3m": "2.56"
+        },
+        {
+          "rank": "18",
+          "stk_nm": "소비자서비스",
+          "perf_1d": "0.22",
+          "perf_5d": "0.99",
+          "perf_1m": "-1.66",
+          "perf_3m": "-2.23"
+        },
+        {
+          "rank": "19",
+          "stk_nm": "화학",
+          "perf_1d": "-1.66",
+          "perf_5d": "-0.71",
+          "perf_1m": "-2.48",
+          "perf_3m": "-0.16"
+        },
+        {
+          "rank": "20",
+          "stk_nm": "자동차",
+          "perf_1d": "-8.23",
+          "perf_5d": "-8.50",
+          "perf_1m": "-2.81",
+          "perf_3m": "1.32"
+        },
+        {
+          "rank": "21",
+          "stk_nm": "항공사및항공운송",
+          "perf_1d": "-2.89",
+          "perf_5d": "-0.63",
+          "perf_1m": "-2.97",
+          "perf_3m": "4.48"
+        },
+        {
+          "rank": "22",
+          "stk_nm": "기계및전기장비",
+          "perf_1d": "-2.70",
+          "perf_5d": "-0.10",
+          "perf_1m": "-2.98",
+          "perf_3m": "-8.86"
+        },
+        {
+          "rank": "23",
+          "stk_nm": "건강관리장비및서비스",
+          "perf_1d": "0.07",
+          "perf_5d": "0.16",
+          "perf_1m": "-3.42",
+          "perf_3m": "7.52"
+        },
+        {
+          "rank": "24",
+          "stk_nm": "소재산업(기타)",
+          "perf_1d": "-1.04",
+          "perf_5d": "-2.30",
+          "perf_1m": "-3.53",
+          "perf_3m": "1.67"
+        },
+        {
+          "rank": "25",
+          "stk_nm": "건축자재",
+          "perf_1d": "-3.36",
+          "perf_5d": "-2.75",
+          "perf_1m": "-3.94",
+          "perf_3m": "1.93"
+        },
+        {
+          "rank": "26",
+          "stk_nm": "도/소매",
+          "perf_1d": "0.06",
+          "perf_5d": "-1.34",
+          "perf_1m": "-4.14",
+          "perf_3m": "-0.05"
+        },
+        {
+          "rank": "27",
+          "stk_nm": "상업은행",
+          "perf_1d": "-0.62",
+          "perf_5d": "-1.73",
+          "perf_1m": "-6.54",
+          "perf_3m": "-11.68"
+        },
+        {
+          "rank": "28",
+          "stk_nm": "금속및채광",
+          "perf_1d": "-1.17",
+          "perf_5d": "3.73",
+          "perf_1m": "-8.53",
+          "perf_3m": "-17.89"
+        },
+        {
+          "rank": "29",
+          "stk_nm": "섬유의복및호화제품",
+          "perf_1d": "-2.70",
+          "perf_5d": "-4.97",
+          "perf_1m": "-9.14",
+          "perf_3m": "3.26"
+        },
+        {
+          "rank": "30",
+          "stk_nm": "가정용내구재",
+          "perf_1d": "-1.07",
+          "perf_5d": "-3.29",
+          "perf_1m": "-10.27",
+          "perf_3m": "0.12"
+        }
+      ],
       "dropped": [],
-      "error": "return_code=7, return_msg=서비스를 처리하는 중에 오류가 발생했습니다[1631]"
+      "error": null
     },
     {
       "num": "4",
       "api_id": "usa23100",
       "title": "업종별 등락률 상위",
       "highlight_column": null,
-      "columns": [],
-      "rows": [],
+      "columns": [
+        {
+          "key": "rank",
+          "label": "순위",
+          "kind": "text"
+        },
+        {
+          "key": "stk_cd",
+          "label": "티커",
+          "kind": "text"
+        },
+        {
+          "key": "_start_price",
+          "label": "시가",
+          "kind": "price"
+        },
+        {
+          "key": "_end_price",
+          "label": "현재가",
+          "kind": "price"
+        },
+        {
+          "key": "flu_rt",
+          "label": "등락률",
+          "kind": "change"
+        },
+        {
+          "key": "_end_volume",
+          "label": "거래량",
+          "kind": "int"
+        },
+        {
+          "key": "stk_nm",
+          "label": "종목명",
+          "kind": "text"
+        }
+      ],
+      "rows": [
+        {
+          "rank": "1",
+          "stk_cd": "JLHL",
+          "_start_price": "+4.7100",
+          "_end_price": "+9.7314",
+          "flu_rt": "+130.22",
+          "_end_volume": "11506836",
+          "stk_nm": "쥐룽 홀딩"
+        },
+        {
+          "rank": "2",
+          "stk_cd": "MOD",
+          "_start_price": "+207.0000",
+          "_end_price": "+190.6000",
+          "flu_rt": "+33.67",
+          "_end_volume": "5676684",
+          "stk_nm": "모덱서스 솔루션스"
+        },
+        {
+          "rank": "3",
+          "stk_cd": "TSLQ",
+          "_start_price": "+14.6700",
+          "_end_price": "+14.9900",
+          "flu_rt": "+21.87",
+          "_end_volume": "7500076",
+          "stk_nm": "테슬라 인버스 2배 AXS ETF"
+        },
+        {
+          "rank": "4",
+          "stk_cd": "TSDD",
+          "_start_price": "+6.1000",
+          "_end_price": "+6.2109",
+          "flu_rt": "+21.31",
+          "_end_volume": "7748774",
+          "stk_nm": "테슬라 인버스 2배 그래닛셰어즈 ETF"
+        },
+        {
+          "rank": "5",
+          "stk_cd": "ANTD",
+          "_start_price": "+7.0825",
+          "_end_price": "+7.6307",
+          "flu_rt": "+20.36",
+          "_end_volume": "13199189",
+          "stk_nm": "디렉시온 앤트로픽(ANT) -2X"
+        },
+        {
+          "rank": "6",
+          "stk_cd": "ANDD",
+          "_start_price": "+7.0250",
+          "_end_price": "+7.6100",
+          "flu_rt": "+20.03",
+          "_end_volume": "5359681",
+          "stk_nm": "레버리지셰어즈 앤트로픽(ANT) -2X"
+        },
+        {
+          "rank": "7",
+          "stk_cd": "MUZ",
+          "_start_price": "+9.0000",
+          "_end_price": "+9.1618",
+          "flu_rt": "+14.52",
+          "_end_volume": "5299457",
+          "stk_nm": "디파이언스 마이크론 테크놀로지(MU) -2X"
+        }
+      ],
       "dropped": [],
-      "error": "return_code=7, return_msg=서비스를 처리하는 중에 오류가 발생했습니다[1631]"
+      "error": null
     }
   ]
 }
