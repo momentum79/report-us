@@ -2,9 +2,65 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
   import pkg_resources
 ✅ NXT/선 종목 수: 596개
 
+🔄 v3 캐시 갱신(refresh) 시작...
+================================================================
+🔄 v3 캐시 갱신  (최근 10일: 20261129~20261209)  [병렬 워커4]
+   대상: 909종목  (NXT _AL: 573 / KRX pykrx: 336)
+   기존 캐시 last_date: 2026-12-08
+================================================================
+  진행 100/909  ok=100 fail=0  (17s)
+[kr_nxt_ohlcv] ka10081 request failed 010950_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 034120_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 005090_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 034730_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 011790_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 018670_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 006120_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 302440_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 326030_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 218410_AL: HTTPSConnectionPool(host='api.kiwoom.com', port=443): Read timed out. (read timeout=15)
+[kr_nxt_ohlcv] ka10081 request failed 402340_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 361610_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 096770_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 285130_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+  진행 200/909  ok=186 fail=14  (49s)
+[kr_nxt_ohlcv] ka10081 request failed 003160_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 110990_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 376300_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 277810_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+  진행 300/909  ok=282 fail=18  (67s)
+  진행 400/909  ok=382 fail=18  (83s)
+  진행 500/909  ok=482 fail=18  (96s)
+  진행 600/909  ok=582 fail=18  (111s)
+[kr_nxt_ohlcv] ka10081 request failed 003240_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 323280_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 044490_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 095610_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 475960_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 199800_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 117730_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 064760_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 340570_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 131290_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 425420_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 356860_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 034230_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 214450_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 441270_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+[kr_nxt_ohlcv] ka10081 request failed 140860_AL: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))
+  진행 700/909  ok=666 fail=34  (142s)
+  진행 800/909  ok=766 fail=34  (158s)
+  진행 900/909  ok=866 fail=34  (163s)
+  진행 909/909  ok=875 fail=34  (164s)
+----------------------------------------------------------------
+✅ 갱신 완료: 신규 수집 875종목 / 실패 34
+   갱신 후 last_date: 2026-12-09
+💾 저장 완료: D:\py\report-us\stock_kr_ohlcv_v3.parquet  (524,632행 / 1180종목)
+📦 v3 캐시 사용: 1180종목 / 524,632행 / last_date=2026-12-09  (expected_recent≈2026-12-09)
 
 ============================================================
 총 909개 종목 분석 중...
+[v3 캐시 모드] NXT=573 KRX=336
 ============================================================
 
 진행중... 10/909
@@ -39,10 +95,8 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 진행중... 300/909
 진행중... 310/909
 진행중... 320/909
-✓ 발견: 126340** (비나텍) - GREEN 신호 + 거래량 급증
 진행중... 330/909
 진행중... 340/909
-★ MOM: 018260** (삼성에스디에스) + 거래량 급증
 진행중... 350/909
 진행중... 360/909
 진행중... 370/909
@@ -64,7 +118,6 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 진행중... 530/909
 진행중... 540/909
 진행중... 550/909
-✓ 발견: 457190** (이수스페셜티케미컬) - LIME 신호 + 거래량 급증
 진행중... 560/909
 진행중... 570/909
 진행중... 580/909
@@ -96,17 +149,25 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 진행중... 830/909
 진행중... 840/909
 진행중... 850/909
-✓ 발견: 053300** (한국정보인증) - LIME 신호 + 거래량 급증
-진행중... 860/909
 진행중... 870/909
-진행중... 880/909
-진행중... 890/909
 진행중... 900/909
 진행중... 909/909
 
 ============================================================
 스캔 완료!
 ============================================================
+
+------------------------------------------------------------
+📦 v3 캐시 검증 카운터
+------------------------------------------------------------
+  cache_v3_hit   : 862
+  cache_v3_miss  : 0
+  cache_v3_short : 47  (210봉 미만)
+  nxt_count      : 573
+  krx_count      : 336
+  processed_count: 862
+  cache_last_date    : 2026-12-09
+  expected_recent    : 2026-12-09
 ⚠️ kr_all_signal_snapshot.json 저장 실패: cannot access local variable 'json' where it is not associated with a value
 
 ================================================================================
@@ -114,65 +175,46 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 ================================================================================
 Ticker      	Name                	 Signal_sco	    수익률(%)	Final_score	NewSig    
 ------------------------------------------------------------
-053300**  	한국정보인증 	      16.00	      0.55	       0.91	🆕LIME     
-263860**  	지니언스   	      16.00	     -6.65	       0.86	-         
-053800    	안랩     	      13.50	      3.27	       0.85	🆕LIME     
-018260**  	삼성에스디에스	      13.00	      3.38	       0.83	-         
-356680**  	엑스게이트  	      15.00	     -4.12	       0.82	-         
-456010**  	아이씨티케이 	      15.00	     -7.22	       0.82	-         
-042000**  	카페24   	      10.75	     28.56	       0.80	🚀         
-028050    	삼성E&A  	      12.50	      1.48	       0.79	🆕LIME🔥    
-000500    	가온전선   	      12.25	      1.13	       0.77	-         
-064400**  	LG씨엔에스 	      11.25	      3.57	       0.77	-         
-310210**  	보로노이   	       9.75	     11.10	       0.75	-         
-065350**  	신성델타테크 	      12.75	     -1.20	       0.75	-         
-218410    	RFHIC  	      10.00	      6.34	       0.74	-         
-058610**  	에스피지   	       9.75	      5.06	       0.72	🚀         
-090710**  	휴림로봇   	       9.00	      5.48	       0.70	-         
-010170    	대한광통신  	      10.00	      1.05	       0.68	🆕LIME     
-457190**  	이수스페셜티케	       7.50	     14.62	       0.67	🆕LIME     
-068270    	셀트리온   	       9.50	      1.15	       0.67	-         
-003670    	포스코퓨처엠 	       7.50	      7.39	       0.65	-         
-052400**  	코나아이   	      10.25	     -5.03	       0.64	-         
-437730    	삼현     	       9.50	     -0.49	       0.63	-         
-034730**  	SK     	       9.00	      0.34	       0.63	🆕LIME     
-006340**  	대원전선   	       8.25	      1.31	       0.62	-         
-307950**  	현대오토에버 	       6.50	      7.46	       0.62	-         
-003490    	대한항공   	       9.00	     -2.48	       0.60	-         
-004990**  	롯데지주   	       5.25	      5.41	       0.55	🚀         
-226950**  	올릭스    	       7.00	      0.19	       0.55	-         
-277810**  	레인보우로보틱	       7.25	     -0.57	       0.54	-         
-108490    	로보티즈   	       4.75	      4.63	       0.53	-         
-003550**  	LG     	       5.25	      3.25	       0.53	-         
+053300**  	한국정보인증 	      16.00	      0.82	       0.91	-         
+356680**  	엑스게이트  	      15.00	     -4.12	       0.83	-         
+456010**  	아이씨티케이 	      15.00	     -7.22	       0.81	-         
+028050    	삼성E&A  	      12.50	      1.18	       0.77	🆕LIME🔥    
+064400**  	LG씨엔에스 	      11.25	      3.46	       0.72	-         
+090710**  	휴림로봇   	       9.00	      5.48	       0.66	-         
+010170    	대한광통신  	      10.00	      1.05	       0.63	🆕LIME     
+003490    	대한항공   	       9.00	     -2.64	       0.55	-         
+006340**  	대원전선   	       7.75	      0.79	       0.50	-         
+030530    	원익홀딩스  	       3.25	      4.97	       0.36	-         
+353200    	대덕전자   	       2.00	      3.90	       0.28	🔥         
+036930    	주성엔지니어링	      -1.50	      5.04	       0.14	-         
 
 【MOM(모멘텀) 돌파 종목: sco stat + spot2 만족】
 ------------------------------------------------------------
-018260**	MOM	삼성에스디에스	+3.38%	5,154억	NXT
-089590**	MOM	제주항공	-7.02%	111억	
+089590**	MOM	제주항공	-6.81%	116억	
 
 【매수 신호 종목 (거래량 조건 포함)】
 ----------------------------------------
 
 【LIME 신호 종목 + spot2】
 ------------------------------------------------------------
-053300**	LIME	한국정보인증	+0.55%	3,489억	
-457190**	LIME	이수스페셜티케미컬	+14.62%	1,472억	NXT
+없음
 
 【GREEN 신호 종목 + spot2】
 ------------------------------------------------------------
-126340**	GREEN	비나텍	+0.66%	330억	NXT
+없음
 
 【RED / PURPLE 신호 종목】
 ------------------------------------------------------------
-087010    	RED	펩트론	거래대금:234,395,511,800
-012330    	RED	현대모비스	거래대금:112,631,792,000
-128940    	RED	한미약품	거래대금:95,546,304,000
-033780    	RED	KT&G	거래대금:45,562,944,000
-008770    	RED	호텔신라	거래대금:7,438,509,800
-005430    	RED	한국공항	거래대금:4,638,369,000
-036890    	RED	진성티이씨	거래대금:467,129,700
-123890    	RED	한국자산신탁	거래대금:370,248,030
-092130    	RED	이크레더블	거래대금:23,205,050
+005430    	RED	한국공항	거래대금:5,009,315,000
+033780    	RED	KT&G	거래대금:0
+483650    	RED	달바글로벌	거래대금:0
+003230    	RED	삼양식품	거래대금:0
+214430    	RED	아이쓰리시스템	거래대금:0
+290650    	RED	엘앤씨바이오	거래대금:0
+000100    	RED	유한양행	거래대금:0
+089890    	RED	코세스	거래대금:0
+131290    	RED	티에스이	거래대금:0
+484120    	RED	도우인시스	거래대금:0
 
 【📊 주도주 (6개월신고가98% + 거래량전일×8&5일평균×2.5 + 거래대금2000억 + MA10/20/60 위)】
 ------------------------------------------------------------
@@ -181,9 +223,9 @@ Ticker      	Name                	 Signal_sco	    수익률(%)	Final_score	NewSi
 【💥 SPOT 신호 종목 (9개월신고가98% + 거래량전일×6&20일평균×5 + 거래대금1000억 + MA10/20/60 위)】
 ------------------------------------------------------------
 없음
-✅ kr_52w_high.json 저장: 14개
- - 0kr_gann.txt          : 🔥 GANN(불기둥) 신호 종목 (총 13개, 거래대금 필터 적용)
- - 0kr_gann_tv.txt       : 🔥 GANN KRX:티커 형식 (총 13개, 거래대금 필터 적용)
+✅ kr_52w_high.json 저장: 13개
+ - 0kr_gann.txt          : 🔥 GANN(불기둥) 신호 종목 (총 11개, 거래대금 필터 적용)
+ - 0kr_gann_tv.txt       : 🔥 GANN KRX:티커 형식 (총 11개, 거래대금 필터 적용)
  - kr_gann_fire_set.json : 🔥 make_index_kr.py 전달용 저장 완료 (상세정보 포함)
 
 ✓ 파일 저장 완료!
@@ -193,30 +235,30 @@ Ticker      	Name                	 Signal_sco	    수익률(%)	Final_score	NewSi
  - kor_red.txt           : RED / PURPLE (티커만)
  - kor_spot.txt          : 💥 SPOT 신호 (티커만)
  - kor_spot_tv_input.txt : 💥 SPOT KRX:티커 형식 (TradingView용)
- - kor_mom_rocket.txt    : 🚀 inv3 신호 종목 (총 27개)
+ - kor_mom_rocket.txt    : 🚀 inv3 신호 종목 (총 16개)
  - 0_1887buy_momgreen.txt: MOM -> GREEN 순서, 거래대금 내림차순
- - 0_1887buy_momgreen.txt: MOM(2) + GREEN(1) 합산, 중복제거 총 3개
- - 0_1887buy_spotlime.txt: SPOT(0) + LIME(2) 합산, 중복제거 총 2개
- - kr_low_point_data.json             : 저점 신호 (11개)
- - kr_afterflat_data.json             : 횡보돌파 신호 (11개)
+ - 0_1887buy_momgreen.txt: MOM(1) + GREEN(0) 합산, 중복제거 총 1개
+ - 0_1887buy_spotlime.txt: SPOT(0) + LIME(0) 합산, 중복제거 총 0개
+ - kr_low_point_data.json             : 저점 신호 (2개)
+ - kr_afterflat_data.json             : 횡보돌파 신호 (1개)
  - bekta.txt / 0dolpa_afterflat.txt      : TradingView용 저장 완료
-요약: LIME:2 MOM:2 GREEN:1 RED:9 SPOT:0 주도주:0
+요약: LIME:0 MOM:1 GREEN:0 RED:10 SPOT:0 주도주:0
 
 ============================================================
 📊 SCO 기준 종목 분포
 ============================================================
 전체 종목: 909개
-실제 분석 완료: 899개
+실제 분석 완료: 862개
 
 분포:
-  sco >= 12: 71개 (7.9%)
-  0 <= sco < 12: 532개 (59.2%)
-  sco < 0: 296개 (32.9%)
+  sco >= 12: 61개 (7.1%)
+  0 <= sco < 12: 509개 (59.0%)
+  sco < 0: 292개 (33.9%)
 
-합계 검증: 899 == 899?
+합계 검증: 862 == 862?
 
 ✅ report_kr.txt 저장 완료: D:\py\report-us\report_kr_summary.txt
 
 ============================================================
-⏱  총 실행시간: 11분 42초 (702.8s)  [기존 per-ticker 모드]
+⏱  총 실행시간: 5분 23초 (324.0s)  [v3 캐시 모드]
 ============================================================
