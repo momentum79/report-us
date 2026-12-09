@@ -120,6 +120,159 @@ def collect_coin_1h(codes):
 
 
 # ───────── 당일 실현손익 (make_danta_journal 의 fill/포지션 로직 재사용) ─────────
+# ───────── 업비트 B/S 매매마커 (계좌 실체결 = 원천, 조회 전용) ─────────
+# 코인 컴페어차트(coin/0order/0_5min_compare_chart_coin_top3add.py)와 같은 기준:
+#   /v1/orders/closed 계좌 체결 → identifier 있으면 봇 B/S, 없으면(앱·웹·수동툴) BB/SS.
+#   마커 시각 = 실제 체결시각(/v1/order trades) → 1시간봉 버킷. 종료 주문은 불변이라 캐시.
+#   S 손익 = 봇별(identifier 앞머리 sc/ctop3/…, 수동은 따로) 최근 매수분부터 짝짓기(LIFO).
+#     평균단가로 하면 짝 없는 옛 매수(다른 경로로 판 것)가 남아 손익이 크게 왜곡돼서 LIFO로 함.
+#     최근 UPBIT_REPLAY_DAYS일 안에 짝 매수가 없으면 손익 생략.
+# coin/.env 키가 없는 PC(회사)는 조용히 건너뜀.
+UPBIT_REPLAY_DAYS = 30
+UPBIT_ORDER_CACHE = os.path.join(os.path.dirname(COIN_CACHE), "danta_upbit_orders.json")
+
+def _upbit_client():
+    try:
+        import jwt, uuid as _uuid, hashlib
+        from urllib.parse import urlencode, unquote
+        from dotenv import dotenv_values
+    except Exception as e:
+        print(f"  [업비트 B/S] 모듈 없음 → 생략: {e}")
+        return None
+    env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "coin", ".env")
+    env = dotenv_values(env_path) if os.path.exists(env_path) else {}
+    ak, sk = env.get("UPBIT_ACCESS_KEY"), env.get("UPBIT_SECRET_KEY")
+    if not ak or not sk:
+        print("  [업비트 B/S] coin/.env 키 없음 → 생략")
+        return None
+
+    def get(path, params):
+        q = unquote(urlencode(params, doseq=True)).encode()
+        payload = {"access_key": ak, "nonce": str(_uuid.uuid4()),
+                   "query_hash": hashlib.sha512(q).hexdigest(), "query_hash_alg": "SHA512"}
+        tok = jwt.encode(payload, sk)
+        r = requests.get("https://api.upbit.com" + path, params=params,
+                         headers={"Authorization": f"Bearer {tok}"}, timeout=10)
+        r.raise_for_status()
+        return r.json()
+    return get
+
+def _upbit_closed_orders(get, market, days):
+    """최근 days일 종료 주문(체결분만). 조회 범위 7일 제한이라 7일씩 끊어 받는다."""
+    out, now = {}, datetime.now()
+    for k in range(0, days, 7):
+        end = now - timedelta(days=k)
+        start = end - timedelta(days=min(7, days - k))
+        arr = get("/v1/orders/closed", {
+            "market": market, "limit": 1000, "order_by": "desc",
+            "start_time": start.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+            "end_time": end.strftime("%Y-%m-%dT%H:%M:%S+09:00")})
+        for o in arr or []:
+            try:
+                if float(o.get("executed_volume") or 0) > 0:
+                    out[o["uuid"]] = o
+            except (TypeError, ValueError, KeyError):
+                continue
+        time.sleep(0.12)
+    return list(out.values())
+
+def build_upbit_marks(coin_codes, chart_from):
+    """{code: [{t,s,amt,pct,acct,origin}]} — KR 매매마커와 같은 형식 (t = 1시간봉 라벨)."""
+    get = _upbit_client()
+    if get is None:
+        return {}
+    try:
+        with open(UPBIT_ORDER_CACHE, encoding="utf-8") as f:
+            cache = json.load(f)
+    except Exception:
+        cache = {}
+    marks, n_new = {}, 0
+    for code in coin_codes:
+        market = code.split(":", 1)[1]
+        try:
+            orders = _upbit_closed_orders(get, market, UPBIT_REPLAY_DAYS)
+        except Exception as e:
+            print(f"  [업비트 B/S] {market} 계좌조회 실패 → 생략: {e}")
+            continue
+        fills = []   # (체결시각 'YYYY-MM-DD HH:MM', side, manual, price, vol, pool)
+        for o in orders:
+            u, side = o["uuid"], ("buy" if o.get("side") == "bid" else "sell")
+            ident = str(o.get("identifier") or "").strip()
+            manual = not ident
+            pool = "manual" if manual else ident.split("-")[0]
+            ctime = str(o.get("created_at", ""))[:16].replace("T", " ")
+            trades = None
+            if ctime[:10] >= chart_from:          # 차트 구간만 실제 체결시각 조회(캐시)
+                trades = cache.get(u)
+                if trades is None:
+                    try:
+                        info = get("/v1/order", {"uuid": u})
+                        trades = [[str(t.get("created_at", ""))[:16].replace("T", " "),
+                                   float(t.get("price") or 0), float(t.get("volume") or 0)]
+                                  for t in (info.get("trades") or [])]
+                        if info.get("state") in ("done", "cancel"):
+                            cache[u] = trades
+                        n_new += 1
+                        time.sleep(0.07)
+                    except Exception as e:
+                        print(f"  [업비트 B/S] 주문조회 실패 {u[:8]}: {e}")
+                        trades = None
+            if not trades:   # 체결내역 못 받으면 주문 생성시각 + 평균체결가
+                vol = float(o.get("executed_volume") or 0)
+                px = float(o.get("executed_funds") or 0) / vol if vol else float(o.get("price") or 0)
+                trades = [[ctime, px, vol]]
+            for t, px, vol in trades:
+                if vol > 0 and t:
+                    fills.append((t, side, manual, px, vol, pool))
+        fills.sort(key=lambda x: x[0])
+        # 봇별 LIFO 짝짓기 → 1시간봉 버킷으로 합침
+        lots, agg = {}, {}
+        for t, side, manual, px, vol, pool in fills:
+            stack = lots.setdefault(pool, [])                # [[qty, price], ...] 최근 매수가 끝
+            amt = cost = None
+            if side == "buy":
+                stack.append([vol, px])
+            elif stack:
+                left, amt, cost = vol, 0.0, 0.0
+                while left > 1e-12 and stack:
+                    lot = stack[-1]
+                    q = min(left, lot[0])
+                    amt += (px - lot[1]) * q; cost += lot[1] * q
+                    lot[0] -= q; left -= q
+                    if lot[0] <= 1e-12:
+                        stack.pop()
+            bucket = t[:13] + ":00"
+            if bucket[:10] < chart_from:
+                continue
+            a = agg.setdefault((bucket, side, manual), {"funds": 0.0, "vol": 0.0, "amt": 0.0,
+                                                        "cost": 0.0, "known": False})
+            a["funds"] += px * vol; a["vol"] += vol
+            if amt is not None and cost:
+                a["amt"] += amt; a["cost"] += cost; a["known"] = True
+        out = []
+        for (bucket, side, manual), a in sorted(agg.items()):
+            m = {"t": bucket, "s": "B" if side == "buy" else "S", "acct": "UPBIT",
+                 "origin": "manual" if manual else "bot"}
+            if side == "sell":
+                if a["known"] and a["cost"] > 0:
+                    m["amt"] = round(a["amt"]); m["pct"] = round(a["amt"] / a["cost"] * 100, 2)
+                else:
+                    m["amt"] = 0; m["pct"] = None   # 차트 이전 보유분 매도 → 손익 모름
+            out.append(m)
+        if out:
+            marks[code] = out
+    if n_new:
+        try:
+            os.makedirs(os.path.dirname(UPBIT_ORDER_CACHE), exist_ok=True)
+            with open(UPBIT_ORDER_CACHE, "w", encoding="utf-8") as f:
+                json.dump(cache, f, separators=(",", ":"))
+        except Exception as e:
+            print(f"  [업비트 B/S] 캐시 저장 실패: {e}")
+    print(f"  [업비트 B/S] " + ", ".join(f"{c.split(':')[1]} {len(v)}건" for c, v in marks.items())
+          + f" (주문조회 {n_new}건)")
+    return marks
+
+
 def compute_today_pnl(codes):
     """오늘(달력 기준) 코드별 실현손익 합계(1887 고정 종목 계좌 기준).
     매매일지 게시판의 '일간' 수치와 동일 기준(datetime.now().date())."""
@@ -502,7 +655,7 @@ function buildIntraday(card,code,rows,opt){
     if(m.s==='B'){
       buys.push({time:t,low:loByT.get(t)||0,acct:m.acct,origin:m.origin});
     } else {
-      const p=(m.pct==null)?0:m.pct, ps=(p>=0?'+':'')+p.toFixed(1)+'%';
+      const p=(m.pct==null)?0:m.pct, ps=(m.pct==null)?'':(p>=0?'+':'')+p.toFixed(1)+'%';  // pct 없음=손익 모름(코인 이전 보유분)
       sells.push({time:t,high:hiByT.get(t)||0,pct:ps,amt:m.amt||0,profit:p>=0,acct:m.acct,origin:m.origin});
     }
   });
@@ -565,7 +718,7 @@ function buildIntraday(card,code,rows,opt){
       const pc=s.profit?'#111111':'#e11d1d';
       const amtline=s.amt?('<div style="color:'+pc+'">'+(s.amt>0?'+':'')+Math.round(s.amt).toLocaleString()+'</div>'):'';
       html+='<div class="s" style="left:'+x+'px;top:'+(y-18)+'px">'+amtline+
-            '<div style="color:'+pc+'">'+s.pct+'</div>'+
+            (s.pct?'<div style="color:'+pc+'">'+s.pct+'</div>':'')+
             '<div><span class="sbox'+((s.acct&&s.acct.endsWith('DIP'))?' dip':'')+'" style="color:#111">'+(s.origin==='manual'?'SS':'S')+'</span></div></div>';
     });
     anno.innerHTML=html;
@@ -796,6 +949,8 @@ def main():
         print(f"  {c:8s} {n:4d} bars" + ("" if n else "  ⚠ 데이터 없음"))
 
     trade_marks = build_trade_marks(set(kr_codes))
+    coin_from = min((min5[c][0][6][:10] for c in coin_codes if min5.get(c)), default="9999")
+    trade_marks.update(build_upbit_marks(coin_codes, coin_from))
     nxt_codes = [c for c in kr_codes if is_nxt(c)]
     pnl = compute_today_pnl(kr_codes)
 

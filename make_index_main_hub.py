@@ -25,6 +25,15 @@ AUTO_TRADE_MARKER_FILE = BASE / "auto_trade_allone_marker.json"
 TR_RUN_MARKER_FILE = BASE / "tr_run_marker.json"    # KR/US 매수 bat 실행마커 (0order/tr/tr_run_marker.py)
 HOLDINGS_DAILY_CSV = BASE / "etf_history" / "holdings_daily.csv"
 AI_CORE_FILE = BASE / "total_etf_combined_AI.html"
+# VIX Barometer(2022 Original) EMA5 오버레이 (Market Regime History). 2026-12-10
+#   집: VIX_Data 모니터 CSV 로 계산 → report-us JSON 저장(같이 push). 회사(VIX_Data 없음): 마지막 push 된 JSON 사용.
+VIX_MONITOR_CSV = Path(r"D:\py\VIX_Data\final_monitor\Market_Monitor_Daily.csv")
+VIX_BARO_JSON   = BASE / "vix_barometer_ema5.json"
+VIX_BARO_FROM   = "2023-01-01"   # 저장 구간(EMA 는 2007~ 전체로 계산한 뒤 자름)
+VIX_BARO_MAX_LAG_DAYS = 4        # 상황판 날짜 → 직전 미국 세션 허용 간격(주말+월요휴장). 넘으면 공백(모니터 미실행 시 값 늘어뜨림 방지)
+# market_regime_track_total.json 날짜 규약이 중간에 바뀜(QQQ_close 대조로 확인, 2026-12-10):
+#   ~2026-04-06 = 백필 행, date = 미국 세션 당일  /  2026-04-07~ = 라이브 행, date = 한국 실행일(QQQ_close = 직전 미국 종가)
+VIX_BARO_LIVE_FROM = "2026-04-07"
 
 RECENT_TRADE_DAYS = 20      # 실행이력 표: 롤링 거래일 수
 RECENT_TICKER_COLS = 6      # T1~T6
@@ -834,13 +843,14 @@ def fmt_diff(today_val, yest_val, key):
         return "-", ""
 
 
-def _vix_term_svg(term: dict | None) -> str:
-    """VIX 선물 기간구조 M1~M6 (점 = 각 M 세로선 위, 선으로 연결). 가로축 아래 작은 글씨 = 만기까지 남은 날."""
-    if not term or not term.get("rows") or not all(r.get("price") for r in term["rows"]):
-        return '<div class="vxt-empty">VX 선물 데이터 없음</div>'
-    rows = term["rows"]
-    W, H, L, R, T, B = 380, 165, 32, 10, 22, 34           # 그림 크기·여백 (.vixterm-panel 폭과 맞춤)
-    px = [float(r["price"]) for r in rows]
+VXT_DUE_DAYS = 5   # M1 만기까지 이 일수 이하면 가로축 날짜 전부 빨강 (VIX 선물 매도 만기 경고). 2026-12-10
+
+
+def _term_line_svg(points, aria: str, sub_cls: str = "vxt-d") -> str:
+    """기간구조 꺾은선 공용 그림 (VX 선물 M1~M6 / 현물 9D~1Y 같은 포맷).
+    points = [(가로축 글자, 아래 작은 글자, 값), ...]. 점 = 각 세로선 위, 선으로 연결."""
+    W, H, L, R, T, B = 300, 165, 30, 8, 22, 34            # 그림 크기·여백. 패널 폭 270~380px 에서 글자 9.5~13px 유지 (2026-12-10: 380→300)
+    px = [float(v) for _, _, v in points]
     lo, hi = min(px), max(px)
     span = max(hi - lo, 0.4)
     lo, hi = lo - span * 0.18, hi + span * 0.28            # 위쪽은 값 글자 자리
@@ -848,11 +858,10 @@ def _vix_term_svg(term: dict | None) -> str:
     step = next(s for s in (0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10) if s >= raw_step)
     y0 = math.floor(lo / step) * step
     y1 = math.ceil(hi / step) * step
-    n = len(rows)
+    n = len(points)
     xs = [L + (W - L - R) * (i + 0.5) / n for i in range(n)]
     def Y(v):
         return T + (H - T - B) * (1 - (v - y0) / (y1 - y0))
-    today = datetime.now().date()
     g = []
     k = 0
     while y0 + k * step <= y1 + 1e-9:                      # 가로 눈금
@@ -860,19 +869,35 @@ def _vix_term_svg(term: dict | None) -> str:
         g.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="vxt-grid"/>'
                  f'<text x="{L - 5}" y="{Y(v) + 3.5:.1f}" class="vxt-ytick">{v:g}</text>')
         k += 1
-    for i, r in enumerate(rows):                           # M 세로선 + 가로축 글자
-        exp = datetime.strptime(r["exp"], "%Y-%m-%d").date()
-        days = (exp - today).days
+    for i, (lab, sub, _) in enumerate(points):             # 세로선 + 가로축 글자
         g.append(f'<line x1="{xs[i]:.1f}" x2="{xs[i]:.1f}" y1="{T}" y2="{H - B}" class="vxt-vline"/>'
-                 f'<text x="{xs[i]:.1f}" y="{H - B + 15}" class="vxt-m">{r["m"]}</text>'
-                 f'<text x="{xs[i]:.1f}" y="{H - B + 28}" class="vxt-d">{days}일</text>')
+                 f'<text x="{xs[i]:.1f}" y="{H - B + 15}" class="vxt-m">{lab}</text>'
+                 f'<text x="{xs[i]:.1f}" y="{H - B + 28}" class="{sub_cls}">{sub}</text>')
     pts = " ".join(f"{xs[i]:.1f},{Y(v):.1f}" for i, v in enumerate(px))
     g.append(f'<polyline points="{pts}" class="vxt-line"/>')
     for i, v in enumerate(px):
         g.append(f'<circle cx="{xs[i]:.1f}" cy="{Y(v):.1f}" r="4" class="vxt-dot"/>'
                  f'<text x="{xs[i]:.1f}" y="{Y(v) - 8:.1f}" class="vxt-val">{v:.2f}</text>')
     return (f'<svg class="vxt-svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" '
-            f'role="img" aria-label="VIX 선물 기간구조">{"".join(g)}</svg>')
+            f'role="img" aria-label="{aria}">{"".join(g)}</svg>')
+
+
+def _vix_term_svg(term: dict | None) -> str:
+    """VIX 선물 기간구조 M1~M6. 가로축 아래 = 만기까지 남은 날(검정, M1 이 VXT_DUE_DAYS 이하면 전부 빨강)."""
+    if not term or not term.get("rows") or not all(r.get("price") for r in term["rows"]):
+        return '<div class="vxt-empty">VX 선물 데이터 없음</div>'
+    today = datetime.now().date()
+    days = [(datetime.strptime(r["exp"], "%Y-%m-%d").date() - today).days for r in term["rows"]]
+    due = days and days[0] <= VXT_DUE_DAYS
+    pts = [(r["m"], f"{d}일", r["price"]) for r, d in zip(term["rows"], days)]
+    return _term_line_svg(pts, "VIX 선물 기간구조", "vxt-d vxt-d-due" if due else "vxt-d")
+
+
+def _vix_spot_svg(spot: dict | None) -> str:
+    """VIX 현물 기간구조 9D·VIX·VIX3M·VIX6M·VIX1Y (선물 그래프와 같은 포맷). 원천 = VIX_Data 모니터(CBOE 지수)."""
+    if not spot or not all(spot.get(k) is not None for k, _, _ in VIX_SPOT_KEYS):
+        return '<div class="vxt-empty">VIX 현물 데이터 없음</div>'
+    return _term_line_svg([(lab, sub, spot[k]) for k, lab, sub in VIX_SPOT_KEYS], "VIX 현물 기간구조")
 
 
 def build_vixetf_card_html():
@@ -907,11 +932,27 @@ def build_vixetf_card_html():
         vco_style = ""
     tdate = (term or {}).get("date", "")
     tmeta = f'{tdate[5:].replace("-", "/")} Last · VIX {term.get("vix")}' if term else "&nbsp;"
+    # VTS = VIX Barometer(2022 Original) EMA5 최신값 (Market Regime History 주황선과 같은 값), 검정. 2026-12-10
+    vmon = load_vix_monitor_payload()
+    vts_last = vmon.get("last_valid")
+    vts_val = (vmon.get("series") or {}).get(vts_last) if vts_last else None
+    vts_html = (f'<span class="vts-val" title="VIX Barometer 2022 Original EMA5 · {vts_last}">VTS : {vts_val:.1f}</span>'
+                if isinstance(vts_val, (int, float)) else "")
+    spot = vmon.get("spot")
+    smeta = (f'{spot["date"][5:].replace("-", "/")} Last · VIX/VIX3M {spot["VIX"] / spot["VIX3M"]:.2f}'   # 1 미만=정상(콘탱고)
+             if spot and spot.get("VIX3M") else "&nbsp;")
     return f"""
+    <div class="vixterm-group">
     <div class="vixterm-panel">
       <div class="meta" style="margin-bottom: 5px;">{tmeta}</div>
-      <div class="section-title"{vco_style}>VIX VCO : {vco_txt}</div>
+      <div class="section-title"><span{vco_style}>VIX VCO : {vco_txt}</span>{vts_html}</div>
       <div class="vxt-box">{_vix_term_svg(term)}</div>
+    </div>
+    <div class="vixterm-panel">
+      <div class="meta" style="margin-bottom: 5px;">{smeta}</div>
+      <div class="section-title">VIX 현물 기간구조</div>
+      <div class="vxt-box">{_vix_spot_svg(spot)}</div>
+    </div>
     </div>
     <div class="vixetf-panel">
       <div class="meta" style="margin-bottom: 5px;">{foot or "&nbsp;"}</div>
@@ -933,6 +974,90 @@ def build_vixetf_card_html():
       </script>
     </div>
 """
+
+
+def _pine_ema(vals, n):
+    """VIX 모니터 화면 emaS 와 같은 정의: α=2/(n+1), 첫 유효값에서 시작, 결측일은 None 으로 두고 직전 값 유지."""
+    k, p, out = 2 / (n + 1), None, []
+    for v in vals:
+        if v is None:
+            out.append(None)
+            continue
+        p = v if p is None else k * v + (1 - k) * p
+        out.append(p)
+    return out
+
+
+VIX_SPOT_KEYS = [("VIX9D", "9D", "9일"), ("VIX", "VIX", "30일"), ("VIX3M", "VIX3M", "3개월"),
+                 ("VIX6M", "VIX6M", "6개월"), ("VIX1Y", "VIX1Y", "1년")]
+_VIX_MON_CACHE = {}
+
+
+def load_vix_monitor_payload() -> dict:
+    """{'series': {미국 세션: EMA5|None}, 'last_valid', 'spot': {date, VIX9D..VIX1Y}}.
+    집이면 VIX_Data 모니터 CSV 로 다시 계산해 JSON 갱신(1회), 아니면(회사) 저장된 JSON 을 읽는다."""
+    if "p" in _VIX_MON_CACHE:
+        return _VIX_MON_CACHE["p"]
+    payload = {}
+    if VIX_MONITOR_CSV.exists():
+        try:
+            dates, vals, spot = [], [], None
+            with VIX_MONITOR_CSV.open(encoding="utf-8-sig", newline="") as f:
+                for r in csv.DictReader(f):
+                    d = r["Date"][:10]
+                    dates.append(d)
+                    vals.append(safe_float(r.get("Baro_2022_Original")))   # 빈칸·NaN → None
+                    sv = {k: safe_float(r.get(k)) for k, _, _ in VIX_SPOT_KEYS}
+                    if all(v is not None for v in sv.values()):            # 현물 5종이 다 있는 마지막 날
+                        spot = {"date": d, **sv}
+            ema = _pine_ema(vals, 5)
+            series = {d: (round(e, 2) if e is not None else None) for d, e in zip(dates, ema) if d >= VIX_BARO_FROM}
+            last_valid = max((d for d, e in series.items() if e is not None), default=None)
+            payload = {"source": "VIX_Data/final_monitor Baro_2022_Original, Pine EMA5 (full history 2007~) + 현물 VIX 기간구조",
+                       "built_at": datetime.now().isoformat(timespec="seconds"), "last_valid": last_valid,
+                       "spot": spot, "series": series}
+            tmp = VIX_BARO_JSON.with_name(VIX_BARO_JSON.name + ".tmp")
+            tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            tmp.replace(VIX_BARO_JSON)
+            print(f"[VIX-BARO] EMA5 {len(series)}일 갱신 (마지막 {last_valid}) · 현물 기간구조 {spot and spot['date']}")
+        except Exception as e:  # noqa: BLE001
+            print(f"[VIX-BARO] 모니터 CSV 읽기 실패 → 저장된 JSON 사용: {e!r}")
+            payload = {}
+    if not payload and VIX_BARO_JSON.exists():
+        try:
+            payload = json.loads(VIX_BARO_JSON.read_text(encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            print(f"[VIX-BARO] JSON 읽기 실패 → 생략: {e!r}")
+            payload = {}
+    _VIX_MON_CACHE["p"] = payload
+    return payload
+
+
+def load_vix_barometer_ema5() -> dict:
+    return load_vix_monitor_payload().get("series", {}) or {}
+
+
+def attach_vix_barometer(track: list, series: dict) -> int:
+    """상황판 행마다 그 행 QQQ_close 와 같은 미국 세션의 EMA5 를 VIX_B5 로 붙인다.
+    라이브 행(VIX_BARO_LIVE_FROM~)은 'date 이전 마지막 미국 세션', 백필 행은 'date 당일(또는 그 이전 마지막) 세션'."""
+    import bisect
+    us_dates = sorted(series)
+    hit = 0
+    for rec in track:
+        d = str(rec.get("date", ""))[:10]
+        if d >= VIX_BARO_LIVE_FROM:
+            i = bisect.bisect_left(us_dates, d) - 1      # d 보다 엄격히 이전
+        else:
+            i = bisect.bisect_right(us_dates, d) - 1     # d 당일 포함
+        val = None
+        if i >= 0:
+            us = us_dates[i]
+            lag = (datetime.strptime(d, "%Y-%m-%d") - datetime.strptime(us, "%Y-%m-%d")).days
+            if lag <= VIX_BARO_MAX_LAG_DAYS:
+                val = series[us]
+        rec["VIX_B5"] = val
+        hit += val is not None
+    return hit
 
 
 def main():
@@ -1043,6 +1168,17 @@ def main():
             track_json_str = "[]"
     else:
         track_json_str = "[]"
+
+    # --- VIX Barometer EMA5 오버레이 (실패해도 기존 차트는 그대로) ---
+    try:
+        _track = json.loads(track_json_str)
+        _vb = load_vix_barometer_ema5()
+        if _track and _vb:
+            _hit = attach_vix_barometer(_track, _vb)
+            track_json_str = json.dumps(_track, ensure_ascii=False)   # NaN 토큰 유지(JS 에서 유효, 원본과 동일)
+            print(f"[VIX-BARO] 상황판 {len(_track)}행 중 {_hit}행 연결")
+    except Exception as e:  # noqa: BLE001
+        print(f"[VIX-BARO] 오버레이 생략: {e!r}")
 
     # --- 전체 avg_sco 요약 ---
     avg_sco    = stats.get("avg_sco", "-")
@@ -1255,7 +1391,12 @@ body {{
 .vxt-vline {{ stroke: #f3f3f3; stroke-width: 1; }}
 .vxt-ytick {{ font-size: 10px; fill: #95a5a6; text-anchor: end; }}
 .vxt-m {{ font-size: 11px; font-weight: 700; fill: #2c3e50; text-anchor: middle; }}
-.vxt-d {{ font-size: 9.5px; fill: #95a5a6; text-anchor: middle; }}
+.vxt-d {{ font-size: 9.5px; fill: #111; text-anchor: middle; }}
+.vxt-d-due {{ fill: #dc2626; font-weight: 700; }}   /* M1 만기 VXT_DUE_DAYS 이하 → 전부 빨강 */
+.vts-val {{ color: #111; margin-left: 10px; }}
+/* 선물·현물 기간구조 그래프 2개는 항상 나란히 (줄바꿈되면 같이 내려감), 모바일은 세로로 */
+.vixterm-group {{ flex: 1 1 560px; min-width: 540px; max-width: 774px; display: flex; flex-direction: row; gap: 14px; }}
+.vixterm-group .vixterm-panel {{ flex: 1 1 0; width: auto; min-width: 0; max-width: 380px; }}
 .vxt-line {{ fill: none; stroke: #29b6f6; stroke-width: 2.2; stroke-linejoin: round; }}
 .vxt-dot {{ fill: #29b6f6; stroke: #fff; stroke-width: 1.2; }}
 .vxt-val {{ font-size: 10.5px; fill: #2c3e50; text-anchor: middle; }}
@@ -1394,6 +1535,8 @@ body {{
 
 @media (max-width: 900px) {{
   .top-summary-row {{ flex-direction: column; }}
+  .vixterm-group {{ flex-direction: column; min-width: 0; max-width: 100%; }}
+  .vixterm-group .vixterm-panel {{ max-width: 100%; }}
   .regime-card-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
   .regime-state-card {{ grid-column: span 2; }}
 }}
@@ -1841,10 +1984,14 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {{
 
         // ── Worst Count(좌) + QQQ Price(우) 단일 차트 ─────────────
         const datasets1 = [
-            {{ type: 'line', label: 'QQQ Close',  data: data.map(d => d.QQQ_close), yAxisID: 'yQQQ',   borderColor: cQqq, borderWidth: 2, pointRadius: 0, fill: false, tension: 0.1, z: 10 }},
-            {{ type: 'line', label: 'Worst (raw)', data: worstRaw,       yAxisID: 'yCount', borderColor: 'rgba(194,59,59,0.35)', backgroundColor: 'rgba(194,59,59,0.35)', borderWidth: 1, pointRadius: 0, fill: false }},
-            {{ type: 'line', label: 'Worst MA3',   data: sma(worstRaw, 3), yAxisID: 'yCount', borderColor: '#7a2ed6', backgroundColor: '#7a2ed6', borderWidth: 2, pointRadius: 0, fill: false, spanGaps: true }}
+            {{ type: 'line', label: 'QQQ Close',  data: data.map(d => d.QQQ_close), yAxisID: 'yQQQ',   borderColor: cQqq, borderWidth: 2, pointRadius: 0, fill: false, tension: 0.1, z: 10, order: 0 }},
+            {{ type: 'line', label: 'Worst (raw)', data: worstRaw,       yAxisID: 'yCount', borderColor: 'rgba(194,59,59,0.35)', backgroundColor: 'rgba(194,59,59,0.35)', borderWidth: 1, pointRadius: 0, fill: false, order: 3 }},
+            {{ type: 'line', label: 'Worst MA3',   data: sma(worstRaw, 3), yAxisID: 'yCount', borderColor: '#7a2ed6', backgroundColor: '#7a2ed6', borderWidth: 2, pointRadius: 0, fill: false, spanGaps: true, order: 2 }}
         ];
+        // VIX Barometer(2022 Original) EMA5 — 0~100 숨긴 축, 뒤집음(위험↑ = 아래). 값은 툴팁으로. 2026-12-10
+        if (data.some(d => d.VIX_B5 != null)) {{
+            datasets1.push({{ type: 'line', label: 'VIX Baro EMA5', data: data.map(d => d.VIX_B5 ?? null), yAxisID: 'yBaro', borderColor: '#f07a28', backgroundColor: '#f07a28', borderWidth: 2, pointRadius: 0, fill: false, spanGaps: false, tension: 0.1, order: 1 }});   // order 작을수록 위에 그림: QQQ > Baro > MA3 > raw
+        }}
 
         if(chartInstance) {{
             chartInstance.data.labels   = labels;
@@ -1858,14 +2005,15 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {{
                     responsive: true, maintainAspectRatio: false,
                     interaction: {{ mode: 'index', intersect: false }},
                     plugins: {{
-                        title: {{ display: true, text: 'Worst Count [Inverted] (raw/MA3) & QQQ Price', font: {{size: 11}} }},
+                        title: {{ display: true, text: 'Worst Count & VIX Baro EMA5 [Inverted] · QQQ Price', font: {{size: 11}} }},
                         legend: {{ position: 'bottom', labels: {{ boxWidth: 10, font: {{size: 10}} }} }},
-                        tooltip: {{ callbacks: {{ label: c => c.dataset.label + ': ' + c.parsed.y.toFixed(1) + (c.dataset.yAxisID==='yQQQ'?'':'개') }} }}
+                        tooltip: {{ callbacks: {{ label: c => c.dataset.label + ': ' + (c.parsed.y == null ? '–' : c.parsed.y.toFixed(1)) + (c.dataset.yAxisID==='yCount' ? '개' : '') }} }}
                     }},
                     scales: {{
                         x: {{ grid: {{ display: false }}, ticks: {{ maxTicksLimit: 8, font: {{size: 9}} }} }},
                         yCount: {{ position: 'left', beginAtZero: true, reverse: true, grid: {{ display: false }}, ticks: {{ font: {{size: 9}} }} }},
-                        yQQQ:   {{ position: 'right', grid: {{ display: false }}, ticks: {{ font: {{size: 9}} }} }}
+                        yQQQ:   {{ position: 'right', grid: {{ display: false }}, ticks: {{ font: {{size: 9}} }} }},
+                        yBaro:  {{ display: false, min: 0, max: 100, reverse: true }}
                     }}
                 }}
             }});
