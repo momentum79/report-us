@@ -898,12 +898,19 @@ def build_vixetf_card_html():
         foot = ""
     vco = (term or {}).get("vco")
     vco_txt = f"{vco:+.1f}" if isinstance(vco, (int, float)) else "-"
+    # VCO 부호로 제목 전체 색: 음수=빨강, 양수=녹색, 0/없음=기본
+    if isinstance(vco, (int, float)) and vco < 0:
+        vco_style = ' style="color:#dc2626;"'
+    elif isinstance(vco, (int, float)) and vco > 0:
+        vco_style = ' style="color:#16a34a;"'
+    else:
+        vco_style = ""
     tdate = (term or {}).get("date", "")
     tmeta = f'{tdate[5:].replace("-", "/")} Last · VIX {term.get("vix")}' if term else "&nbsp;"
     return f"""
     <div class="vixterm-panel">
       <div class="meta" style="margin-bottom: 5px;">{tmeta}</div>
-      <div class="section-title">VIX VCO : {vco_txt}</div>
+      <div class="section-title"{vco_style}>VIX VCO : {vco_txt}</div>
       <div class="vxt-box">{_vix_term_svg(term)}</div>
     </div>
     <div class="vixetf-panel">
@@ -1679,16 +1686,18 @@ body {{
   .regime-row {{ flex-wrap: wrap; width: 100%; overflow-x: visible; }}
   .regime-chart-col, .regime-side-col {{ flex: 1 1 100%; }}
 }}
-.ai-core-card {{ display:flex; gap:14px; background:linear-gradient(135deg,#fffbea,#fff5e1); border:1px solid #f0b400; padding:12px 14px; border-radius:10px; margin:6px 0 10px 0; box-shadow:0 2px 6px rgba(0,0,0,0.08); flex-wrap:wrap; width:fit-content; max-width:760px; align-self:flex-start; }}
+.ai-core-card {{ display:flex; gap:14px; background:linear-gradient(135deg,#fffbea,#fff5e1); border:1px solid #f0b400; padding:12px 14px; border-radius:10px; margin:6px 0 10px 0; box-shadow:0 2px 6px rgba(0,0,0,0.08); flex-wrap:wrap; width:fit-content; max-width:900px; align-self:flex-start; }}
 .ai-core-left {{ flex:0 0 180px; min-width:170px; }}
-.ai-core-right {{ flex:0 1 auto; min-width:220px; max-width:520px; }}
+.ai-core-right {{ flex:0 1 auto; min-width:220px; max-width:680px; }}
 .ai-top-title {{ font-size:0.82em; font-weight:bold; color:#2c3e50; margin-bottom:4px; }}
-.ai-top-list {{ display:grid; grid-template-columns:24px auto 1fr auto; align-items:baseline; column-gap:10px; row-gap:2px; width:max-content; max-width:100%; font-size:0.86em; }}
+.ai-top-list {{ display:grid; grid-template-columns:24px auto 1fr auto auto; align-items:baseline; column-gap:10px; row-gap:2px; width:max-content; max-width:100%; font-size:0.86em; }}
 .ai-top-row {{ display:contents; }}
 .ai-top-rank {{ font-weight:bold; color:#7f8c8d; text-align:left; white-space:nowrap; padding:1px 0; }}
 .ai-top-name {{ font-weight:700; color:#2c3e50; white-space:nowrap; padding:1px 0; }}
 .ai-top-score {{ grid-column:3/4; justify-self:end; font-weight:bold; color:#d35400; text-align:right; white-space:nowrap; padding:1px 0; padding-right:10px; min-width:3.5em; }}
 .ai-top-cnt {{ grid-column:4/5; justify-self:end; color:#888; font-size:0.82em; text-align:right; white-space:nowrap; padding:1px 0; min-width:1.5em; }}
+.ai-top-tk {{ grid-column:5/6; color:#1f4e79; font-weight:600; font-size:0.88em; white-space:nowrap; padding:1px 0 1px 8px; }}
+@media (max-width: 767px) {{ .ai-top-tk {{ grid-column:2/6; padding:0 0 3px 0; font-size:0.8em; white-space:normal; }} }}
 .ai-core-help {{ margin-top:8px; padding-top:6px; border-top:1px dashed #f1c40f; font-size:0.72em; color:#95a5a6; line-height:1.35; }}
 .ai-core-help b {{ color:#7f8c8d; font-weight:700; }}
 .ai-core-label {{ font-size:0.76em; color:#7f8c8d; margin-bottom:1px; }}

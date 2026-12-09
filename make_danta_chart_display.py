@@ -1,6 +1,8 @@
 # make_danta_chart_display.py ── 단타 게시판 생성 (요약 게시판 하위: 요약 | 단타 | 차트)
 #
-# - 고정 6종목의 5분봉 차트를 페이지에 인라인 표시 (팝업 아님, 페이지 열면 바로 로딩)
+# - 고정 4종목 차트를 페이지에 인라인 표시 (팝업 아님, 페이지 열면 바로 로딩)
+#   12-09~: 코스피 x2/x-2 = 키움 5분봉, 업비트 BTC/ETH = 1시간봉(공개 API)
+#   (바이낸스는 회사망 차단이라 넣지 않음)
 #   렌더는 거래대금 게시판 팝업(chart_popup_v2)의 5분봉 차트와 동일:
 #   MA(5/10/20/60) + RSI(14)+14이평 음영 + 일자경계 점선 + OHL 호버툴팁
 # - 신호마커: 저(빨간박스)/저2(검정윗화살표) 저점신호, X(검정아래화살표) 고점신호
@@ -10,11 +12,12 @@
 #
 # 레이아웃: 2열 × 3행 (스마트폰은 1열 + 우측 여백으로 페이지 스크롤 확보)
 # 출력: report-us/danta_chart.html
-import os, sys, json
-from datetime import datetime
+import os, sys, json, time
+from datetime import datetime, timedelta, timezone
 
 import numpy as np
 import pandas as pd
+import requests
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -37,27 +40,88 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_HTML = os.path.join(BASE_DIR, "danta_chart.html")
 DAYS5    = 5   # 거래대금 게시판 팝업과 동일 (5일치 — X신호 percentrank220 확보)
 
-# 고정 6종목 (2열 × 3행)
+# 고정 4종목 (2열 × 2행) — 12-09 삼전/하닉 x2·x-2 4종 제외 → 업비트 BTC/ETH(1시간봉)
 ROWS = [
-    [("0193W0", "삼전 x2 (레버리지)"),        ("0193T0", "하닉 x2 (레버리지)")],
-    [("0193L0", "삼전 x-2 (인버스레버리지)"),  ("0197X0", "하닉 x-2 (인버스레버리지)")],
     [("122630", "KODEX 레버리지"),            ("252670", "KODEX 인버스 x2")],
+    [("UPBIT:KRW-BTC",   "업비트 BTC/KRW (1시간)"),   ("UPBIT:KRW-ETH",   "업비트 ETH/KRW (1시간)")],
 ]
 
-# 당일 실현손익 표 (6행 2열) — 차트 우측 사이드패널. (code, 짧은라벨)
+# 코인 1시간봉 — 업비트 공개 시세 API(키 불필요).
+COIN_BARS   = 400      # X신호(percentrank 220 + MA60) 계산분 확보 (≈17일)
+COIN_VIEW   = 72       # 기본 표시 = 최근 72시간(3일), 휠/드래그로 더 보기
+COIN_CACHE  = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "cache", "danta_coin_1h.json")   # 수집 실패 시 폴백
+
+def is_coin(code):
+    return code.startswith("UPBIT:")
+
+# 당일 실현손익 표 — 차트 우측 사이드패널. (code, 짧은라벨). 1887 국내 체결 기준이라 코인은 없음
 PNL_TABLE = [
-    ("0193W0", "삼전x 2"),
-    ("0193L0", "삼전x -2"),
-    ("0193T0", "하닉x 2"),
-    ("0197X0", "하닉x -2"),
     ("122630", "코스피 x2"),
     ("252670", "코스피 x-2"),
 ]
 
 
+# ───────── 코인 1시간봉 (업비트) ─────────
+# 행 형식은 키움 5분봉과 동일: [ts(KST를 UTC처럼), o, h, l, c, vol(코인수량), 'YYYY-MM-DD HH:MM'(KST)]
+def _kst_row(utc_ms, o, h, l, c, v):
+    t = datetime.fromtimestamp(utc_ms / 1000, timezone.utc) + timedelta(hours=9)
+    return [int(utc_ms // 1000) + 9 * 3600, float(o), float(h), float(l), float(c),
+            round(float(v), 3), t.strftime("%Y-%m-%d %H:%M")]
+
+def fetch_upbit_1h(market, n=COIN_BARS):
+    rows, to = {}, None
+    while len(rows) < n:
+        p = {"market": market, "count": 200}
+        if to:
+            p["to"] = to
+        r = requests.get("https://api.upbit.com/v1/candles/minutes/60", params=p, timeout=8)
+        r.raise_for_status()
+        arr = r.json()
+        if not arr:
+            break
+        for c in arr:
+            utc = datetime.strptime(c["candle_date_time_utc"], "%Y-%m-%dT%H:%M:%S")
+            ms = int((utc - datetime(1970, 1, 1)).total_seconds() * 1000)
+            rows[ms] = _kst_row(ms, c["opening_price"], c["high_price"], c["low_price"],
+                                c["trade_price"], c["candle_acc_trade_volume"])
+        to = arr[-1]["candle_date_time_utc"] + "Z"   # 가장 오래된 봉 이전으로
+        time.sleep(0.15)
+    return [rows[k] for k in sorted(rows)][-n:]
+
+def collect_coin_1h(codes):
+    try:
+        with open(COIN_CACHE, encoding="utf-8") as f:
+            cache = json.load(f)
+    except Exception:
+        cache = {}
+    res, got = {}, False
+    for code in codes:
+        sym = code.split(":", 1)[1]
+        try:
+            res[code] = fetch_upbit_1h(sym)
+            got = got or bool(res[code])
+        except Exception as e:
+            print(f"  [1시간봉ERR] {code}: {e}")
+            res[code] = []
+        if not res[code] and cache.get(code):
+            res[code] = cache[code]
+            print(f"  [1시간봉] {code} 캐시 폴백 ({res[code][-1][6]}까지)")
+    if got:
+        try:
+            os.makedirs(os.path.dirname(COIN_CACHE), exist_ok=True)
+            merged = dict(cache)
+            merged.update({k: v for k, v in res.items() if v})
+            with open(COIN_CACHE, "w", encoding="utf-8") as f:
+                json.dump(merged, f, separators=(",", ":"))
+        except Exception as e:
+            print(f"  [1시간봉] 캐시 저장 실패: {e}")
+    return res
+
+
 # ───────── 당일 실현손익 (make_danta_journal 의 fill/포지션 로직 재사용) ─────────
 def compute_today_pnl(codes):
-    """오늘(달력 기준) 코드별 실현손익 합계(1887 고정 6종목 계좌 기준).
+    """오늘(달력 기준) 코드별 실현손익 합계(1887 고정 종목 계좌 기준).
     매매일지 게시판의 '일간' 수치와 동일 기준(datetime.now().date())."""
     pnl = {c: 0 for c in codes}
     try:
@@ -185,6 +249,9 @@ const axisFmt=n=>{
   return Math.abs(v)>=1000000 ? Math.round(v/1000).toLocaleString()+'K' : v.toLocaleString();
 };
 const PRICE_FORMAT={type:'custom',minMove:1,formatter:axisFmt};
+// 거래량축: 키움 주식은 기존처럼 K, 코인 수량(수십~수천)은 그대로, 큰 값은 M
+const volFmt=v=>{const a=Math.abs(v);
+  return a>=1e6?(v/1e6).toFixed(1)+'M':a>=1000?Math.round(v/1000).toLocaleString()+'K':Math.round(v).toLocaleString();};
 function sma(c,p){const o=[];let s=0;for(let i=0;i<c.length;i++){s+=c[i];if(i>=p)s-=c[i-p];
   if(i>=p-1)o.push({i,v:+(s/p).toFixed(2)});}return o;}
 function rsiWilder(cl,p){const out=new Array(cl.length).fill(null);let g=0,l=0;
@@ -367,12 +434,13 @@ function addCandleVol(ch){
     borderDownColor:DOWN_COLOR,wickUpColor:UP_COLOR,wickDownColor:DOWN_COLOR,
     priceFormat:PRICE_FORMAT});
   const vol=ch.addHistogramSeries({priceScaleId:'',
-    priceFormat:{type:'custom',minMove:1,formatter:v=>Math.round(v/1000).toLocaleString()+'K'}});
+    priceFormat:{type:'custom',minMove:1,formatter:volFmt}});
   vol.priceScale().applyOptions({scaleMargins:{top:0.85,bottom:0}});
   return [cs,vol];
 }
 
-function buildIntraday(card,code,rows){
+function buildIntraday(card,code,rows,opt){
+  opt=opt||{};   // 코인(24시간장): opt.coin=true → 날짜 바뀜에 빈칸 없이 점선만, opt.view=기본 표시 봉수
   const el=card.querySelector('.cchart'), lg=card.querySelector('.legend');
   const rel=card.querySelector('.rchart');
   const isNxt=NXTSET.has(code);
@@ -390,7 +458,8 @@ function buildIntraday(card,code,rows){
   const cd=[],vd=[],md=MA_5.map(()=>[]),rd=[],rmd=[],mtd=[],bounds=[],sessPairs=[]; let prev=null;
   for(let i=0;i<rows.length;i++){
     const b=rows[i],day=b[6].slice(0,10);
-    if(prev!==null&&day!==prev){const base=rows[i-1][0];
+    if(prev!==null&&day!==prev&&opt.coin){sessPairs.push([rows[i-1][0],b[0]]);}
+    else if(prev!==null&&day!==prev){const base=rows[i-1][0];
       for(let k=1;k<=N_GAP;k++){const gt=base+k*300;cd.push({time:gt});vd.push({time:gt});
         md.forEach(a=>a.push({time:gt}));rd.push({time:gt});rmd.push({time:gt});mtd.push({time:gt});}
       bounds.push(base+Math.ceil(N_GAP/2)*300);}
@@ -446,7 +515,8 @@ function buildIntraday(card,code,rows){
   let ix=rows.length-1, curDayBars=0;
   for(;ix>=0&&rows[ix][6].slice(0,10)===lastDay;ix--)curDayBars++;
   let span=curDayBars+N_GAP+PREV5_BUF;
-  if(VIEW_2DAYS){
+  if(opt.view){span=opt.view;}
+  else if(VIEW_2DAYS){
     let prevDayBars=0;
     if(ix>=0){const prevDay=rows[ix][6].slice(0,10);
       for(;ix>=0&&rows[ix][6].slice(0,10)===prevDay;ix--)prevDayBars++;}
@@ -514,13 +584,14 @@ function renderAll(){
       card.querySelector('.chartbox').innerHTML='<div class="empty">데이터 없음 ('+o.code+')</div>';
       return;
     }
-    try{ buildIntraday(card,o.code,rows); ok++; }
+    try{ buildIntraday(card,o.code,rows,o); ok++; }
     catch(e){ console.error(o.code,e);
       card.querySelector('.chartbox').innerHTML='<div class="empty">렌더 오류 ('+o.code+')</div>'; }
   });
   document.getElementById('status').textContent=
     '✅ '+ok+'/'+ORDER.length+'개 차트 렌더 ('+Math.round(performance.now()-t0)+'ms)'+
-    ' · 휠=확대 드래그=이동 · 기본 '+(VIEW_2DAYS?'최근 2거래일':'당일+전일 2h')+' (5일치 내장)';
+    ' · 휠=확대 드래그=이동 · 기본 '+(VIEW_2DAYS?'최근 2거래일':'당일+전일 2h')+' (5일치 내장)'+
+    (ORDER.some(o=>o.coin)?' · 코인 1시간봉 기본 3일 (≈17일 내장)':'');
 }
 window.addEventListener('load', renderAll);
 
@@ -543,7 +614,7 @@ PAGE_TMPL = """<!DOCTYPE html>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>단타 게시판 (5분봉 · 고정 6종목)</title>
+<title>단타 게시판 (코스피 5분봉 · 코인 1시간봉)</title>
 <script src="lib/lightweight-charts.standalone.production.js"></script>
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -625,7 +696,7 @@ PAGE_TMPL = """<!DOCTYPE html>
 </head>
 <body>
 __NAV__
-<h1>⚡ 단타 게시판 (5분봉 · 고정 6종목 · 저/저2/X + B/S) — 갱신 __NOW__</h1>
+<h1>⚡ 단타 게시판 (코스피 5분봉 · 코인 1시간봉 · 저/저2/X + B/S) — 갱신 __NOW__</h1>
 <div id="status">렌더링 준비 중...</div>
 __GRID__
 
@@ -670,7 +741,10 @@ def build_page(min5, trade_marks, nxt_codes, pnl):
     for row in ROWS:
         for code, label in row:
             idx = len(order)
-            order.append({"idx": idx, "code": code, "label": label})
+            item = {"idx": idx, "code": code, "label": label}
+            if is_coin(code):
+                item.update({"coin": True, "view": COIN_VIEW})
+            order.append(item)
             cards.append(
                 f'<div class="chart-card">'
                 f'<div class="chart-title">{label}<span class="sub">{code}</span></div>'
@@ -705,21 +779,25 @@ def build_page(min5, trade_marks, nxt_codes, pnl):
 
 def main():
     print("=" * 60)
-    print("make_danta_chart_display.py 실행 (단타 게시판 - 고정 6종목 5분봉)")
+    print("make_danta_chart_display.py 실행 (단타 게시판 - 코스피 5분봉 + 업비트 1시간봉)")
     print("=" * 60)
     codes = [code for row in ROWS for (code, _) in row]
+    kr_codes = [c for c in codes if not is_coin(c)]
+    coin_codes = [c for c in codes if is_coin(c)]
     sync_1887_fills_for_chart()
 
-    print(f"[5분봉 수집] {len(codes)}종목 × {DAYS5}일치 (ka10080)")
-    min5 = collect_5min(codes, days=DAYS5)
+    print(f"[5분봉 수집] {len(kr_codes)}종목 × {DAYS5}일치 (ka10080)")
+    min5 = collect_5min(kr_codes, days=DAYS5)
+    print(f"[1시간봉 수집] 코인 {len(coin_codes)}종 × {COIN_BARS}봉 (업비트)")
+    min5.update(collect_coin_1h(coin_codes))
     min5 = add_trend_states(min5)
     for c in codes:
         n = len(min5.get(c, []))
         print(f"  {c:8s} {n:4d} bars" + ("" if n else "  ⚠ 데이터 없음"))
 
-    trade_marks = build_trade_marks(set(codes))
-    nxt_codes = [c for c in codes if is_nxt(c)]
-    pnl = compute_today_pnl(codes)
+    trade_marks = build_trade_marks(set(kr_codes))
+    nxt_codes = [c for c in kr_codes if is_nxt(c)]
+    pnl = compute_today_pnl(kr_codes)
 
     html = build_page(min5, trade_marks, nxt_codes, pnl)
     with open(OUT_HTML, "w", encoding="utf-8") as f:
