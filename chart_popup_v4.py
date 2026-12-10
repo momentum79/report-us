@@ -56,7 +56,13 @@ def _load_store(market="US"):
     for path in paths:
         if not os.path.exists(path):
             continue
-        df = _normalize_ohlcv_columns(pd.read_parquet(path))
+        try:
+            df = _normalize_ohlcv_columns(pd.read_parquet(path))
+        except Exception as e:
+            # 캐시 하나가 깨졌다고 게시판 생성 전체가 죽으면 안 된다(2026-12-07 회사:
+            # 동기화 충돌해결기가 parquet 를 텍스트로 덮어써 make_index_volume 체인 중단).
+            print(f"[chart_popup] parquet read 실패 -> 이 소스 건너뜀: {path} ({str(e)[:80]})")
+            continue
         if "date" not in df.columns or "ticker" not in df.columns:
             continue
         df["date"] = pd.to_datetime(df["date"])

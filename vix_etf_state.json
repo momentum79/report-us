@@ -1,81 +1,81 @@
 {
- "updated": "2026-12-04 07:01",
- "bar": "2026-12-02",
- "stale": true,
- "vix": 18.38,
- "vix_sco": 0.5,
+ "updated": "2026-12-09 22:53",
+ "bar": "2026-12-08",
+ "stale": false,
+ "vix": 21.83,
+ "vix_sco": 2.5,
  "rows": [
   {
    "ticker": "QLD",
    "hold": "현금",
    "level": "wait",
-   "exit": "다음 판정 12/4(금) 종가"
+   "exit": "다음 판정 12/11(금) 종가"
   },
   {
    "ticker": "VX선물",
-   "hold": "보유 1/5",
-   "level": "hold",
-   "exit": "12/9 08:00 KST 환매 (12월물)"
+   "hold": "환매",
+   "level": "sell",
+   "exit": "12/9 08:00 KST 환매"
   },
   {
    "ticker": "ZVOL",
-   "hold": "대기",
-   "exit": "VIX 22 돌파 시 매수",
-   "level": "wait"
+   "hold": "보유 1일",
+   "level": "hold",
+   "exit": "MA10 아래 2일(0/2) 또는 1/21"
   },
   {
    "ticker": "SVXY",
-   "hold": "보유 13일",
+   "hold": "보유 17일",
    "level": "hold",
    "exit": "VIX<18 또는 1/12"
   }
  ],
  "term": {
-  "date": "2026-12-02",
-  "vix": 18.38,
-  "vco": 25.04,
+  "date": "2026-12-08",
+  "vix": 21.83,
+  "vco": -6.62,
   "rows": [
    {
     "m": "M1",
     "exp": "2026-12-16",
-    "days": 14,
-    "price": 18.97,
-    "settle": 18.9695
+    "days": 8,
+    "price": 21.15,
+    "settle": 20.9049
    },
    {
     "m": "M2",
     "exp": "2027-01-20",
-    "days": 49,
-    "price": 19.95,
-    "settle": 19.9256
+    "days": 43,
+    "price": 21.5,
+    "settle": 21.3035
    },
    {
     "m": "M3",
     "exp": "2027-02-17",
-    "days": 77,
-    "price": 20.66,
-    "settle": 20.6501
+    "days": 71,
+    "price": 21.78,
+    "settle": 21.6625
    },
    {
     "m": "M4",
     "exp": "2027-03-17",
-    "days": 105,
-    "price": 21.02,
-    "settle": 21.0028
+    "days": 99,
+    "price": 21.87,
+    "settle": 21.7824
    },
    {
     "m": "M5",
     "exp": "2027-04-21",
-    "days": 140,
-    "price": 21.48,
-    "settle": 21.4938
+    "days": 134,
+    "price": 22.2,
+    "settle": 22.1395
    },
    {
     "m": "M6",
     "exp": "2027-05-18",
-    "days": 167,
-    "price": 21.57,
-    "settle": 21.5508
+    "days": 161,
+    "price": 22.22,
+    "settle": 22.1337
    }
   ],
   "missing": []

@@ -6,6 +6,12 @@ import os, csv, json, time, re, urllib.request
 from datetime import datetime, timedelta, date
 from concurrent.futures import ThreadPoolExecutor
 import requests
+try:
+    import kiwoom_rate  # 키움 시세/차트 초당3회 공용 제한기 (2026-12-09)
+except ImportError:
+    import sys as _kr_sys, os as _kr_os
+    _kr_sys.path.append(_kr_os.path.dirname(_kr_os.path.dirname(_kr_os.path.abspath(__file__))))
+    import kiwoom_rate
 from dotenv import load_dotenv
 
 BASE_DIR = r"D:\py"
@@ -154,7 +160,7 @@ def fetch_5min(token, code, days=2, max_pages=8):
         h = {"api-id": "ka10080", "Authorization": f"Bearer {token}",
              "Content-Type": "application/json;charset=UTF-8", "cont-yn": cont, "next-key": nk}
         p = {"stk_cd": api, "tic_scope": "5", "upd_stkpc_tp": "1"}
-        r = requests.post(KIWOOM_DOMAIN + "/api/dostk/chart", headers=h, data=json.dumps(p), timeout=10)
+        r = kiwoom_rate.post(KIWOOM_DOMAIN + "/api/dostk/chart", headers=h, data=json.dumps(p), timeout=10)
         d = r.json()
         if d.get("return_code", -1) != 0:
             break
@@ -256,7 +262,7 @@ def fetch_kospi_5min(token, max_pages=4):
         h = {"api-id": "ka20005", "Authorization": f"Bearer {token}",
              "Content-Type": "application/json;charset=UTF-8", "cont-yn": cont, "next-key": nk}
         p = {"inds_cd": "001", "tic_scope": "5"}
-        r = requests.post(KIWOOM_DOMAIN + "/api/dostk/chart", headers=h, data=json.dumps(p), timeout=10)
+        r = kiwoom_rate.post(KIWOOM_DOMAIN + "/api/dostk/chart", headers=h, data=json.dumps(p), timeout=10)
         d = r.json()
         if d.get("return_code", -1) != 0:
             break

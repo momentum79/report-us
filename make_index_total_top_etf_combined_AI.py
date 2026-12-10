@@ -1211,6 +1211,18 @@ def build_ai_core_card(ai_doc: dict) -> str:
         contrib_summary = "-"
 
     # Top AI Baskets — 한글명만 표시 (영문 코드는 hover title로만 유지)
+    # basket별 sco 상위 3 ticker (baskets[].top_members = Signal_sco 내림차순 top5)
+    members_by_basket = {
+        bk.get("basket"): (bk.get("top_members") or [])
+        for bk in (ai_doc.get("baskets") or [])
+    }
+
+    def _sco_key(m):
+        s = m.get("Signal_sco")
+        f = m.get("Final_score")
+        return (s if isinstance(s, (int, float)) else -99,
+                f if isinstance(f, (int, float)) else -1)
+
     top_basket_html = ""
     for i, b in enumerate(top_baskets[:5]):
         bname_en = b.get("basket", "?")
@@ -1218,6 +1230,15 @@ def build_ai_core_card(ai_doc: dict) -> str:
         bs    = b.get("score")
         bcnt  = b.get("valid_count", 0)
         bs_txt = f"{bs:.2f}" if isinstance(bs, (int, float)) else "-"
+        top3 = sorted(members_by_basket.get(bname_en, []), key=_sco_key, reverse=True)[:3]
+        tk_parts = []
+        for m in top3:
+            tk = escape(str(m.get("ticker", "?")))
+            nm = escape(str(m.get("name", "")))
+            sc = m.get("Signal_sco")
+            sc_txt = f"{sc:g}" if isinstance(sc, (int, float)) else "-"
+            tk_parts.append(f'<span title="{nm} · sco {sc_txt}">{tk}</span>')
+        tk_html = " · ".join(tk_parts) if tk_parts else "-"
         # display:contents 로 row wrapper 를 투명화 → 부모 grid 의 컬럼 폭이 통일됨
         top_basket_html += (
             f'<div class="ai-top-row" title="{bname_en}">'
@@ -1225,6 +1246,7 @@ def build_ai_core_card(ai_doc: dict) -> str:
             f'<span class="ai-top-name">{bname_kr}</span>'
             f'<span class="ai-top-score">{bs_txt}</span>'
             f'<span class="ai-top-cnt">{bcnt}</span>'
+            f'<span class="ai-top-tk">{tk_html}</span>'
             f'</div>'
         )
     if not top_basket_html:
@@ -2359,10 +2381,10 @@ body.naver-popup-open {{ overflow: hidden; }}
   margin: 10px 0 14px 0;
   box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   flex-wrap: wrap;
-  max-width: 760px;
+  max-width: 900px;
 }}
 .ai-core-left  {{ flex: 0 0 180px; min-width: 170px; }}
-.ai-core-right {{ flex: 1 1 360px; min-width: 240px; max-width: 520px; }}
+.ai-core-right {{ flex: 1 1 360px; min-width: 240px; max-width: 680px; }}
 .ai-core-label {{ font-size: 0.76em; color: #7f8c8d; margin-bottom: 1px; }}
 .ai-core-score {{ font-size: 2.1em; font-weight: 800; line-height: 1.05; margin-bottom: 3px; }}
 .ai-core-state {{
@@ -2411,7 +2433,7 @@ body.naver-popup-open {{ overflow: hidden; }}
 /* Top AI Baskets — 단일 grid container 로 모든 row 컬럼 폭 통일 */
 .ai-top-list {{
   display: grid;
-  grid-template-columns: 24px auto 1fr auto;   /* rank | name | spacer | score+cnt 그룹 */
+  grid-template-columns: 24px auto 1fr auto auto;   /* rank | name | score | cnt | sco상위3 ticker */
   align-items: baseline;
   column-gap: 10px; row-gap: 2px;
   width: max-content;
@@ -2439,6 +2461,12 @@ body.naver-popup-open {{ overflow: hidden; }}
   padding: 1px 0;
   min-width: 1.5em;
 }}
+.ai-top-tk    {{
+  grid-column: 5 / 6;
+  color: #1f4e79; font-weight: 600; font-size: 0.88em;
+  white-space: nowrap; padding: 1px 0 1px 8px;
+}}
+@media (max-width: 767px) {{ .ai-top-tk {{ grid-column:2/6; padding:0 0 3px 0; font-size:0.8em; white-space:normal; }} }}
 
 .ai-core-help {{
   margin-top: 8px; padding-top: 6px;
