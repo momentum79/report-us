@@ -1,103 +1,44 @@
 {
   "account": "8042",
-  "updated": "2026-12-10 17:10:04",
+  "updated": "2026-12-11 12:46:29",
   "success": true,
   "error": null,
   "summary": {
-    "total_asset": 13537523,
-    "tot_pur_amt": 5422140,
-    "tot_evlt_amt": 5398780,
-    "tot_evlt_pl": -30947,
-    "tot_prft_rt": -0.57,
-    "stock_ratio": 39.8801169165142,
-    "cash": 8912170,
-    "tdy_realized_pl": 82476
+    "total_asset": 53119678,
+    "tot_pur_amt": 8752870,
+    "tot_evlt_amt": 8314820,
+    "tot_evlt_pl": -448372,
+    "tot_prft_rt": -5.12,
+    "stock_ratio": 15.652993980874658,
+    "cash": 48232810,
+    "tdy_realized_pl": 0
   },
   "holdings": [
     {
-      "stock_code": "005930",
-      "stock_name": "삼성전자",
-      "quantity": 16,
-      "avg_price": 0,
-      "current_price": 186800,
-      "profit_rate": -3.26,
-      "eval_amount": 2988800,
-      "nxt": "N선",
-      "cntr_str": 117.15,
-      "candle": "",
-      "tag": ""
-    },
-    {
       "stock_code": "122630",
       "stock_name": "KODEX 레버리지",
-      "quantity": 41,
+      "quantity": 84,
       "avg_price": 0,
-      "current_price": 58780,
-      "profit_rate": 2.97,
-      "eval_amount": 2409980,
+      "current_price": 52655,
+      "profit_rate": -3.87,
+      "eval_amount": 4423020,
       "nxt": "",
-      "cntr_str": 97.6,
+      "cntr_str": 93.28,
+      "candle": "분봉",
+      "tag": "저점사다리"
+    },
+    {
+      "stock_code": "005930",
+      "stock_name": "삼성전자",
+      "quantity": 22,
+      "avg_price": 0,
+      "current_price": 176900,
+      "profit_rate": -6.51,
+      "eval_amount": 3891800,
+      "nxt": "N선",
+      "cntr_str": 117.21,
       "candle": "",
       "tag": ""
     }
-  ],
-  "us_holdings": [
-    {
-      "ticker": "ARKK",
-      "stock_name": "이노베이션 액티브 아크 ETF",
-      "quantity": 40,
-      "avg_price": 74.9798,
-      "current_price": 71.1,
-      "profit_rate": -5.31,
-      "eval_amount_usd": 2844.0,
-      "eval_amount": 3751378,
-      "buy_date": "2026-09-22",
-      "candle": "일봉",
-      "tag": "통합ETF"
-    },
-    {
-      "ticker": "EWT",
-      "stock_name": "MSCI 대만 아이셰어즈 ETF",
-      "quantity": 21,
-      "avg_price": 103.8571,
-      "current_price": 86.0,
-      "profit_rate": -17.32,
-      "eval_amount_usd": 1806.0,
-      "eval_amount": 2382204,
-      "buy_date": "2026-09-10",
-      "candle": "일봉",
-      "tag": "통합ETF"
-    }
-  ],
-  "us_summary": {
-    "us_stock_krw": 6133582,
-    "usd_cash": 783.23,
-    "usd_cash_krw": 1033863,
-    "rate": 1320.0,
-    "total_asset_total": 16084033,
-    "eval_pl_usd": -530.19,
-    "eval_pl_krw": -699850,
-    "tdy_realized_pl_usd": 0.0,
-    "tdy_realized_pl_krw": 0,
-    "won_entr": 8912170,
-    "fx": {
-      "USD": {
-        "cash_krw": 1033863,
-        "stock_krw": 6138000,
-        "rate": 1320.0
-      },
-      "JPY": {
-        "cash_krw": 0,
-        "stock_krw": 0,
-        "rate": 819.44
-      },
-      "CNY": {
-        "cash_krw": 0,
-        "stock_krw": 0,
-        "rate": 197.62
-      }
-    },
-    "fx_other_krw": 0,
-    "fx_other_stock_krw": 0
-  }
+  ]
 }
