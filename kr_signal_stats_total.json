@@ -1,14 +1,14 @@
 {
-    "avg_sco": -4.2,
+    "avg_sco": -5.4,
     "total_cnt": 130,
     "valid_cnt": 130,
     "atr_excl_cnt": 0,
-    "sco_pos": 28,
-    "sco_neg": 102,
+    "sco_pos": 23,
+    "sco_neg": 107,
     "sco_strong": 0,
-    "sco_zone_neg": 102,
-    "sco_zone_weak": 24,
-    "sco_zone_mid": 4,
+    "sco_zone_neg": 107,
+    "sco_zone_weak": 18,
+    "sco_zone_mid": 5,
     "sco_zone_strong": 0,
     "strong_count": 0,
     "top3_avg_sco": null,
@@ -19,7 +19,7 @@
     "nasdaq_trend": "RED",
     "kospi_sco": -6.5,
     "kosdaq_sco": -3.5,
-    "sp500_sco": -9.5,
+    "sp500_sco": -11.0,
     "nasdaq_sco": -11.0,
     "euro_trend": "RED",
     "india_trend": "-",
@@ -43,7 +43,7 @@
         "stability": "downside_vol63_45 + mdd126_35 + vol_spike_20",
         "final": "base * (0.80 + 0.20 * stability) * atr_penalty"
     },
-    "update_time": "2026-12-14 21:23:28",
+    "update_time": "2026-12-15 08:30:40",
     "liq_rejected": [],
     "liq_thresholds": {
         "KR": 200,
@@ -51,6 +51,6 @@
         "KR_min_day": 80,
         "US_min_day": 400,
         "lookback": 20,
-        "usd_krw": 1341.5
+        "usd_krw": 1331.5
     }
 }
