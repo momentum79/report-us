@@ -1,8 +1,84 @@
 {
   "account": "1943",
-  "updated": "2026-12-15 08:41:38",
-  "success": false,
-  "error": "Access Token 발급 실패",
-  "summary": {},
-  "holdings": []
+  "updated": "2026-12-15 12:46:11",
+  "success": true,
+  "error": null,
+  "summary": {
+    "total_asset": 11810172,
+    "tot_pur_amt": 12742518,
+    "tot_evlt_amt": 11722800,
+    "tot_evlt_pl": -1023358,
+    "tot_prft_rt": -8.03,
+    "stock_ratio": 99.26019705724862,
+    "cash": 87462,
+    "tdy_realized_pl": 0
+  },
+  "holdings": [
+    {
+      "stock_code": "498400",
+      "stock_name": "KODEX 200타겟위클리커버드콜",
+      "quantity": 330,
+      "avg_price": 0,
+      "current_price": 13575,
+      "profit_rate": -19.41,
+      "eval_amount": 4479750,
+      "nxt": "",
+      "cntr_str": 89.18
+    },
+    {
+      "stock_code": "069500",
+      "stock_name": "KODEX 200",
+      "quantity": 50,
+      "avg_price": 0,
+      "current_price": 76670,
+      "profit_rate": 5.58,
+      "eval_amount": 3833500,
+      "nxt": "",
+      "cntr_str": 95.91
+    },
+    {
+      "stock_code": "494300",
+      "stock_name": "KODEX 미국나스닥100데일리커버드콜OTM",
+      "quantity": 330,
+      "avg_price": 0,
+      "current_price": 7355,
+      "profit_rate": -4.82,
+      "eval_amount": 2427150,
+      "nxt": "",
+      "cntr_str": 174.58
+    },
+    {
+      "stock_code": "0198A0",
+      "stock_name": "KIWOOM 코스닥150커버드콜액티브",
+      "quantity": 160,
+      "avg_price": 0,
+      "current_price": 6140,
+      "profit_rate": -2.39,
+      "eval_amount": 982400,
+      "nxt": "",
+      "cntr_str": 107.35
+    }
+  ],
+  "us_holdings": [],
+  "us_summary": {
+    "us_stock_krw": 0,
+    "usd_cash": 4083.1,
+    "usd_cash_krw": 5395816,
+    "rate": 1321.5,
+    "total_asset_total": 5483278,
+    "eval_pl_usd": 0.0,
+    "eval_pl_krw": 0,
+    "tdy_realized_pl_usd": 0.0,
+    "tdy_realized_pl_krw": 0,
+    "won_entr": 87462,
+    "fx": {
+      "USD": {
+        "cash_krw": 5395816,
+        "stock_krw": 0,
+        "rate": 1321.5
+      }
+    },
+    "fx_other_krw": 0,
+    "fx_other_stock_krw": 0
+  }
 }
