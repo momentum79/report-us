@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 08:42:03",
+  "updated_at": "2026-12-16 07:14:44",
   "window_note": "Compare today with 5 stored snapshots ago when available. Retains up to 5 years.",
   "snapshots": [
     {
@@ -6246,6 +6246,50 @@
         "SOFTWARE_ADOPTION": {
           "name_kr": "SW/데이터플랫폼",
           "score": 7.83,
+          "state": "SOFT"
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "update_time": "2026-12-16 07:03:37",
+      "headline": "AI 수요 둔화 경계",
+      "location": "DEMAND_WARNING",
+      "confidence": "HIGH",
+      "layers": {
+        "DEMAND_CAPEX": {
+          "name_kr": "수요/CAPEX",
+          "score": -2.2,
+          "state": "WEAK"
+        },
+        "SILICON_COMPUTE": {
+          "name_kr": "칩/ASIC",
+          "score": -8.22,
+          "state": "WEAK"
+        },
+        "MEMORY_PACKAGING": {
+          "name_kr": "HBM/패키징/MLCC",
+          "score": -4.48,
+          "state": "WEAK"
+        },
+        "NETWORK_OPTICS": {
+          "name_kr": "네트워크/광통신",
+          "score": 1.79,
+          "state": "SOFT"
+        },
+        "POWER_COOLING": {
+          "name_kr": "전력/냉각",
+          "score": -4.49,
+          "state": "WEAK"
+        },
+        "DATACENTER_DEPLOY": {
+          "name_kr": "데이터센터/서버",
+          "score": -8.48,
+          "state": "WEAK"
+        },
+        "SOFTWARE_ADOPTION": {
+          "name_kr": "SW/데이터플랫폼",
+          "score": 7.09,
           "state": "SOFT"
         }
       }
