@@ -3,24 +3,24 @@
     "total_cnt": 130,
     "valid_cnt": 130,
     "atr_excl_cnt": 0,
-    "sco_pos": 19,
-    "sco_neg": 111,
-    "sco_strong": 2,
-    "sco_zone_neg": 111,
-    "sco_zone_weak": 13,
-    "sco_zone_mid": 4,
-    "sco_zone_strong": 2,
-    "strong_count": 1,
-    "top3_avg_sco": 11.0,
-    "top3_avg_pos": 1.0,
+    "sco_pos": 20,
+    "sco_neg": 110,
+    "sco_strong": 3,
+    "sco_zone_neg": 110,
+    "sco_zone_weak": 14,
+    "sco_zone_mid": 3,
+    "sco_zone_strong": 3,
+    "strong_count": 2,
+    "top3_avg_sco": 11.62,
+    "top3_avg_pos": 2.5,
     "kospi_trend": "RED",
     "kosdaq_trend": "-",
     "sp500_trend": "RED",
     "nasdaq_trend": "RED",
     "kospi_sco": -11.0,
-    "kosdaq_sco": -4.5,
+    "kosdaq_sco": -4.0,
     "sp500_sco": -12.0,
-    "nasdaq_sco": -12.0,
+    "nasdaq_sco": -11.5,
     "euro_trend": "RED",
     "india_trend": "-",
     "nikkei_trend": "RED",
@@ -32,20 +32,25 @@
     "invest_pct": 0.0,
     "invest_amount_total": 0,
     "internal_weights": [
-        100.0
+        53.7275,
+        46.2725
     ],
-    "n_holdings": 1,
+    "n_holdings": 2,
     "holdings_tickers": [
+        "INDA",
         "TLT"
     ],
     "final_ratios": {
+        "INDA": 0.0,
         "TLT": 0.0
     },
     "top3_tickers": [
+        "INDA",
         "TLT"
     ],
     "allocation_map_used": [
-        100
+        55,
+        45
     ],
     "score_model": {
         "name": "vol_stability_v1",
@@ -53,12 +58,12 @@
         "stability": "downside_vol63_45 + mdd126_35 + vol_spike_20",
         "final": "base * (0.80 + 0.20 * stability) * atr_penalty"
     },
-    "update_time": "2026-12-16 09:36:42",
+    "update_time": "2026-12-17 07:03:05",
     "liq_rejected": [
         {
             "ticker": "469070",
             "name": "ai로봇",
-            "avg_tv_eok": 40.4,
+            "avg_tv_eok": 42.6,
             "min_tv_eok": 8.6,
             "min_eok": 200,
             "min_day_eok": 80,
