@@ -1,5 +1,5 @@
 {
-    "avg_sco": -2.6,
+    "avg_sco": -2.4,
     "total_cnt": 35,
     "valid_cnt": 35,
     "atr_excl_cnt": 0,
@@ -10,14 +10,14 @@
     "top3_avg_sco": 11.5,
     "top3_avg_pos": 1.0,
     "kospi_trend": "RED",
-    "kosdaq_trend": "RED",
+    "kosdaq_trend": "-",
     "sp500_trend": "RED",
-    "nasdaq_trend": "RED",
+    "nasdaq_trend": "-",
     "euro_trend": "-",
     "india_trend": "-",
     "nikkei_trend": "-",
     "kospi_mult": 0.0,
-    "nasdaq_mult": 0.0,
+    "nasdaq_mult": 0.2,
     "invest_pct": 10.0,
     "invest_amount_total": 10000000,
     "per_ticker_alloc": [
@@ -34,9 +34,9 @@
         }
     ],
     "invest_pct_sc3": 10.0,
-    "invest_pct_s1": 0.0,
+    "invest_pct_s1": 20.0,
     "invest_amount_sc3": 10000000,
-    "invest_amount_s1": 0,
+    "invest_amount_s1": 20000000,
     "per_ticker_alloc_sc3": [
         {
             "ticker": "453810",
@@ -56,10 +56,10 @@
             "industry": "인디아",
             "is_kospi": false,
             "internal_weight": 100.0,
-            "market_mult": 0.0,
-            "floor_mult": 0.0,
-            "effective_mult": 0.0,
-            "effective_pct": 0.0
+            "market_mult": 0.2,
+            "floor_mult": 0.2,
+            "effective_mult": 0.2,
+            "effective_pct": 20.0
         }
     ],
     "sc3_state": {
@@ -68,11 +68,11 @@
         "us_state": "RED",
         "us_bucket_pct": 0.1,
         "last_date": "2026-12-17",
-        "updated_today": true
+        "updated_today": false
     },
     "sc3_ok": true,
     "trade_date": "2026-12-17",
-    "vol63_median": 19.4,
+    "vol63_median": 19.3,
     "internal_weights": [
         100.0
     ],
@@ -84,5 +84,5 @@
     "allocation_map_used": [
         100
     ],
-    "update_time": "2026-12-17 12:48:52"
+    "update_time": "2026-12-17 15:44:22"
 }
