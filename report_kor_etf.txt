@@ -8,7 +8,7 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 
 최종 보유 종목 (1개): ['453810']
 [코스피 단계적 비중] RED → up_days=0 리셋, multiplier=0.0
-[나스닥 단계적 비중] up_days=0(재실행(스킵)) → multiplier=0.2 (등락: +2.18%)
+[나스닥 단계적 비중] up_days=1(재실행(스킵)) → multiplier=0.2 (등락: +2.18%)
 
 [변동성 감점형 내부비중 조정]
   Holdings vol63 중앙값: 19.3%
@@ -17,20 +17,20 @@ C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\pykrx\__
 
 📊 전체 종목 Signal_sco 평균: -2.4  (전체 35개 / 유효 35개 / ATR제외 0개 포함)
    sco>=0 : 12개 / sco<0 : 23개 / sco>=11 : 1개
-[나스닥(출력용) 단계적 비중] up_days=0(재실행(스킵)) → multiplier=0.2 (등락: +2.18%)
+[나스닥(출력용) 단계적 비중] up_days=1(재실행(스킵)) → multiplier=0.2 (등락: +2.18%)
 
 [Holdings 투자비중 배분] (ALLOCATION_MAP[1])
  strong_count=1 / top3_avg_sco=11.50 / top3_avg_pos=1.00
  코스피=RED(×0.0) / 나스닥=-(×0.2)
-   [인디아] 조정비중100.0% × 나스닥(0.2, floor=0.20) → 20,000,000원
- 총 투자비중=20.0% / 총 투자금액=20,000,000원
-[s1]  총 투자비중=20.0% / 총 투자금액=20,000,000원
+   [인디아] 조정비중100.0% × 나스닥(0.2, floor=0.35→ eff=0.35) → 35,000,000원
+ 총 투자비중=35.0% / 총 투자금액=35,000,000원
+[s1]  총 투자비중=35.0% / 총 투자금액=35,000,000원
 [sc3] 총 투자비중=10.0% / 총 투자금액=10,000,000원 (kr=RED(10%) / us=RED(10%) / trade_date=2026-12-17)
 ✅ 통계 데이터가 'D:\py\report-us\kr_signal_stats.json'에 저장되었습니다.
 ✅ 저점 신호 데이터가 'D:\py\report-us\kr_etf_low_signals.json'에 저장되었습니다.
 ✅ kr_etf_gann_fire_set.json 저장 완료 (🔥 0개)
 ✅ kr_etf_stab.json 저장 완료 (35개)
-✅ 시장온도 히스토리 저장 완료 → 'D:\py\report-us\top3_etf_track.json'  (총 475일)
+✅ 시장온도 히스토리 저장 완료 → 'D:\py\report-us\top3_etf_track.json'  (총 476일)
 
 [벤치마크 추세]  코스피: RED  /  코스닥: -
                  에센피: RED  /  나스닥: -
@@ -75,10 +75,10 @@ X_453810    X_인디아(1253)          -0.8%     1   11.5   61(65)    정배   �
 091170      은행주(xxxx)             1.1%     5  -11.5   35(32)    역배   하   하   하   하   하           RED  -14.5%   -19.6%     5.4   -8.1%  
 
 ✅ 'D:\py\buy_list.txt' & 'D:\py\buy_list_tv.txt'(TV용) 저장 완료 (최대 6개)
-현재 Top3 (투자비중 sc3=10% / s1=20% 적용): ['453810']
+현재 Top3 (투자비중 sc3=10% / s1=35% 적용): ['453810']
 
 [ATR 트리거 종목 - 최근 2주] 없음
 
 [ATR 트레일링(-10%)로 제외 - 최근 2주] 없음
 
-[실행 소요 시간]: 10.77초
+[실행 소요 시간]: 10.19초
