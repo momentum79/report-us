@@ -1,23 +1,23 @@
 {
-    "avg_sco": -2.4,
+    "avg_sco": -1.2,
     "total_cnt": 35,
     "valid_cnt": 35,
     "atr_excl_cnt": 0,
-    "sco_pos": 12,
-    "sco_neg": 23,
+    "sco_pos": 15,
+    "sco_neg": 20,
     "sco_strong": 1,
     "strong_count": 1,
-    "top3_avg_sco": 11.5,
-    "top3_avg_pos": 1.0,
-    "kospi_trend": "RED",
-    "kosdaq_trend": "-",
-    "sp500_trend": "RED",
-    "nasdaq_trend": "-",
+    "top3_avg_sco": 11.0,
+    "top3_avg_pos": 2.0,
+    "kospi_trend": "-",
+    "kosdaq_trend": "GREEN",
+    "sp500_trend": "PURPLE",
+    "nasdaq_trend": "GREEN",
     "euro_trend": "-",
     "india_trend": "-",
-    "nikkei_trend": "-",
-    "kospi_mult": 0.0,
-    "nasdaq_mult": 0.2,
+    "nikkei_trend": "GREEN",
+    "kospi_mult": 0.2,
+    "nasdaq_mult": 0.6,
     "invest_pct": 10.0,
     "invest_amount_total": 10000000,
     "per_ticker_alloc": [
@@ -34,9 +34,9 @@
         }
     ],
     "invest_pct_sc3": 10.0,
-    "invest_pct_s1": 35.0,
+    "invest_pct_s1": 60.0,
     "invest_amount_sc3": 10000000,
-    "invest_amount_s1": 35000000,
+    "invest_amount_s1": 60000000,
     "per_ticker_alloc_sc3": [
         {
             "ticker": "453810",
@@ -56,10 +56,10 @@
             "industry": "인디아",
             "is_kospi": false,
             "internal_weight": 100.0,
-            "market_mult": 0.2,
-            "floor_mult": 0.35,
-            "effective_mult": 0.35,
-            "effective_pct": 35.0
+            "market_mult": 0.6,
+            "floor_mult": 0.3,
+            "effective_mult": 0.6,
+            "effective_pct": 60.0
         }
     ],
     "sc3_state": {
@@ -67,12 +67,12 @@
         "kr_bucket_pct": 0.1,
         "us_state": "RED",
         "us_bucket_pct": 0.1,
-        "last_date": "2026-12-17",
-        "updated_today": false
+        "last_date": "2026-12-18",
+        "updated_today": true
     },
     "sc3_ok": true,
-    "trade_date": "2026-12-17",
-    "vol63_median": 19.3,
+    "trade_date": "2026-12-18",
+    "vol63_median": 19.4,
     "internal_weights": [
         100.0
     ],
@@ -84,5 +84,5 @@
     "allocation_map_used": [
         100
     ],
-    "update_time": "2026-12-18 07:08:28"
+    "update_time": "2026-12-18 12:49:25"
 }
