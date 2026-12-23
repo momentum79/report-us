@@ -1,19 +1,32 @@
 {
   "account": "8042",
-  "updated": "2026-12-23 15:50:18",
+  "updated": "2026-12-24 07:14:20",
   "success": true,
   "error": null,
   "summary": {
-    "total_asset": 68913312,
-    "tot_pur_amt": 7255314,
-    "tot_evlt_amt": 7274090,
-    "tot_evlt_pl": 8488,
-    "tot_prft_rt": 0.12,
-    "stock_ratio": 10.555420700139909,
-    "cash": 65126640,
+    "total_asset": 68910389,
+    "tot_pur_amt": 7619014,
+    "tot_evlt_amt": 7635690,
+    "tot_evlt_pl": 5555,
+    "tot_prft_rt": 0.07,
+    "stock_ratio": 11.080607889181993,
+    "cash": 63914500,
     "tdy_realized_pl": 0
   },
   "holdings": [
+    {
+      "stock_code": "005930",
+      "stock_name": "삼성전자",
+      "quantity": 18,
+      "avg_price": 0,
+      "current_price": 180800,
+      "profit_rate": -1.05,
+      "eval_amount": 3254400,
+      "nxt": "N선",
+      "cntr_str": null,
+      "candle": "",
+      "tag": ""
+    },
     {
       "stock_code": "122630",
       "stock_name": "KODEX 레버리지",
@@ -23,22 +36,9 @@
       "profit_rate": 1.64,
       "eval_amount": 3204290,
       "nxt": "",
-      "cntr_str": 94.78,
+      "cntr_str": null,
       "candle": "분봉",
       "tag": "2x단타"
-    },
-    {
-      "stock_code": "005930",
-      "stock_name": "삼성전자",
-      "quantity": 16,
-      "avg_price": 0,
-      "current_price": 180800,
-      "profit_rate": -1.08,
-      "eval_amount": 2892800,
-      "nxt": "N선",
-      "cntr_str": 113.24,
-      "candle": "",
-      "tag": ""
     },
     {
       "stock_code": "000660",
@@ -49,7 +49,7 @@
       "profit_rate": -0.99,
       "eval_amount": 1177000,
       "nxt": "N선",
-      "cntr_str": 117.17,
+      "cntr_str": null,
       "candle": "",
       "tag": ""
     }
@@ -60,12 +60,12 @@
     "usd_cash": 4779.35,
     "usd_cash_krw": 6392858,
     "rate": 1337.6,
-    "total_asset_total": 71519498,
+    "total_asset_total": 70307358,
     "eval_pl_usd": 0.0,
     "eval_pl_krw": 0,
     "tdy_realized_pl_usd": 0.0,
     "tdy_realized_pl_krw": 0,
-    "won_entr": 65126640,
+    "won_entr": 63914500,
     "fx": {
       "USD": {
         "cash_krw": 6392858,
