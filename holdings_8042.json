@@ -1,42 +1,55 @@
 {
   "account": "8042",
-  "updated": "2026-12-22 07:14:10",
+  "updated": "2026-12-23 12:57:52",
   "success": true,
   "error": null,
   "summary": {
-    "total_asset": 69061910,
-    "tot_pur_amt": 3777604,
-    "tot_evlt_amt": 3939200,
-    "tot_evlt_pl": 157116,
-    "tot_prft_rt": 4.16,
-    "stock_ratio": 5.703867732589498,
-    "cash": 59008391,
+    "total_asset": 68865740,
+    "tot_pur_amt": 7147144,
+    "tot_evlt_amt": 7118550,
+    "tot_evlt_pl": -38789,
+    "tot_prft_rt": -0.54,
+    "stock_ratio": 10.336852548161103,
+    "cash": 65126640,
     "tdy_realized_pl": 0
   },
   "holdings": [
     {
       "stock_code": "122630",
       "stock_name": "KODEX 레버리지",
-      "quantity": 40,
+      "quantity": 57,
       "avg_price": 0,
-      "current_price": 56720,
-      "profit_rate": 7.3,
-      "eval_amount": 2268800,
+      "current_price": 53950,
+      "profit_rate": 1.01,
+      "eval_amount": 3075150,
       "nxt": "",
-      "cntr_str": null,
-      "candle": "",
-      "tag": ""
+      "cntr_str": 94.69,
+      "candle": "분봉",
+      "tag": "2x단타"
     },
     {
       "stock_code": "005930",
       "stock_name": "삼성전자",
-      "quantity": 9,
+      "quantity": 16,
       "avg_price": 0,
-      "current_price": 185600,
-      "profit_rate": 0.17,
-      "eval_amount": 1670400,
+      "current_price": 179400,
+      "profit_rate": -1.84,
+      "eval_amount": 2870400,
       "nxt": "N선",
-      "cntr_str": null,
+      "cntr_str": 106.86,
+      "candle": "",
+      "tag": ""
+    },
+    {
+      "stock_code": "000660",
+      "stock_name": "SK하이닉스",
+      "quantity": 1,
+      "avg_price": 0,
+      "current_price": 1173000,
+      "profit_rate": -1.32,
+      "eval_amount": 1173000,
+      "nxt": "N선",
+      "cntr_str": 101.74,
       "candle": "",
       "tag": ""
     }
@@ -44,30 +57,30 @@
   "us_holdings": [],
   "us_summary": {
     "us_stock_krw": 0,
-    "usd_cash": 4779.34,
-    "usd_cash_krw": 6408620,
-    "rate": 1340.9,
-    "total_asset_total": 65417011,
+    "usd_cash": 4779.35,
+    "usd_cash_krw": 6392858,
+    "rate": 1337.6,
+    "total_asset_total": 71519498,
     "eval_pl_usd": 0.0,
     "eval_pl_krw": 0,
-    "tdy_realized_pl_usd": -521.99,
-    "tdy_realized_pl_krw": -696993,
-    "won_entr": 59008391,
+    "tdy_realized_pl_usd": 0.0,
+    "tdy_realized_pl_krw": 0,
+    "won_entr": 65126640,
     "fx": {
       "USD": {
-        "cash_krw": 6408620,
+        "cash_krw": 6392858,
         "stock_krw": 0,
-        "rate": 1340.9
+        "rate": 1337.6
       },
       "JPY": {
         "cash_krw": 0,
         "stock_krw": 0,
-        "rate": 828.87
+        "rate": 827.62
       },
       "CNY": {
         "cash_krw": 0,
         "stock_krw": 0,
-        "rate": 200.28
+        "rate": 199.41
       }
     },
     "fx_other_krw": 0,

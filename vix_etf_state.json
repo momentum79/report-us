@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-22 07:01",
- "bar": "2026-12-18",
+ "updated": "2026-12-23 09:14",
+ "bar": "2026-12-21",
  "stale": true,
- "vix": 17.39,
- "vix_sco": 3.0,
+ "vix": 17.0,
+ "vix_sco": -1.5,
  "rows": [
   {
    "ticker": "QLD",
@@ -13,7 +13,7 @@
   },
   {
    "ticker": "VX선물",
-   "hold": "보유 1/5",
+   "hold": "보유 2/5",
    "level": "hold",
    "exit": "12/28 08:00 KST 환매 (1월물)"
   },
@@ -25,57 +25,57 @@
   },
   {
    "ticker": "SVXY",
-   "hold": "매도",
-   "exit": "12/21 시가 매도",
-   "level": "sell"
+   "hold": "대기",
+   "exit": "sco 8↓ 신호 시 매수",
+   "level": "wait"
   }
  ],
  "term": {
-  "date": "2026-12-18",
-  "vix": 17.39,
-  "vco": 10.56,
+  "date": "2026-12-21",
+  "vix": 17.0,
+  "vco": 11.38,
   "rows": [
    {
     "m": "M1",
     "exp": "2027-01-20",
-    "days": 33,
-    "price": 19.65,
-    "settle": 19.6035
+    "days": 30,
+    "price": 19.3,
+    "settle": 19.2039
    },
    {
     "m": "M2",
     "exp": "2027-02-17",
-    "days": 61,
-    "price": 20.4,
-    "settle": 20.4094
+    "days": 58,
+    "price": 20.06,
+    "settle": 20.0461
    },
    {
     "m": "M3",
     "exp": "2027-03-17",
-    "days": 89,
-    "price": 20.85,
-    "settle": 20.8978
+    "days": 86,
+    "price": 20.52,
+    "settle": 20.5238
    },
    {
     "m": "M4",
     "exp": "2027-04-21",
-    "days": 124,
-    "price": 21.39,
-    "settle": 21.425
+    "days": 121,
+    "price": 21.11,
+    "settle": 21.133
    },
    {
     "m": "M5",
     "exp": "2027-05-18",
-    "days": 151,
-    "price": 21.57,
-    "settle": 21.59
+    "days": 148,
+    "price": 21.32,
+    "settle": 21.3491
    },
    {
     "m": "M6",
     "exp": "2027-06-16",
-    "days": 180,
-    "price": 21.73,
-    "settle": 21.7286
+    "days": 177,
+    "price": 21.53,
+    "settle": 21.5469
    }
   ],
   "missing": []
