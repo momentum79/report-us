@@ -1,90 +1,90 @@
 {
-    "avg_sco": -2.5,
+    "avg_sco": 1.9,
     "total_cnt": 35,
     "valid_cnt": 35,
     "atr_excl_cnt": 0,
-    "sco_pos": 11,
-    "sco_neg": 24,
+    "sco_pos": 27,
+    "sco_neg": 8,
     "sco_strong": 1,
     "strong_count": 1,
-    "top3_avg_sco": 11.5,
-    "top3_avg_pos": 1.0,
-    "kospi_trend": "RED",
-    "kosdaq_trend": "-",
-    "sp500_trend": "RED",
-    "nasdaq_trend": "RED",
+    "top3_avg_sco": 11.25,
+    "top3_avg_pos": 2.0,
+    "kospi_trend": "GREEN",
+    "kosdaq_trend": "GREEN",
+    "sp500_trend": "GREEN",
+    "nasdaq_trend": "GREEN",
     "euro_trend": "-",
-    "india_trend": "-",
-    "nikkei_trend": "RED",
-    "kospi_mult": 0.0,
-    "nasdaq_mult": 0.0,
-    "invest_pct": 5.0,
-    "invest_amount_total": 5000000,
+    "india_trend": "RED",
+    "nikkei_trend": "GREEN",
+    "kospi_mult": 0.5,
+    "nasdaq_mult": 0.6,
+    "invest_pct": 10.0,
+    "invest_amount_total": 10000000,
     "per_ticker_alloc": [
         {
-            "ticker": "469070",
-            "industry": "ai로봇",
+            "ticker": "244580",
+            "industry": "바이오",
             "is_kospi": true,
             "bucket": "KOSPI",
             "internal_weight": 100.0,
-            "market_mult": 0.05,
+            "market_mult": 0.1,
             "floor_mult": null,
-            "effective_mult": 0.05,
-            "effective_pct": 5.0
+            "effective_mult": 0.1,
+            "effective_pct": 10.0
         }
     ],
-    "invest_pct_sc3": 5.0,
-    "invest_pct_s1": 0.0,
-    "invest_amount_sc3": 5000000,
-    "invest_amount_s1": 0,
+    "invest_pct_sc3": 10.0,
+    "invest_pct_s1": 50.0,
+    "invest_amount_sc3": 10000000,
+    "invest_amount_s1": 50000000,
     "per_ticker_alloc_sc3": [
         {
-            "ticker": "469070",
-            "industry": "ai로봇",
+            "ticker": "244580",
+            "industry": "바이오",
             "is_kospi": true,
             "bucket": "KOSPI",
             "internal_weight": 100.0,
-            "market_mult": 0.05,
+            "market_mult": 0.1,
             "floor_mult": null,
-            "effective_mult": 0.05,
-            "effective_pct": 5.0
+            "effective_mult": 0.1,
+            "effective_pct": 10.0
         }
     ],
     "per_ticker_alloc_s1": [
         {
-            "ticker": "469070",
-            "industry": "ai로봇",
+            "ticker": "244580",
+            "industry": "바이오",
             "is_kospi": true,
             "internal_weight": 100.0,
-            "market_mult": 0.0,
-            "floor_mult": 0.0,
-            "effective_mult": 0.0,
-            "effective_pct": 0.0
+            "market_mult": 0.5,
+            "floor_mult": 0.2,
+            "effective_mult": 0.5,
+            "effective_pct": 50.0
         }
     ],
     "sc3_state": {
         "kr_state": "RED",
-        "kr_bucket_pct": 0.05,
-        "us_state": "RED",
-        "us_bucket_pct": 0.05,
-        "last_date": "2026-12-15",
+        "kr_bucket_pct": 0.1,
+        "us_state": "GREEN",
+        "us_bucket_pct": 0.6,
+        "last_date": "2026-12-23",
         "updated_today": false
     },
     "sc3_ok": true,
-    "trade_date": "2026-12-15",
-    "vol63_median": 60.0,
+    "trade_date": "2026-12-23",
+    "vol63_median": 47.1,
     "internal_weights": [
         100.0
     ],
     "n_holdings": 1,
     "holdings_tickers": [
-        "469070"
+        "244580"
     ],
     "top3_k_tickers": [
-        "469070"
+        "244580"
     ],
     "allocation_map_used": [
         100
     ],
-    "update_time": "2026-12-15 15:37:35"
+    "update_time": "2026-12-24 07:08:30"
 }

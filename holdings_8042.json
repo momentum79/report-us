@@ -1,113 +1,86 @@
 {
   "account": "8042",
-  "updated": "2026-12-15 17:25:04",
+  "updated": "2026-12-24 07:14:20",
   "success": true,
   "error": null,
   "summary": {
-    "total_asset": 63543416,
-    "tot_pur_amt": 14113135,
-    "tot_evlt_amt": 13293390,
-    "tot_evlt_pl": -834191,
-    "tot_prft_rt": -5.91,
-    "stock_ratio": 20.920168975492285,
-    "cash": 54729212,
+    "total_asset": 68910389,
+    "tot_pur_amt": 7619014,
+    "tot_evlt_amt": 7635690,
+    "tot_evlt_pl": 5555,
+    "tot_prft_rt": 0.07,
+    "stock_ratio": 11.080607889181993,
+    "cash": 63914500,
     "tdy_realized_pl": 0
   },
   "holdings": [
     {
-      "stock_code": "122630",
-      "stock_name": "KODEX 레버리지",
-      "quantity": 162,
-      "avg_price": 0,
-      "current_price": 50095,
-      "profit_rate": -5.23,
-      "eval_amount": 8115390,
-      "nxt": "",
-      "cntr_str": 99.13,
-      "candle": "분봉",
-      "tag": "저점사다리"
-    },
-    {
       "stock_code": "005930",
       "stock_name": "삼성전자",
-      "quantity": 30,
+      "quantity": 18,
       "avg_price": 0,
-      "current_price": 172600,
-      "profit_rate": -6.95,
-      "eval_amount": 5178000,
+      "current_price": 180800,
+      "profit_rate": -1.05,
+      "eval_amount": 3254400,
       "nxt": "N선",
-      "cntr_str": 102.24,
+      "cntr_str": null,
+      "candle": "",
+      "tag": ""
+    },
+    {
+      "stock_code": "122630",
+      "stock_name": "KODEX 레버리지",
+      "quantity": 59,
+      "avg_price": 0,
+      "current_price": 54310,
+      "profit_rate": 1.64,
+      "eval_amount": 3204290,
+      "nxt": "",
+      "cntr_str": null,
+      "candle": "분봉",
+      "tag": "2x단타"
+    },
+    {
+      "stock_code": "000660",
+      "stock_name": "SK하이닉스",
+      "quantity": 1,
+      "avg_price": 0,
+      "current_price": 1177000,
+      "profit_rate": -0.99,
+      "eval_amount": 1177000,
+      "nxt": "N선",
+      "cntr_str": null,
       "candle": "",
       "tag": ""
     }
   ],
-  "us_holdings": [
-    {
-      "ticker": "ARKK",
-      "stock_name": "이노베이션 액티브 아크 ETF",
-      "quantity": 40,
-      "avg_price": 74.9798,
-      "current_price": 69.46,
-      "profit_rate": -7.49,
-      "eval_amount_usd": 2778.4,
-      "eval_amount": 3681102,
-      "buy_date": "2026-09-22",
-      "candle": "일봉",
-      "tag": "통합ETF"
-    },
-    {
-      "ticker": "EWT",
-      "stock_name": "MSCI 대만 아이셰어즈 ETF",
-      "quantity": 21,
-      "avg_price": 103.8571,
-      "current_price": 71.95,
-      "profit_rate": -30.84,
-      "eval_amount_usd": 1510.95,
-      "eval_amount": 2001857,
-      "buy_date": "2026-09-10",
-      "candle": "일봉",
-      "tag": "통합ETF"
-    },
-    {
-      "ticker": "KORU",
-      "stock_name": "한국 3배 레버리지 디렉시온 ETF",
-      "quantity": 14,
-      "avg_price": 5.5571,
-      "current_price": 5.8,
-      "profit_rate": 4.22,
-      "eval_amount_usd": 81.2,
-      "eval_amount": 107581,
-      "buy_date": "",
-      "candle": "",
-      "tag": ""
-    }
-  ],
+  "us_holdings": [],
   "us_summary": {
-    "us_stock_krw": 5790540,
-    "usd_cash": -77.85,
-    "usd_cash_krw": -102885,
-    "rate": 1321.5,
-    "total_asset_total": 60402008,
-    "eval_pl_usd": -887.44,
-    "eval_pl_krw": -1172751,
+    "us_stock_krw": 0,
+    "usd_cash": 4779.35,
+    "usd_cash_krw": 6392858,
+    "rate": 1337.6,
+    "total_asset_total": 70307358,
+    "eval_pl_usd": 0.0,
+    "eval_pl_krw": 0,
     "tdy_realized_pl_usd": 0.0,
     "tdy_realized_pl_krw": 0,
-    "won_entr": 54729212,
+    "won_entr": 63914500,
     "fx": {
       "USD": {
-        "cash_krw": -102885,
-        "stock_krw": 5775681,
-        "rate": 1321.5
+        "cash_krw": 6392858,
+        "stock_krw": 0,
+        "rate": 1337.6
       },
       "JPY": {
         "cash_krw": 0,
         "stock_krw": 0,
-        "rate": 816.57
+        "rate": 827.62
       },
       "CNY": {
         "cash_krw": 0,
         "stock_krw": 0,
-        "rate": 197.57
+        "rate": 199.41
       }
     },
     "fx_other_krw": 0,
