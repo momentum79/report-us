@@ -1,6 +1,6 @@
 {
-  "update_time": "2026-12-24 07:08:40",
-  "elapsed_sec": 2.94,
+  "update_time": "2026-12-25 07:02:38",
+  "elapsed_sec": 8.29,
   "too_many_threshold": 10,
   "target_conditions": [
     {
@@ -37,19 +37,98 @@
     {
       "seq": "1",
       "name": "120신고_거래",
-      "total_count": 0,
+      "total_count": 1,
       "too_many": false,
       "message": "",
-      "stocks": [],
+      "stocks": [
+        {
+          "rank": 1,
+          "code": "064400",
+          "name": "LG씨엔에스",
+          "price": 104700,
+          "rate": 0.695,
+          "volume": 2715000,
+          "trade_amount_eok": 2795.38,
+          "contract_strength": "168.36",
+          "nxt": ""
+        }
+      ],
       "error": ""
     },
     {
       "seq": "2",
       "name": "예상체결상위",
-      "total_count": 0,
+      "total_count": 6,
       "too_many": false,
       "message": "",
-      "stocks": [],
+      "stocks": [
+        {
+          "rank": 1,
+          "code": "005380",
+          "name": "현대차",
+          "price": 326000,
+          "rate": 0.3,
+          "volume": 1284936,
+          "trade_amount_eok": 4230.494315,
+          "contract_strength": "136.12",
+          "nxt": "NXT선"
+        },
+        {
+          "rank": 2,
+          "code": "006800",
+          "name": "미래에셋증권",
+          "price": 26450,
+          "rate": 0.373,
+          "volume": 1150963,
+          "trade_amount_eok": 304.773984,
+          "contract_strength": "116.33",
+          "nxt": "NXT"
+        },
+        {
+          "rank": 3,
+          "code": "017670",
+          "name": "SK텔레콤",
+          "price": 76000,
+          "rate": 0.34,
+          "volume": 887084,
+          "trade_amount_eok": 678.181638,
+          "contract_strength": "145.68",
+          "nxt": "NXT선"
+        },
+        {
+          "rank": 4,
+          "code": "027360",
+          "name": "아주IB투자",
+          "price": 5090,
+          "rate": 2.354,
+          "volume": 68486821,
+          "trade_amount_eok": 3362.63,
+          "contract_strength": "98.02",
+          "nxt": ""
+        },
+        {
+          "rank": 5,
+          "code": "090460",
+          "name": "비에이치",
+          "price": 19620,
+          "rate": 2.104,
+          "volume": 6330381,
+          "trade_amount_eok": 3156.45,
+          "contract_strength": "90.62",
+          "nxt": "NXT"
+        },
+        {
+          "rank": 6,
+          "code": "100790",
+          "name": "미래에셋벤처투자",
+          "price": 23350,
+          "rate": 0.988,
+          "volume": 8621143,
+          "trade_amount_eok": 2018.4,
+          "contract_strength": "100.38",
+          "nxt": ""
+        }
+      ],
       "error": ""
     },
     {
