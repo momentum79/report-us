@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>매매 일지 차트</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            overflow: hidden;
+        }
+        body { display: flex; flex-direction: column; }
+        /* 메뉴가 브라우저 오른쪽 끝까지 붙지 않게 72% 에서 끊고 다음 줄로 넘긴다
+           (한 줄 대략 8~9개). 줄 사이 여백은 0 — 여러 단이어도 위아래로 붙어 보이게. */
+        .header {
+            flex: 0 0 auto;
+            padding: 3px 12px 4px;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0 12px;
+            max-width: 72%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            z-index: 10;
+            position: relative;
+        }
+        @media screen and (max-width: 1400px) {
+            .header { max-width: 100%; }
+        }
+        /* 휴대폰(≤767px): 메뉴가 30개 가까이라 줄바꿈하면 화면을 다 덮는다 → 가로 스크롤 한 줄 */
+        @media screen and (max-width: 767px) {
+            .header { flex-wrap: nowrap; overflow-x: auto; gap: 0 8px; padding: 4px 8px;
+                       -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+            .acct-group { flex: 0 0 auto; }
+            .updated { display: none; }
+        }
+        .acct-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 1px 0;
+        }
+        .acct-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            padding: 2px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .acct-label.summary-btn { background: #1d1d1f; cursor: pointer; }
+        .acct-label.summary-btn:hover { background: #000; }
+        .acct-label.daily-btn { background: #b45309; cursor: pointer; }
+        .acct-label.daily-btn:hover { background: #92400e; }
+        .updated {
+            font-size: 11px;
+            color: #8a8a8a;
+            white-space: nowrap;
+            margin-left: auto;
+            padding-left: 12px;
+        }
+        select {
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 12px;
+            color: #2c3e50;
+            outline: none;
+            background-color: #f9f9f9;
+            width: 108px;
+        }
+        .iframe-container {
+            flex: 1 1 auto;
+            min-height: 0;
+            width: 100%;
+            position: relative;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            transform-origin: 0 0;
+        }
+        @media screen and (max-width: 950px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+            .top-nav-container, .top-nav { display: none !important; }
+        }
+    </style>
+    <script>
+        var SELECT_IDS = ["select-utr_ord_b", "select-utr_1a0", "select-utr_jeo2", "select-utr_ma", "select-utr_chart", "select-up_ctop3", "select-uptr_jeo2", "select-bn_ctop3", "select-manual", "select-alletf", "select-x2danta", "select-dip"];        // 거래 있는 tag 게시판만
+        var activeSelectId = null;          // 키보드 D/S 이동 대상(현재 게시판)
+        var SUMMARY_SRC = "trade_journal_summary.html";  // 매매일지 요약
+        var DAILY_SRC = "trade_daily.html";             // 첫 화면(날짜별)
+        // 날짜별 화면은 4열 그리드 반응형이라 차트폭 기준 축소(scale)를 하지 않는다
+        function isDaily() {
+            var s = document.getElementById('chart-frame').getAttribute('src') || '';
+            return s.split('#')[0] === DAILY_SRC;
+        }
+        function clearSelects() {
+            activeSelectId = null;
+            SELECT_IDS.forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+        }
+        var lastDailyHash = '';   // 날짜별에서 보던 날짜(#YYYY-MM-DD) — 큰 차트 보고 돌아올 때 복원
+        function rememberDaily() {
+            try {
+                if (isDaily()) lastDailyHash = document.getElementById('chart-frame').contentWindow.location.hash || '';
+            } catch (e) {}
+        }
+        function showDaily() {
+            document.getElementById('chart-frame').src = DAILY_SRC + lastDailyHash;
+            clearSelects();
+            adjustScale();
+        }
+        // 날짜별 카드의 종목명 줄 → 그 종목 큰 차트 + 해당 게시판 드롭다운 선택
+        function openBoardChart(url, key) {
+            rememberDaily();
+            var id = 'select-' + key;
+            var el = document.getElementById(id);
+            if (el) el.value = url;
+            updateChart(url, el ? id : null);
+        }
+
+        // 차트 → 매매일지 요약으로 복귀. 모든 select 초기화.
+        function showSummary() {
+            document.getElementById('chart-frame').src = SUMMARY_SRC;
+            activeSelectId = null;
+            SELECT_IDS.forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            adjustScale();
+        }
+
+        function updateChart(url, activeId) {
+            if (!url) return;
+            rememberDaily();
+            document.getElementById('chart-frame').src = url;
+            activeSelectId = activeId;
+            SELECT_IDS.forEach(function(id) {
+                if (id !== activeId) {
+                    var el = document.getElementById(id);
+                    if (el) el.value = '';
+                }
+            });
+            adjustScale();
+        }
+
+        function adjustScale() {
+            const iframe = document.getElementById('chart-frame');
+            const winW = window.innerWidth;
+            const contentW = 1330;
+            if (winW < contentW && !isDaily()) {
+                const scale = winW / contentW;
+                iframe.style.width = contentW + 'px';
+                iframe.style.height = (100 / scale) + '%';
+                iframe.style.transform = 'scale(' + scale + ')';
+            } else {
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.transform = 'none';
+            }
+        }
+
+        window.addEventListener('resize', adjustScale);
+        window.addEventListener('load', adjustScale);
+
+        // 시작 시: 현재 표시중인 차트와 일치하는 select를 활성 게시판으로 동기화
+        window.addEventListener('load', function() {
+            var ds = document.getElementById('chart-frame').getAttribute('src');
+            SELECT_IDS.forEach(function(id) {
+                var s = document.getElementById(id);
+                if (!s) return;
+                for (var i = 0; i < s.options.length; i++) {
+                    if (s.options[i].value === ds) { s.selectedIndex = i; activeSelectId = id; break; }
+                }
+            });
+        });
+
+        // 키보드 D/↓=다음, S/↑=이전. 단, '현재 게시판(select)' 안에서만 이동.
+        function moveWithinBoard(dir) {
+            var id = activeSelectId;
+            if (!id) {  // 아직 아무것도 안 골랐으면 값이 있는 select를 찾고, 없으면 첫 게시판
+                SELECT_IDS.some(function(x) {
+                    var el = document.getElementById(x);
+                    if (el && el.value) { id = x; return true; }
+                    return false;
+                });
+                if (!id) id = "select-utr_ord_b";
+            }
+            var sel = document.getElementById(id);
+            if (!sel || sel.options.length <= 1) return;  // 빈 게시판
+            var idx = sel.selectedIndex;
+            if (idx < 1) idx = (dir > 0 ? 0 : 1);  // index 0 = '-- 종목 선택 --' 플레이스홀더는 건너뜀
+            var ni = idx + dir;
+            if (ni < 1) ni = 1;
+            if (ni > sel.options.length - 1) ni = sel.options.length - 1;
+            if (ni === sel.selectedIndex) return;
+            sel.selectedIndex = ni;
+            updateChart(sel.value, id);
+        }
+        document.addEventListener('keydown', function(e) {
+            var t = e.target, tag = t && t.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
+            var k = e.key, dir = 0;
+            if (k === 's' || k === 'S' || k === 'ArrowUp') dir = -1;
+            else if (k === 'd' || k === 'D' || k === 'ArrowDown') dir = 1;
+            if (dir === 0) return;
+            // 매매일지 요약이 떠 있으면(종목 미선택) D/S 를 표 내부 행 이동으로 위임
+            var fr = document.getElementById('chart-frame');
+            if (!activeSelectId && isDaily()) return;   // 날짜별 화면에선 D/S 이동 없음(스크롤 그대로)
+            if (!activeSelectId && fr.getAttribute('src') === SUMMARY_SRC) {
+                try {
+                    if (fr.contentWindow && typeof fr.contentWindow.journalNav === 'function') {
+                        e.preventDefault();
+                        fr.contentWindow.journalNav(dir);
+                        return;
+                    }
+                } catch (err) {}
+            }
+            e.preventDefault();  // select가 포커스됐을 때 네이티브 이동/타입어헤드 중복 방지
+            moveWithinBoard(dir);
+        });
+    </script>
+</head>
+<body>
+    <div class="header">
+        <div class="acct-group"><span class="acct-label daily-btn" onclick="showDaily()">📅 날짜별</span></div><div class="acct-group"><span class="acct-label summary-btn" onclick="showSummary()">■ 매매일지</span></div><div class="acct-group"><span class="acct-label" style="background:#8F1A12">UTR_ORD_B</span><select id="select-utr_ord_b" onchange="updateChart(this.value, 'select-utr_ord_b')"><option value="">-- 종목 선택 --</option><option value="charts/board_utr_ord_b/CCL.html">12/23 CCL</option><option value="charts/board_utr_ord_b/CPAY.html">12/23 CPAY</option><option value="charts/board_utr_ord_b/CTAS.html">12/23 CTAS</option><option value="charts/board_utr_ord_b/ECHO.html">12/23 ECHO</option><option value="charts/board_utr_ord_b/MSI.html">12/23 MSI</option><option value="charts/board_utr_ord_b/KMB.html">12/15 킴벌리클라크</option><option value="charts/board_utr_ord_b/MO.html">12/15 MO</option><option value="charts/board_utr_ord_b/AJG.html">12/11 AJG</option><option value="charts/board_utr_ord_b/ED.html">12/10 ED</option></select></div><div class="acct-group"><span class="acct-label" style="background:#9D2017">UTR_1a0</span><select id="select-utr_1a0" onchange="updateChart(this.value, 'select-utr_1a0')"><option value="">-- 종목 선택 --</option><option value="charts/board_utr_1a0/ABBV.html">12/23 애브비</option><option value="charts/board_utr_1a0/BDX.html">12/23 BDX</option><option value="charts/board_utr_1a0/AJG.html">12/23 AJG</option><option value="charts/board_utr_1a0/AMT.html">12/23 AMT</option><option value="charts/board_utr_1a0/AWK.html">12/23 AWK</option></select></div><div class="acct-group"><span class="acct-label" style="background:#E74C3C">UTR_저2</span><select id="select-utr_jeo2" onchange="updateChart(this.value, 'select-utr_jeo2')"><option value="">-- 종목 선택 --</option><option value="charts/board_utr_jeo2/ASST.html">12/23 ASST</option></select></div><div class="acct-group"><span class="acct-label" style="background:#EC6252">UTR_MA돌</span><select id="select-utr_ma" onchange="updateChart(this.value, 'select-utr_ma')"><option value="">-- 종목 선택 --</option><option value="charts/board_utr_ma/CAH.html">12/23 CAH</option></select></div><div class="acct-group"><span class="acct-label" style="background:#F07A6C">UTR_차트</span><select id="select-utr_chart" onchange="updateChart(this.value, 'select-utr_chart')"><option value="">-- 종목 선택 --</option><option value="charts/board_utr_chart/TSLA.html">12/7 TESLA </option></select></div><div class="acct-group"><span class="acct-label" style="background:#C2410C">업비트Top3</span><select id="select-up_ctop3" onchange="updateChart(this.value, 'select-up_ctop3')"><option value="">-- 종목 선택 --</option><option value="charts/board_up_ctop3/BTC.html">12/7 BTC</option><option value="charts/board_up_ctop3/O.html">12/3 O</option><option value="charts/board_up_ctop3/USDS.html">12/2 USDS</option><option value="charts/board_up_ctop3/PIEVERSE.html">12/1 PIEVER</option></select></div><div class="acct-group"><span class="acct-label" style="background:#F76707">업TR_저2</span><select id="select-uptr_jeo2" onchange="updateChart(this.value, 'select-uptr_jeo2')"><option value="">-- 종목 선택 --</option><option value="charts/board_uptr_jeo2/DATA.html">12/11 DATA</option><option value="charts/board_uptr_jeo2/ENSO.html">12/10 ENSO</option><option value="charts/board_uptr_jeo2/BERA.html">12/9 BERA</option></select></div><div class="acct-group"><span class="acct-label" style="background:#854D0E">바낸Top3</span><select id="select-bn_ctop3" onchange="updateChart(this.value, 'select-bn_ctop3')"><option value="">-- 종목 선택 --</option><option value="charts/board_bn_ctop3/BTWUSDT.html">12/12 BTW</option><option value="charts/board_bn_ctop3/FIGHTUSDT.html">12/12 FIGHT</option><option value="charts/board_bn_ctop3/CKBUSDT.html">12/8 CKB</option><option value="charts/board_bn_ctop3/EVAAUSDT.html">12/2 EVAA</option><option value="charts/board_bn_ctop3/NIGHTUSDT.html">11/29 NIGHT</option><option value="charts/board_bn_ctop3/ELSAUSDT.html">11/29 ELSA</option><option value="charts/board_bn_ctop3/OUSDT.html">11/29 O</option><option value="charts/board_bn_ctop3/PIEVERSEUSDT.html">11/28 PIEVER</option></select></div><div class="acct-group"><span class="acct-label" style="background:#2AA467">수동매매</span><select id="select-manual" onchange="updateChart(this.value, 'select-manual')"><option value="">-- 종목 선택 --</option><option value="charts/board_manual/005930.html">12/24 삼성전자</option><option value="charts/board_manual/034020.html">12/24 두산에너빌리</option></select></div><div class="acct-group"><span class="acct-label" style="background:#3BB878">통합ETF</span><select id="select-alletf" onchange="updateChart(this.value, 'select-alletf')"><option value="">-- 종목 선택 --</option><option value="charts/board_alletf/EWT.html">12/21 EWT</option></select></div><div class="acct-group"><span class="acct-label" style="background:#4C1D95">2X단타</span><select id="select-x2danta" onchange="updateChart(this.value, 'select-x2danta')"><option value="">-- 종목 선택 --</option><option value="charts/board_x2danta/122630.html">12/23 KODEX </option></select></div><div class="acct-group"><span class="acct-label" style="background:#818A94">저사다리</span><select id="select-dip" onchange="updateChart(this.value, 'select-dip')"><option value="">-- 종목 선택 --</option><option value="charts/board_dip/122630.html">12/22 KODEX </option></select></div><span class="updated">Updated: 2026-12-24 16:33:42</span>
+    </div>
+    <div class="iframe-container">
+        <iframe id="chart-frame" src="trade_daily.html" onload="adjustScale()"></iframe>
+    </div>
+</body>
+</html>
