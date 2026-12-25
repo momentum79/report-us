@@ -398,6 +398,7 @@ td[data-code] + td:hover { background:#e8f4f8 !important; }
 """
 
 from asset_donut import DONUT_CSS as _DONUT_CSS   # noqa: E402  (CSS 는 위 CSS 정의 뒤에 붙여야 함)
+from board_nav import nav_items   # 상단 메뉴 단일 원천 (2026-12-25)  # noqa: E402
 CSS += _DONUT_CSS
 # 본문 | 도넛 레일 2열. 도넛을 첫 행 안에 두면 그 행이 카드 높이만큼 늘어나 빈 공간이 생긴다.
 CSS += r"""
@@ -513,12 +514,7 @@ PAGE = """<!doctype html>
 <body>
 
 <div class="top-nav-container"><div class="top-nav">
-    <a href="main_hub.html" class="nav-item">상황판</a>
-    <a href="order.html" class="nav-item active">주문</a>
-    <a href="summary.html" class="nav-item">요약</a>
-    <a href="danta_chart.html" class="nav-item">단타</a>
-    <a href="kr_chart.html" class="nav-item">차트</a>
-    <a href="us_summary.html" class="nav-item">미국요약</a>
+%%NAV%%
 </div></div>
 
 <div class="update-bar">📡 업데이트: %%NOW%%　(주문용 조각 통합)</div>
@@ -551,6 +547,7 @@ def main():
     page = (PAGE
             .replace("%%CSS%%", CSS)
             .replace("%%NOW%%", now)
+            .replace("%%NAV%%", nav_items("order.html"))
             .replace("%%CONTENT%%", content)
             .replace("%%DONUT%%", "")
             .replace("%%POPUP%%", ""))

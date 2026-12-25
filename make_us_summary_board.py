@@ -26,6 +26,7 @@ import make_index_futures   as fut_gen
 import make_index_us_finviz as fv_gen
 import make_index_us_main   as um_gen
 import make_index_us        as us_gen
+from board_nav import nav_items   # 상단 메뉴 단일 원천 (2026-12-25)
 
 OUT_HTML = BASE / "us_summary.html"
 now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -672,12 +673,7 @@ body.us-popup-open {{ overflow:hidden; }}
 <body>
 
 <div class="top-nav-container"><div class="top-nav">
-    <a href="main_hub.html" class="nav-item">상황판</a>
-    <a href="order.html" class="nav-item">주문</a>
-    <a href="summary.html" class="nav-item">요약</a>
-    <a href="danta_chart.html" class="nav-item">단타</a>
-    <a href="kr_chart.html" class="nav-item">차트</a>
-    <a href="us_summary.html" class="nav-item active">미국요약</a>
+{nav}
 </div></div>
 
 <div class="update-bar">📡 업데이트: {now}　(미ETF · 해선 · Finviz · 미Main 요약)</div>
@@ -862,7 +858,7 @@ body.us-popup-open {{ overflow:hidden; }}
 
 def main():
     content = build_content()
-    page = PAGE_TMPL.format(now=now, content=content)
+    page = PAGE_TMPL.format(now=now, content=content, nav=nav_items("us_summary.html"))
     import re as _re
     from chart_popup_v4 import build_chart_popup as _bcp_v4
     _tks = sorted(set(_re.findall(r'data-ticker="([^"]+)"', page)))

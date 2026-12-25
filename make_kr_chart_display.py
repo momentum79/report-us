@@ -22,6 +22,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 from chart_popup_v2 import collect_daily
 from make_us_chart_display import add_trend_states, build_html
+from board_nav import nav_items   # 상단 메뉴 단일 원천 (2026-12-25)
 sys.path.insert(0, str(Path("D:/py")))
 from kr_etf_universe import KR_NAME_MAP
 
@@ -168,12 +169,7 @@ def main():
         print(f"  [경고] 차트 라이브러리 없음: {lib}")
 
     nav_html = (
-        '<a href="main_hub.html" class="nav-item">상황판</a>'
-        '<a href="order.html" class="nav-item">주문</a>'
-        '<a href="summary.html" class="nav-item">요약</a>'
-        '<a href="danta_chart.html" class="nav-item">단타</a>'
-        '<a href="kr_chart.html" class="nav-item active">차트</a>'
-        '<a href="us_summary.html" class="nav-item">미국요약</a>'
+        nav_items("kr_chart.html")
     )
     html = build_html(rows_meta, ohlcv, {},
                       title="차트 게시판 (한국 지수·ETF·주식)",
