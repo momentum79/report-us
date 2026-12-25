@@ -16,7 +16,7 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -40,8 +40,11 @@ SRC = [("KR", "코스피", "0order/tr/kp.csv"), ("KR", "코스닥150", "0order/t
        ("BN", "바이낸스", "coin_binan/000_binance_buy.csv")]
 # 매수 신호 9 + 참고 신호 4. 해석은 0order/tr/make_tv_import_txt.py SECTION_RULES 와 같다.
 SIGS = ["ORD_B", "1a0", "검정B", "보라B", "VCP1", "BASE", "MA돌파", "저2", "vol빵",
-        "당일주도주", "2L1G", "주봉볼·매집", "고점X"]
+        "당일주도주", "2L1G", "주봉볼·매집", "고점X", "기타"]
 N_BUY_SIGS = 9
+# 기타 = CSV 신호 칸이 전부 0 인 종목. Pine 의 스캔 조건은 거래량 급증(volSpike)이면 통과인데 vol빵 칸은
+# 거래대금 500억 이상일 때만 2 를 찍는다 -> 500억 미만 급증 종목은 스캔에는 나오고 신호는 비어 있다.
+HIST = DATA_DIR / "hist.json"      # 증감 비교용: CSV 별 날짜별 마지막 스캔 (최근 4일치)
 
 
 def signals(row):
@@ -54,7 +57,39 @@ def signals(row):
     a, n, t = g("ORD_A"), g("신호"), g("추")
     s = [g("ORD_B") == 1, a == 1, a == 2, a == 3, n == 1, n == 2, n == 3, n == 4, g("vol빵") == 2,
          t == 4, t in (1, 2), g("주M") in (1, 2), t == 3]
-    return [k for k, ok in zip(SIGS, s) if ok]
+    return [k for k, ok in zip(SIGS, s) if ok] or ["기타"]
+
+
+def scan_day(at: str) -> str:
+    """스캔이 속한 날. 새벽 01:10 스캔은 전날로 친다(코인 마스터 슬롯)."""
+    return (datetime.fromisoformat(at) - timedelta(hours=6)).strftime("%Y-%m-%d")
+
+
+def compare_base(scans, per_src):
+    """이번 스캔을 기록하고, 시장별 '전날(이전 날짜) 마지막 스캔' 을 돌려준다. (비교 종목목록, scans[].base 채움)"""
+    try:
+        hist = json.loads(HIST.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        hist = {}
+    prev = {}
+    for c in scans:
+        c["base"] = ""
+        if not c["at"]:
+            continue
+        day, days = scan_day(c["at"]), hist.setdefault(c["name"], {})
+        if day not in days or days[day]["at"] <= c["at"]:
+            days[day] = {"at": c["at"], "items": {s: [SIGS.index(k) for k in g] for s, g in per_src[c["name"]].items()}}
+        older = [d for d in sorted(days) if d < day]
+        if older:
+            b = days[older[-1]]
+            c["base"] = b["at"]
+            for s, g in b["items"].items():
+                it = prev.setdefault((c["m"], s), {"s": s, "m": c["m"], "src": [], "sig": []})
+                it["src"].append(c["name"])
+                it["sig"] = sorted(set(it["sig"]) | set(g))
+        hist[c["name"]] = {d: days[d] for d in sorted(days)[-4:]}
+    HIST.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return [{**it, "sig": [SIGS[i] for i in it["sig"]]} for it in prev.values()]
 
 
 def scan_time(p: Path) -> str:
@@ -95,9 +130,10 @@ def safe(fn, sym):
 
 
 def load_items():
-    items, scans = {}, []
+    items, scans, per_src = {}, [], {}
     for mk, name, rel in SRC:
         p, n, blank = ROOT / rel, 0, 0
+        per_src[name] = {}
         try:
             with p.open(encoding="utf-8-sig", newline="") as f:
                 rows = list(csv.DictReader(f))
@@ -117,9 +153,11 @@ def load_items():
             nm = re.sub(r"보통주$", "", (r.get("설명") or "").strip())
             it = items.setdefault((mk, sym), {"s": sym, "n": nm, "m": mk, "src": [], "sig": []})
             it["src"].append(name)
-            it["sig"] = [k for k in SIGS if k in set(it["sig"]) | set(signals(r))]
+            g = signals(r)
+            per_src[name][sym] = g
+            it["sig"] = [k for k in SIGS if k in set(it["sig"]) | set(g)]
         scans.append({"name": name, "m": mk, "n": n, "blank": blank, "at": scan_time(p)})
-    return items, scans
+    return items, scans, per_src
 
 
 def fetch_all(items):
@@ -175,7 +213,7 @@ def write_if_changed(p: Path, text: str) -> bool:
 
 def main() -> int:
     t0 = time.time()
-    items, scans = load_items()
+    items, scans, per_src = load_items()
     data = fetch_all(items)
     # 네이버가 통째로 막힌 날 빈 게시판으로 덮지 않는다 (바이낸스는 회사망에서 원래 막힘 -> 제외)
     for m in ("KR", "US", "UP"):
@@ -200,7 +238,8 @@ def main() -> int:
         for (mk, s), it in items.items():
             if mk == m:
                 it["last"] = rows[s][-1][0] if rows[s] else ""
-    meta = {"made": datetime.now().strftime("%Y-%m-%d %H:%M"), "scans": scans, "ver": ver, "sigs": SIGS,
+    prev = compare_base(scans, per_src)
+    meta = {"prev": prev, "made": datetime.now().strftime("%Y-%m-%d %H:%M"), "scans": scans, "ver": ver, "sigs": SIGS,
             "nbuy": N_BUY_SIGS, "items": list(items.values())}
     (DATA_DIR / "meta.js").write_text("window.TRM=" + json.dumps(meta, ensure_ascii=False, separators=(",", ":"))
                                       + ";\n", encoding="utf-8")
@@ -242,7 +281,13 @@ TEMPLATE = r"""<!DOCTYPE html>
 .tbl .grp td:first-child{background:#f1f5f9}
 .tbl .cnt td{font-weight:700;background:#fffbeb}.tbl .cnt td:first-child{background:#fffbeb}
 .tbl button{font:inherit;color:#1d4ed8;background:none;border:0;cursor:pointer;padding:2px 6px;border-radius:5px;font-weight:700}
-.tbl button:hover{background:#dbeafe}.tbl .z{color:#cbd5e1;padding-right:6px}.tbl .tot{border-left:2px solid #e2e8f0}
+.tbl button:hover{background:#dbeafe}.tbl .z{color:#cbd5e1;padding-right:6px}.tbl .tot{background:#f8fafc}
+.tbl .cnt .tot{background:#fffbeb}
+.tbl small{display:inline-block;width:30px;padding-left:4px;text-align:left;font-size:11px;font-weight:700}
+.tbl td:not(:first-child),.tbl thead th:not(:first-child){padding-left:4px}
+.tbl .up,.tbl .up button{color:#16a34a}.tbl .dn,.tbl .dn button,.tbl .dn .z{color:#dc2626}
+.sec{grid-column:1/-1;position:sticky;top:var(--bar,46px);z-index:15;background:#1e3a5f;color:#fff;font-weight:700;font-size:15px;border-radius:6px;padding:8px 12px;margin-top:10px}
+.sec span{font-weight:400;font-size:13px;opacity:.85}
 .hint{font-size:12px;color:#64748b;margin:8px 2px}
 .bar{position:sticky;top:0;z-index:20;background:#f0f2f5;padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
 .bar select,.bar button{font-size:14px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer}
@@ -263,7 +308,7 @@ __NAV__
 <h1>📈 TR차트 (TradingView 스캔 신호)</h1>
 <div class="upd" id="upd">불러오는 중...</div>
 <div class="board" id="board"><div class="tbl" id="tbl"></div>
-<div class="hint">숫자를 누르면 그 종목들의 차트가 나옵니다. 한 종목에 신호가 여러 개일 수 있어 세로 합계는 종목수보다 큽니다.</div></div>
+<div class="hint">숫자를 누르면 그 종목들의 차트가 나옵니다. <b style="color:#16a34a">녹색 = 늘어남</b>, <b style="color:#dc2626">빨강 = 줄어듦</b> (열 제목의 비교 시각 = 전날 마지막 스캔 대비).<br>종목수 = CSV에 실린 종목의 수입니다. 한 종목에 신호가 여러 개 붙으므로 아래 숫자를 더하면 종목수보다 큽니다. 기타 = 거래량은 급증했지만 거래대금이 500억 미만이라 신호 칸이 빈 종목.</div></div>
 <div class="bar"><button id="back" hidden>◀ 표</button><select id="mk"></select><select id="sg"></select><span id="cnt"></span></div>
 <div class="chart-grid" id="grid"></div>
 <script>
@@ -275,28 +320,30 @@ const OLD_H=26;                             // 하루 한 번은 스캔하므로
 const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(u);document.head.appendChild(s);});
 const isOld=at=>!at||(Date.now()-Date.parse(at))/36e5>OLD_H;
 const hm=at=>at?at.slice(5,16).replace('T',' '):'시각 없음';
-const hit=(i,mk,s,sg)=>(s?i.src.includes(s):mk==='ALL'||i.m===mk)&&(sg==='ALL'||i.sig.includes(sg));
-const count=(mk,s,sg)=>ITEMS.filter(i=>hit(i,mk,s,sg)).length;
+const hit=(i,mk,s,sg)=>(s?i.src.includes(s):!mk||mk==='ALL'||i.m===mk)&&(!sg||sg==='EACH'||i.sig.includes(sg));
+const count=(mk,s,sg,L=ITEMS)=>L.filter(i=>hit(i,mk,s,sg)).length;
 
 // ── 표 ──
 function table(){
-  const cols=[];
+  const cols=[{t:'전체',mk:'ALL',src:'',sub:'중복 제외'}];
   M.scans.forEach((c,k)=>{cols.push({t:c.name,mk:c.m,src:c.name,c});
     if(c.m==='US'&&(M.scans[k+1]||{}).m!=='US')cols.push({t:'미국 합계',mk:'US',src:'',sub:'중복 제외'});});
-  cols.push({t:'전체',mk:'ALL',src:'',sub:'중복 제외'});
-  const cell=(c,sg)=>{const n=count(c.mk,c.src,sg);
-    return `<td class="${c.src?'':'tot'}">`+(n?`<button data-mk="${c.mk}" data-src="${c.src}" data-sg="${sg}">${n}</button>`:'<span class="z">0</span>')+'</td>';};
+  // 비교할 지난 스캔이 있는 열만 증감을 단다(합계 열은 그 안의 시장이 모두 있을 때)
+  cols.forEach(c=>c.cmp=c.c?!!c.c.base:M.scans.filter(x=>c.mk==='ALL'||x.m===c.mk).every(x=>x.base));
+  const cell=(c,sg)=>{const n=count(c.mk,c.src,sg),d=c.cmp?n-count(c.mk,c.src,sg,M.prev):0;
+    return `<td class="${c.src?'':'tot'}${d>0?' up':d<0?' dn':''}"${c.cmp?` title="이전 ${n-d} → 지금 ${n}"`:''}>`+(n?`<button data-mk="${c.mk}" data-src="${c.src}" data-sg="${sg}">${n}</button>`:'<span class="z">0</span>')+
+      `<small>${d>0?'+'+d:d<0?d:''}</small></td>`;};
   const head='<tr><th>신호</th>'+cols.map(c=>`<th class="${c.src?'':'tot'}">${c.t}<span class="at${c.c&&isOld(c.c.at)?' old':''}">`+
-    (c.c?(isOld(c.c.at)?'⚠ 지난 데이터<br>':'')+hm(c.c.at):c.sub)+'</span></th>').join('')+'</tr>';
-  const row=(name,sg)=>`<tr${sg==='ALL'?' class="cnt"':''}><td>${name}</td>`+cols.map(c=>cell(c,sg)).join('')+'</tr>';
+    (c.c?(isOld(c.c.at)?'⚠ 지난 데이터<br>':'')+hm(c.c.at):c.sub)+'</span>'+(c.c?`<span class="at">비교 ${c.c.base?hm(c.c.base):'없음'}</span>`:'')+'</th>').join('')+'</tr>';
+  const row=(name,sg)=>`<tr${sg===''?' class="cnt"':''}><td>${name}</td>`+cols.map(c=>cell(c,sg)).join('')+'</tr>';
   const grp=t=>`<tr class="grp"><td>${t}</td><td colspan="${cols.length}"></td></tr>`;
-  $('tbl').innerHTML='<table><thead>'+head+'</thead><tbody>'+row('종목수','ALL')+grp('매수 신호')+
+  $('tbl').innerHTML='<table><thead>'+head+'</thead><tbody>'+row('종목수','')+grp('매수 신호')+
     M.sigs.slice(0,M.nbuy).map(s=>row(s,s)).join('')+grp('참고 신호')+M.sigs.slice(M.nbuy).map(s=>row(s,s)).join('')+'</tbody></table>';
   $('tbl').onclick=e=>{const b=e.target.closest('button');if(!b)return;src=b.dataset.src;options(b.dataset.mk,b.dataset.sg);show();};
 }
 function options(mk,sg){
-  $('mk').innerHTML=Object.entries(MK).map(([k,v])=>`<option value="${k}">${v} (${count(k,'','ALL')})</option>`).join('');
-  $('sg').innerHTML=`<option value="ALL">전체 신호 (${count(mk,src,'ALL')})</option>`+M.sigs.map(s=>`<option value="${s}">${s} (${count(mk,src,s)})</option>`).join('');
+  $('mk').innerHTML='<option value="">시장 선택</option>'+Object.entries(MK).map(([k,v])=>`<option value="${k}">${v} (${count(k,'','')})</option>`).join('');
+  $('sg').innerHTML=`<option value="">신호 선택</option><option value="EACH">전체 신호 - 신호별로 묶어 보기</option>`+M.sigs.map(s=>`<option value="${s}">${s} (${count(mk,src,s)})</option>`).join('');
   $('mk').value=mk;$('sg').value=sg;
 }
 
@@ -331,8 +378,9 @@ function show(){
   const mk=$('mk').value,sg=$('sg').value;
   $('board').hidden=true;$('back').hidden=false;
   const list=ITEMS.filter(i=>hit(i,mk,src,sg));
-  $('cnt').textContent=(src?src+' · ':'')+(sg==='ALL'?'':sg+' · ')+list.length+'종목';
-  cards=list.map(it=>{
+  $('cnt').textContent=(src?src+' · ':'')+(sg==='EACH'?'신호별 · ':sg?sg+' · ':'')+list.length+'종목';
+  document.documentElement.style.setProperty('--bar',document.querySelector('.bar').offsetHeight+'px');
+  const add=it=>{
     const c=document.createElement('div');c.className='chart-card';c._it=it;c._rows=rowsOf(it);
     c.innerHTML='<div class="chart-title">'+(it.src.includes('코스닥150')?'<span class="mk dak" title="코스닥">닥</span>':'')+
      (it.src.includes('러셀2000')?'<span class="mk rus" title="러셀2000">러</span>':'')+'<span class="nm"></span>'+
@@ -342,10 +390,14 @@ function show(){
     c.querySelector('.nm').textContent=nm;c.querySelector('.nm').title=nm+' / '+it.src.join(', ');
     const zoom=on=>{const chs=live.get(c);if(!chs)return;c.classList.toggle('zoom',on);chs.forEach(([ch])=>ch.applyOptions({handleScale:{mouseWheel:on}}));};
     if(!MOBILE){c.addEventListener('click',()=>zoom(true));c.addEventListener('mouseleave',()=>zoom(false));}
-    $('grid').appendChild(c);return c;});
+    $('grid').appendChild(c);cards.push(c);};
+  if(sg!=='EACH')list.forEach(add);
+  else M.sigs.forEach(s=>{                    // 신호 이름 -> 그 신호 차트들 -> 다음 신호 ... (신호가 여럿인 종목은 여러 번 나온다)
+    const g=list.filter(i=>i.sig.includes(s));if(!g.length)return;
+    const h=document.createElement('div');h.className='sec';h.innerHTML=s+` <span>${g.length}종목</span>`;$('grid').appendChild(h);g.forEach(add);});
   scrollTo(0,0);tick();
 }
-function home(){clear();done=true;src='';$('board').hidden=false;$('back').hidden=true;$('cnt').textContent='';options('ALL','ALL');scrollTo(0,0);}
+function home(){clear();done=true;src='';$('board').hidden=false;$('back').hidden=true;$('cnt').textContent='';options('','');scrollTo(0,0);}
 const dist=c=>{const r=c.getBoundingClientRect();return r.bottom<0?-r.bottom:r.top>innerHeight?r.top-innerHeight:0;};
 function tick(){
   queued=false;if(done&&KEEP===Infinity)return;       // 다 그렸으면 스크롤 때 할 일이 없다
@@ -359,15 +411,16 @@ function tick(){
 function want(){if(!queued){queued=true;requestAnimationFrame(tick);}}
 addEventListener('scroll',want,{passive:true});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ALL_CHARTS.forEach(([ch,el])=>ch.applyOptions({width:el.clientWidth,height:el.clientHeight}));want();},150);});
-$('mk').onchange=()=>{src='';options($('mk').value,$('sg').value);show();};
-$('sg').onchange=show;$('back').onclick=home;
+const pick=()=>$('mk').value||$('sg').value?show():home();
+$('mk').onchange=()=>{src='';options($('mk').value,$('sg').value);pick();};
+$('sg').onchange=pick;$('back').onclick=home;
 
 // meta 는 늘 새로 받고(주소에 현재시각), 시장별 일봉은 내용이 바뀐 것만 새로 받는다
 load('tr_chart_data/meta.js?t='+Date.now()).then(()=>{
   M=window.TRM;ITEMS=M.items;
   const late=M.scans.filter(c=>isOld(c.at)).map(c=>c.name);
   $('upd').innerHTML='📡 업데이트: '+M.made+(late.length?` <span class="old">⚠ 지난 데이터: ${late.join(', ')}</span>`:' · 전 시장 최신');
-  table();options('ALL','ALL');
+  table();options('','');
   return Promise.all(Object.keys(M.ver).map(m=>load('tr_chart_data/'+m+'.js?v='+M.ver[m])));
 }).then(()=>{ITEMS.forEach(i=>delete i.d);if($('board').hidden)show();})
  .catch(u=>{$('upd').innerHTML='<span class="old">데이터를 못 불러왔습니다. 새로고침해 주세요. ('+u+')</span>';});
