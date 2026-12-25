@@ -323,7 +323,6 @@ TEMPLATE = r"""<!DOCTYPE html>
 .tbl thead th{background:#f8fafc;color:#475569;font-size:13px;vertical-align:bottom}
 .tbl th:first-child,.tbl td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700}
 .tbl thead th:first-child{background:#f8fafc}
-.tbl .at{display:block;font-size:11px;font-weight:400;color:#64748b;margin-top:2px}
 .tbl .grp td{background:#f1f5f9;color:#64748b;font-size:12px;font-weight:700;padding:4px 12px}
 .tbl .grp td:first-child{background:#f1f5f9}
 .tbl .cnt td{font-weight:700;background:#fffbeb}.tbl .cnt td:first-child{background:#fffbeb}
@@ -367,7 +366,7 @@ __NAV__
 <div class="upd" id="upd">불러오는 중...</div>
 <div class="bar"><button id="back" hidden>◀ 표</button><select id="mk"></select><select id="sg"></select><button id="tr">추이</button><span id="cnt"></span></div>
 <div class="board" id="board"><div class="tbl" id="tbl"></div>
-<div class="hint">숫자를 누르면 그 종목들의 차트가 나옵니다. <b style="color:#16a34a">녹색 = 늘어남</b>, <b style="color:#dc2626">빨강 = 줄어듦</b> (열 제목의 비교 시각 = 전날 마지막 스캔 대비).<br>매수신호와 종목수는 한 종목에 신호가 여러 개 붙어도 한 번만 셉니다.</div></div>
+<div class="hint">숫자를 누르면 그 종목들의 차트가 나옵니다. <b style="color:#16a34a">녹색 = 늘어남</b>, <b style="color:#dc2626">빨강 = 줄어듦</b> (전날 마지막 스캔과 비교).<br>매수신호와 종목수는 한 종목에 신호가 여러 개 붙어도 한 번만 셉니다. 전체와 미국 합계는 여러 시장에 겹친 종목을 한 번만 셉니다.</div></div>
 <div class="chart-grid" id="grid"></div>
 <div class="pop" id="pop" hidden></div>
 <script>
@@ -409,8 +408,7 @@ function table(){
   const cell=(c,sg)=>{const n=count(c.mk,c.src,sg),d=c.cmp?n-count(c.mk,c.src,sg,M.prev):0;
     return `<td class="${c.src?'':'tot'}${d>0?' up':d<0?' dn':''}"${c.cmp?` title="이전 ${n-d} → 지금 ${n}"`:''}>`+(n?`<button data-mk="${c.mk}" data-src="${c.src}" data-sg="${sg}">${n}</button>`:'<span class="z">0</span>')+
       `<small>${d>0?'+'+d:d<0?d:''}</small></td>`;};
-  const head='<tr><th>신호</th>'+cols.map(c=>`<th class="${c.src?'':'tot'}">${c.t}<span class="at${c.c&&isOld(c.c.at)?' old':''}">`+
-    (c.c?(isOld(c.c.at)?'⚠ 지난 데이터<br>':'')+hm(c.c.at):c.sub)+'</span>'+(c.c?`<span class="at">비교 ${c.c.base?hm(c.c.base):'없음'}</span>`:'')+'</th>').join('')+'<th class="ds">신호해석</th></tr>';
+  const head='<tr><th>신호</th>'+cols.map(c=>`<th class="${c.src?'':'tot'}${c.c&&isOld(c.c.at)?' old':''}" title="${c.c?'스캔 '+hm(c.c.at)+' / 비교 '+(c.c.base?hm(c.c.base):'없음'):c.sub}">${c.t}</th>`).join('')+'<th class="ds">신호해석</th></tr>';
   const row=(name,sg)=>`<tr${sg===''||sg==='BUY'?' class="cnt"':''}><td>${name}</td>`+cols.map(c=>cell(c,sg)).join('')+`<td class="ds">${DESC[name]||''}</td></tr>`;
   const grp=t=>`<tr class="grp"><td>${t}</td><td colspan="${cols.length+1}"></td></tr>`;
   $('tbl').innerHTML='<table><thead>'+row('매수신호','BUY')+head+'</thead><tbody>'+row('종목수','')+grp('매수 신호')+
