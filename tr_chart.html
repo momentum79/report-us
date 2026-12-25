@@ -87,7 +87,8 @@
 .bdg{font-size:10px;font-weight:700;background:#e0ecff;color:#1d4ed8;border-radius:4px;padding:1px 5px;flex:none}
 .mk{flex:none;font-size:11px;font-weight:700;line-height:1;color:#fff;border-radius:3px;padding:3px 4px}
 .dak{background:#7c3aed}.rus{background:#ea580c}
-.chart-title{overflow:hidden}.nm{overflow:hidden;text-overflow:ellipsis;min-width:40px}.chart-title .ms{color:#64748b;flex:none}
+.chart-title{overflow:hidden}.nm{overflow:hidden;text-overflow:ellipsis;min-width:40px}
+.tk{flex:none;font-size:15px;font-weight:800;color:#0f172a}.tk~.nm{min-width:0;font-weight:400;color:#64748b}.chart-title .ms{color:#64748b;flex:none}
 .chart-grid>.chart-card:nth-child(4n+2){margin-left:0}
 .chart-card{content-visibility:auto;contain-intrinsic-size:auto 500px}
 .chart-card.zoom{outline:2px solid #3498db}
@@ -473,12 +474,15 @@ function show(){
   document.documentElement.style.setProperty('--bar',document.querySelector('.bar').offsetHeight+'px');
   const add=it=>{
     const c=document.createElement('div');c.className='chart-card';c._it=it;c._rows=rowsOf(it);
-    c.innerHTML='<div class="chart-title">'+(it.src.includes('코스닥150')?'<span class="mk dak" title="코스닥">닥</span>':'')+
+    // 미국·코인 = 티커(안 잘림) → 러 배지 → 이름(길면 잘림). 한국 = 닥 배지 → 이름 → 코드
+    const tk=it.m==='KR'?'':it.m==='UP'?it.s.replace(/KRW$/,''):it.m==='BN'?it.s.replace(/USDT(\.P)?$/,''):it.s;
+    c.innerHTML='<div class="chart-title">'+(tk?'<span class="tk"></span>':'')+(it.src.includes('코스닥150')?'<span class="mk dak" title="코스닥">닥</span>':'')+
      (it.src.includes('러셀2000')?'<span class="mk rus" title="러셀2000">러</span>':'')+'<span class="nm"></span>'+
      it.sig.map(s=>`<span class="bdg">${s}</span>`).join('')+`<span class="ms" title="마지막 일봉">${it.last.slice(5)}</span></div>`+
      (c._rows.length?'<div class="cwrap"><div class="chartbox"><div class="legend"></div><div class="cchart"></div></div><div class="rlab">RSI(14)</div><div class="rchart"></div></div>':'<div class="empty">일봉 없음</div>');
-    const nm=it.m==='KR'||it.m==='UP'?it.n+' '+it.s:it.n===it.s?it.s:it.s+' '+it.n;
-    c.querySelector('.nm').textContent=nm;c.querySelector('.nm').title=nm+' / '+it.src.join(', ');
+    const nm=!tk?it.n+' '+it.s:it.n===it.s?'':it.n.split(' / ')[0];
+    if(tk)c.querySelector('.tk').textContent=tk;
+    c.querySelector('.nm').textContent=nm;c.querySelector('.chart-title').title=(tk?tk+' ':'')+nm+' / '+it.src.join(', ');
     const zoom=on=>{const chs=live.get(c);if(!chs)return;c.classList.toggle('zoom',on);chs.forEach(([ch])=>ch.applyOptions({handleScale:{mouseWheel:on}}));};
     if(!MOBILE){c.addEventListener('click',()=>zoom(true));c.addEventListener('mouseleave',()=>zoom(false));}
     $('grid').appendChild(c);cards.push(c);};
