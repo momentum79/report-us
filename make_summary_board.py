@@ -11,6 +11,7 @@ import time
 import requests
 from pathlib import Path
 from datetime import datetime
+from board_nav import nav_items   # 상단 메뉴 단일 원천 (2026-12-25)
 
 # 설정 파일 로드 (config.py)
 sys.path.append(r"D:\py")
@@ -1787,12 +1788,7 @@ body.naver-popup-open {{ overflow: hidden; }}
         return page
 
     # 1. Global Summary Page
-    nav_global = """    <a href="main_hub.html" class="nav-item">상황판</a>
-    <a href="order.html" class="nav-item">주문</a>
-    <a href="summary.html" class="nav-item active">요약</a>
-    <a href="danta_chart.html" class="nav-item">단타</a>
-    <a href="kr_chart.html" class="nav-item">차트</a>
-    <a href="us_summary.html" class="nav-item">미국요약</a>"""
+    nav_global = nav_items("summary.html")
     
     page_global = generate_page(nav_global)
     OUT_HTML.write_text(page_global, encoding='utf-8')

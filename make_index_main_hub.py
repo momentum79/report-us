@@ -13,6 +13,7 @@ from datetime import datetime, timedelta
 
 # 시장 온도 섹션 (KR150에서 이동 — 게시판 공용 모듈)
 from market_temp_section import build_market_temp_block, load_market_temp
+from board_nav import nav_items   # 상단 메뉴 단일 원천 (2026-12-25)
 
 BASE       = Path(__file__).resolve().parent
 STATS_FILE = BASE / "kr_signal_stats_total.json"
@@ -1866,12 +1867,7 @@ body {{
 <body>
 
 <nav class="top-nav">
-  <a href="main_hub.html" class="nav-item active">상황판</a>
-  <a href="order.html" class="nav-item">주문</a>
-  <a href="summary.html" class="nav-item">요약</a>
-  <a href="danta_chart.html" class="nav-item">단타</a>
-  <a href="kr_chart.html" class="nav-item">차트</a>
-  <a href="us_summary.html" class="nav-item">미국요약</a>
+{nav_items("main_hub.html")}
 </nav>
 
 <div class="main-layout">

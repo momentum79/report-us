@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from chart_popup_v2 import collect_5min, is_nxt
 from coloryp_core import check_coloryp_logic
 import make_danta_journal as dj
+from board_nav import nav_items   # 상단 메뉴 단일 원천 (2026-12-25)
 
 def sync_1887_fills_for_chart():
     """Refresh 1887 fills before building fixed-6 chart markers and PnL."""
@@ -911,12 +912,7 @@ def build_page(min5, trade_marks, nxt_codes, pnl):
             '<div class="pnl-side">' + build_pnl_table(pnl) + '</div>'
             '</div>')
     nav = ('<div class="top-nav-container"><div class="top-nav">'
-           '<a href="main_hub.html" class="nav-item">상황판</a>'
-           '<a href="order.html" class="nav-item">주문</a>'
-           '<a href="summary.html" class="nav-item">요약</a>'
-           '<a href="danta_chart.html" class="nav-item active">단타</a>'
-           '<a href="kr_chart.html" class="nav-item">차트</a>'
-           '<a href="us_summary.html" class="nav-item">미국요약</a>'
+           + nav_items("danta_chart.html") +
            '</div></div>')
     js = (PAGE_JS
           .replace("__MIN5__",   json.dumps(min5, ensure_ascii=False, separators=(",", ":")))

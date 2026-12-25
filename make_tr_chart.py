@@ -1,0 +1,378 @@
+# -*- coding: utf-8 -*-
+r"""TR차트 게시판 (2026-12-25) - TR 스크리너 CSV 7개의 신호 종목을 표 + 차트로 보여준다.
+
+    python make_tr_chart.py    ->  tr_chart.html (껍데기) + tr_chart_data/meta.js, KR.js, US.js, UP.js, BN.js
+
+- CSV 는 읽기만 한다. 매매 봇·스크리너·일봉 캐시(cache/*.parquet)는 안 건드린다.
+- 일봉: 캐시에 없는 신호 종목이 많아 네이버(한국·미국)·업비트·바이낸스에서 매번 새로 받는다(약 3초).
+- 시장별로 파일을 나눈 이유: 안 바뀐 시장은 내용이 똑같아 git 에 새로 안 쌓인다(저장소 용량).
+- 첫 화면 = 개수 표. 숫자를 누르거나 목록에서 고르면 표가 접히고 차트가 나온다. TR차트를 다시 누르면 표.
+- 부르는 곳: 0order/tr/tr_after_scan.py (스캔이 끝날 때마다). 손으로는 0order/tr/TR차트_갱신.bat
+종료코드: 0 정상 / 1 일봉을 거의 못 받아 게시판을 안 바꿈
+"""
+import csv
+import hashlib
+import json
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+BASE = Path(__file__).resolve().parent
+ROOT = BASE.parent
+sys.path[:0] = [str(BASE), str(ROOT)]
+import requests                                                                   # noqa: E402
+from board_nav import nav_items                                                   # noqa: E402
+from chart_popup_v2 import collect_daily                                          # noqa: E402
+from make_us_chart_display import add_trend_states, build_html, collect_ohlcv      # noqa: E402
+
+OUT_HTML = BASE / "tr_chart.html"
+DATA_DIR = BASE / "tr_chart_data"
+KEEP_BARS = 260          # 약 1년
+# (시장, 표 열 이름, CSV)
+SRC = [("KR", "코스피", "0order/tr/kp.csv"), ("KR", "코스닥150", "0order/tr/kq.csv"),
+       ("US", "SP500", "0order/tr/spx_buy.csv"), ("US", "나스닥", "0order/tr/nq_buy.csv"),
+       ("US", "러셀2000", "0order/tr/rty_buy.csv"), ("UP", "업비트", "coin/0order/000_upbit_buy.csv"),
+       ("BN", "바이낸스", "coin_binan/000_binance_buy.csv")]
+# 매수 신호 9 + 참고 신호 4. 해석은 0order/tr/make_tv_import_txt.py SECTION_RULES 와 같다.
+SIGS = ["ORD_B", "1a0", "검정B", "보라B", "VCP1", "BASE", "MA돌파", "저2", "vol빵",
+        "당일주도주", "2L1G", "주봉볼·매집", "고점X"]
+N_BUY_SIGS = 9
+
+
+def signals(row):
+    def g(prefix):
+        v = next((v for k, v in row.items() if k and k.lstrip("\ufeff").startswith(prefix)), "")
+        try:
+            return int(float(v or 0))
+        except ValueError:
+            return 0
+    a, n, t = g("ORD_A"), g("신호"), g("추")
+    s = [g("ORD_B") == 1, a == 1, a == 2, a == 3, n == 1, n == 2, n == 3, n == 4, g("vol빵") == 2,
+         t == 4, t in (1, 2), g("주M") in (1, 2), t == 3]
+    return [k for k, ok in zip(SIGS, s) if ok]
+
+
+def scan_time(p: Path) -> str:
+    """스캔 완료 시각(ISO). 스탬프가 없으면 빈 값 -> 화면에 '시각 없음'(빨강). 파일 mtime 은 git 이 바꾸므로 안 쓴다."""
+    try:
+        return json.loads(Path(str(p) + ".stamp.json").read_text(encoding="utf-8"))["finalized_at"]
+    except (OSError, KeyError, ValueError):
+        return ""
+
+
+def upbit(sym):
+    r = requests.get("https://api.upbit.com/v1/candles/days",
+                     params={"market": "KRW-" + sym[:-3], "count": 200}, timeout=15)
+    r.raise_for_status()
+    time.sleep(0.12)                        # 초당 10회 제한
+    return [[x["candle_date_time_kst"][:10], x["opening_price"], x["high_price"], x["low_price"],
+             x["trade_price"], x["candle_acc_trade_volume"]] for x in reversed(r.json())]
+
+
+def binance(sym):
+    s = sym.replace(".P", "")
+    for url in ("https://api.binance.com/api/v3/klines", "https://fapi.binance.com/fapi/v1/klines"):  # 현물, 없으면 선물
+        try:
+            rows = requests.get(url, params={"symbol": s, "interval": "1d", "limit": 500}, timeout=15).json()
+        except (requests.RequestException, ValueError):
+            continue
+        if isinstance(rows, list) and rows:
+            return [[f"{datetime.fromtimestamp(x[0] / 1000, timezone.utc):%Y-%m-%d}", *map(float, x[1:6])] for x in rows]
+    return []
+
+
+def safe(fn, sym):
+    try:
+        return fn(sym)
+    except Exception as exc:                                          # noqa: BLE001
+        print(f"  [일봉ERR] {sym}: {exc}")
+        return []
+
+
+def load_items():
+    items, scans = {}, []
+    for mk, name, rel in SRC:
+        p, n, blank = ROOT / rel, 0, 0
+        try:
+            with p.open(encoding="utf-8-sig", newline="") as f:
+                rows = list(csv.DictReader(f))
+        except OSError as exc:
+            print(f"  [경고] {name} CSV 못 읽음: {exc}")
+            rows = []
+        for r in rows:
+            sym = (r.get("심볼") or "").strip()
+            if ":" in sym:
+                sym = sym.split(":")[-1]
+            if not sym:
+                continue
+            if not (r.get("가격") or "").strip():         # TradingView 가 값 없이 이름만 준 행(바이낸스에 늘 몇 개)
+                blank += 1
+                continue
+            n += 1
+            nm = re.sub(r"보통주$", "", (r.get("설명") or "").strip())
+            it = items.setdefault((mk, sym), {"s": sym, "n": nm, "m": mk, "src": [], "sig": []})
+            it["src"].append(name)
+            it["sig"] = [k for k in SIGS if k in set(it["sig"]) | set(signals(r))]
+        scans.append({"name": name, "m": mk, "n": n, "blank": blank, "at": scan_time(p)})
+    return items, scans
+
+
+def fetch_all(items):
+    kr = [s for m, s in items if m == "KR"]
+    us = [s for m, s in items if m == "US"]
+    data = {("KR", k): v for k, v in (collect_daily(kr) if kr else {}).items()}
+    if us:
+        got, _ = collect_ohlcv([{"ticker": s, "fetch": s} for s in us])
+        for alt in ("", "-", "_"):                        # BRK.B 처럼 점 있는 종목은 표기를 바꿔 다시
+            left = [s for s in us if "." in s and not got.get(s)]
+            if left:
+                g2, _ = collect_ohlcv([{"ticker": s, "fetch": s.replace(".", alt)} for s in left])
+                got.update({k: v for k, v in g2.items() if v})
+        data.update({("US", k): v for k, v in got.items()})
+    for m, s in items:
+        if m == "UP":
+            data[(m, s)] = safe(upbit, s)
+        elif m == "BN":
+            data[(m, s)] = safe(binance, s)
+    for rows in data.values():                            # 거래정지일은 네이버가 시·고·저를 0 으로 준다 -> 종가
+        for r in rows:
+            if min(r[1:4]) <= 0 < r[4]:
+                r[1:4] = [x if x > 0 else r[4] for x in r[1:4]]
+    return data
+
+
+def pack(rows, days):
+    """[날짜,시,고,저,종,거래량,(추세)] -> 작은 정수 배열. 종가는 앞 봉과의 차, 시고저는 종가와의 차."""
+    dp = 0
+    for r in rows:
+        for x in r[1:5]:
+            t = f"{x:.8f}".rstrip("0")
+            dp = max(dp, len(t.split(".")[1]) if "." in t else 0)
+    k, prev, out = 10 ** dp, 0, {"p": dp, "o": [], "h": [], "l": [], "c": [], "v": [], "t": ""}
+    for r in rows:
+        o, h, l, c = (round(x * k) for x in r[1:5])
+        out["o"].append(o - c); out["h"].append(h - c); out["l"].append(l - c); out["c"].append(c - prev)
+        out["v"].append(float(f"{r[5]:.4g}") if r[5] < 1000 else int(float(f"{r[5]:.4g}")))
+        out["t"] += (r[6][0] if len(r) > 6 else "-")
+        prev = c
+    idx = [days[r[0]] for r in rows]
+    out["d"] = idx[0] if idx == list(range(idx[0], idx[0] + len(idx))) else idx
+    return out
+
+
+def write_if_changed(p: Path, text: str) -> bool:
+    b = text.encode("utf-8")
+    if p.exists() and p.read_bytes() == b:
+        return False
+    p.write_bytes(b)
+    return True
+
+
+def main() -> int:
+    t0 = time.time()
+    items, scans = load_items()
+    data = fetch_all(items)
+    # 네이버가 통째로 막힌 날 빈 게시판으로 덮지 않는다 (바이낸스는 회사망에서 원래 막힘 -> 제외)
+    for m in ("KR", "US", "UP"):
+        syms = [k for k in items if k[0] == m]
+        ok = sum(1 for k in syms if data.get(k))
+        if len(syms) >= 3 and ok < len(syms) * 0.5:
+            print(f"[실패] {m} 일봉을 {ok}/{len(syms)}개만 받음 - 게시판을 안 바꿉니다")
+            return 1
+    states = add_trend_states(data)
+    DATA_DIR.mkdir(exist_ok=True)
+    ver, changed, total = {}, [], 0
+    for m in ("KR", "US", "UP", "BN"):
+        rows = {s: (states.get((mk, s)) or [])[-KEEP_BARS:] for mk, s in items if mk == m}
+        dates = sorted({r[0] for v in rows.values() for r in v})
+        days = {d: i for i, d in enumerate(dates)}
+        body = {"days": dates, "sym": {s: pack(v, days) for s, v in sorted(rows.items()) if v}}
+        text = f"(window.TRD=window.TRD||{{}}).{m}=" + json.dumps(body, ensure_ascii=False, separators=(",", ":")) + ";\n"
+        ver[m] = hashlib.md5(text.encode("utf-8")).hexdigest()[:10]
+        total += len(text)
+        if write_if_changed(DATA_DIR / f"{m}.js", text):
+            changed.append(m)
+        for (mk, s), it in items.items():
+            if mk == m:
+                it["last"] = rows[s][-1][0] if rows[s] else ""
+    meta = {"made": datetime.now().strftime("%Y-%m-%d %H:%M"), "scans": scans, "ver": ver, "sigs": SIGS,
+            "nbuy": N_BUY_SIGS, "items": list(items.values())}
+    (DATA_DIR / "meta.js").write_text("window.TRM=" + json.dumps(meta, ensure_ascii=False, separators=(",", ":"))
+                                      + ";\n", encoding="utf-8")
+    old = build_html([], {}, {}, trend_background=True)       # 그리기 함수·CSS 는 차트 게시판 것을 그대로 쓴다
+    css = old.split("<style>", 1)[1].split("</style>", 1)[0]
+    core = old.split("const OHLCV = ", 1)[1].split("function renderAll(){", 1)[0].split("\n", 1)[1]
+    core = re.sub(r"^const ORDER = .*\n", "", core, flags=re.M)
+    if "function renderCard(" not in core:
+        print("[실패] make_us_chart_display.py 구조가 바뀌어 그리기 함수를 못 가져옴")
+        return 1
+    html = TEMPLATE
+    for k, v in {"__CSS__": css, "__NAV__": nav_items(OUT_HTML.name), "__CORE__": core}.items():
+        html = html.replace(k, v)
+    write_if_changed(OUT_HTML, html)
+    miss = [it["s"] for it in items.values() if not it["last"]]
+    print(f"[OK] TR차트 {len(items)}종목 / 일봉 없음 {len(miss)} {miss[:10]} / 바뀐 시장 {changed or '없음'} / "
+          f"{total / 1e6:.2f}MB / {time.time() - t0:.0f}초")
+    return 0
+
+
+TEMPLATE = r"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>TR차트</title>
+<script src="lib/lightweight-charts.standalone.production.js"></script>
+<style>__CSS__
+.upd{font-size:13px;font-weight:700;color:#334155;margin-bottom:8px}
+.old{color:#dc2626!important;font-weight:700}
+.tbl{overflow-x:auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:1100px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+.tbl th,.tbl td{padding:8px 12px;text-align:right;border-bottom:1px solid #eef1f5}
+.tbl thead th{background:#f8fafc;color:#475569;font-size:13px;vertical-align:bottom}
+.tbl th:first-child,.tbl td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700}
+.tbl thead th:first-child{background:#f8fafc}
+.tbl .at{display:block;font-size:11px;font-weight:400;color:#64748b;margin-top:2px}
+.tbl .grp td{background:#f1f5f9;color:#64748b;font-size:12px;font-weight:700;padding:4px 12px}
+.tbl .grp td:first-child{background:#f1f5f9}
+.tbl .cnt td{font-weight:700;background:#fffbeb}.tbl .cnt td:first-child{background:#fffbeb}
+.tbl button{font:inherit;color:#1d4ed8;background:none;border:0;cursor:pointer;padding:2px 6px;border-radius:5px;font-weight:700}
+.tbl button:hover{background:#dbeafe}.tbl .z{color:#cbd5e1;padding-right:6px}.tbl .tot{border-left:2px solid #e2e8f0}
+.hint{font-size:12px;color:#64748b;margin:8px 2px}
+.bar{position:sticky;top:0;z-index:20;background:#f0f2f5;padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.bar select,.bar button{font-size:14px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer}
+#cnt{font-weight:700;color:#334155}
+.bdg{font-size:10px;font-weight:700;background:#e0ecff;color:#1d4ed8;border-radius:4px;padding:1px 5px;flex:none}
+.mk{flex:none;font-size:11px;font-weight:700;line-height:1;color:#fff;border-radius:3px;padding:3px 4px}
+.dak{background:#7c3aed}.rus{background:#ea580c}
+.chart-title{overflow:hidden}.nm{overflow:hidden;text-overflow:ellipsis;min-width:40px}.chart-title .ms{color:#64748b;flex:none}
+.chart-grid>.chart-card:nth-child(4n+2){margin-left:0}
+.chart-card{content-visibility:auto;contain-intrinsic-size:auto 500px}
+.chart-card.zoom{outline:2px solid #3498db}
+@media(max-width:768px){.tbl table{font-size:13px}.tbl th,.tbl td{padding:7px 8px}.board{margin-right:-28px}}
+@media screen and (max-width:950px) and (orientation:landscape) and (hover:none) and (pointer:coarse){.top-nav-container,.top-nav{display:none!important}}
+</style></head><body>
+<div class="top-nav-container"><div class="top-nav">
+__NAV__
+</div></div>
+<h1>📈 TR차트 (TradingView 스캔 신호)</h1>
+<div class="upd" id="upd">불러오는 중...</div>
+<div class="board" id="board"><div class="tbl" id="tbl"></div>
+<div class="hint">숫자를 누르면 그 종목들의 차트가 나옵니다. 한 종목에 신호가 여러 개일 수 있어 세로 합계는 종목수보다 큽니다.</div></div>
+<div class="bar"><button id="back" hidden>◀ 표</button><select id="mk"></select><select id="sg"></select><span id="cnt"></span></div>
+<div class="chart-grid" id="grid"></div>
+<script>
+__CORE__
+const $=id=>document.getElementById(id);
+let M=null,ITEMS=[],src='';                 // src = 표에서 누른 열(코스피·SP500 등), 목록으로 고르면 풀린다
+const MK={ALL:'전체 시장',KR:'한국',US:'미국',UP:'업비트',BN:'바이낸스'};
+const OLD_H=26;                             // 하루 한 번은 스캔하므로 26시간 넘으면 지난 데이터
+const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(u);document.head.appendChild(s);});
+const isOld=at=>!at||(Date.now()-Date.parse(at))/36e5>OLD_H;
+const hm=at=>at?at.slice(5,16).replace('T',' '):'시각 없음';
+const hit=(i,mk,s,sg)=>(s?i.src.includes(s):mk==='ALL'||i.m===mk)&&(sg==='ALL'||i.sig.includes(sg));
+const count=(mk,s,sg)=>ITEMS.filter(i=>hit(i,mk,s,sg)).length;
+
+// ── 표 ──
+function table(){
+  const cols=[];
+  M.scans.forEach((c,k)=>{cols.push({t:c.name,mk:c.m,src:c.name,c});
+    if(c.m==='US'&&(M.scans[k+1]||{}).m!=='US')cols.push({t:'미국 합계',mk:'US',src:'',sub:'중복 제외'});});
+  cols.push({t:'전체',mk:'ALL',src:'',sub:'중복 제외'});
+  const cell=(c,sg)=>{const n=count(c.mk,c.src,sg);
+    return `<td class="${c.src?'':'tot'}">`+(n?`<button data-mk="${c.mk}" data-src="${c.src}" data-sg="${sg}">${n}</button>`:'<span class="z">0</span>')+'</td>';};
+  const head='<tr><th>신호</th>'+cols.map(c=>`<th class="${c.src?'':'tot'}">${c.t}<span class="at${c.c&&isOld(c.c.at)?' old':''}">`+
+    (c.c?(isOld(c.c.at)?'⚠ 지난 데이터<br>':'')+hm(c.c.at):c.sub)+'</span></th>').join('')+'</tr>';
+  const row=(name,sg)=>`<tr${sg==='ALL'?' class="cnt"':''}><td>${name}</td>`+cols.map(c=>cell(c,sg)).join('')+'</tr>';
+  const grp=t=>`<tr class="grp"><td>${t}</td><td colspan="${cols.length}"></td></tr>`;
+  $('tbl').innerHTML='<table><thead>'+head+'</thead><tbody>'+row('종목수','ALL')+grp('매수 신호')+
+    M.sigs.slice(0,M.nbuy).map(s=>row(s,s)).join('')+grp('참고 신호')+M.sigs.slice(M.nbuy).map(s=>row(s,s)).join('')+'</tbody></table>';
+  $('tbl').onclick=e=>{const b=e.target.closest('button');if(!b)return;src=b.dataset.src;options(b.dataset.mk,b.dataset.sg);show();};
+}
+function options(mk,sg){
+  $('mk').innerHTML=Object.entries(MK).map(([k,v])=>`<option value="${k}">${v} (${count(k,'','ALL')})</option>`).join('');
+  $('sg').innerHTML=`<option value="ALL">전체 신호 (${count(mk,src,'ALL')})</option>`+M.sigs.map(s=>`<option value="${s}">${s} (${count(mk,src,s)})</option>`).join('');
+  $('mk').value=mk;$('sg').value=sg;
+}
+
+// ── 차트 ──
+const TS={L:'LIME',G:'GREEN',P:'PURPLE',R:'RED'};
+function rowsOf(it){
+  if(it.d)return it.d;
+  const D=(window.TRD||{})[it.m],p=D&&D.sym[it.s];if(!p)return it.d=[];
+  const k=10**p.p,out=[];let c=0;
+  for(let i=0;i<p.c.length;i++){c+=p.c[i];
+    const r=[D.days[Array.isArray(p.d)?p.d[i]:p.d+i],(c+p.o[i])/k,(c+p.h[i])/k,(c+p.l[i])/k,c/k,p.v[i]];
+    if(TS[p.t[i]])r.push(TS[p.t[i]]);out.push(r);}
+  return it.d=out;
+}
+let cards=[],live=new Map(),done=true,MOBILE=false,KEEP=Infinity,queued=false;
+const AHEAD=3;                              // 위아래 이만큼의 화면을 미리 그린다
+function drop(c){const chs=live.get(c);if(!chs)return;live.delete(c);
+  chs.forEach(([ch])=>{const k=ALL_CHARTS.findIndex(x=>x[0]===ch);if(k>=0)ALL_CHARTS.splice(k,1);try{ch.remove();}catch(e){}});
+  c.querySelector('.legend').style.display='none';}
+function draw(c){
+  if(live.has(c)||!c._rows.length)return;
+  const k=ALL_CHARTS.length,p=ALL_PRIMS.length;
+  renderCard(c.querySelector('.cwrap'),c._rows,c._it.m==='KR'||(c._it.m==='UP'&&c._rows.at(-1)[4]>=100));
+  const chs=ALL_CHARTS.slice(k);
+  // 휠은 페이지 스크롤이 우선. 차트를 클릭하면 그 차트만 휠 확대, 마우스가 나가면 해제
+  chs.forEach(([ch])=>ch.applyOptions({handleScroll:{mouseWheel:false},handleScale:{mouseWheel:false}}));
+  ALL_PRIMS.length=p;live.set(c,chs);
+}
+function clear(){[...live.keys()].forEach(drop);live=new Map();cards=[];$('grid').textContent='';}
+function show(){
+  clear();done=false;MOBILE=IS_TOUCH||innerWidth<=768;KEEP=MOBILE?5:Infinity;    // 폰은 5화면보다 먼 차트를 지워 메모리를 아낀다
+  const mk=$('mk').value,sg=$('sg').value;
+  $('board').hidden=true;$('back').hidden=false;
+  const list=ITEMS.filter(i=>hit(i,mk,src,sg));
+  $('cnt').textContent=(src?src+' · ':'')+(sg==='ALL'?'':sg+' · ')+list.length+'종목';
+  cards=list.map(it=>{
+    const c=document.createElement('div');c.className='chart-card';c._it=it;c._rows=rowsOf(it);
+    c.innerHTML='<div class="chart-title">'+(it.src.includes('코스닥150')?'<span class="mk dak" title="코스닥">닥</span>':'')+
+     (it.src.includes('러셀2000')?'<span class="mk rus" title="러셀2000">러</span>':'')+'<span class="nm"></span>'+
+     it.sig.map(s=>`<span class="bdg">${s}</span>`).join('')+`<span class="ms" title="마지막 일봉">${it.last.slice(5)}</span></div>`+
+     (c._rows.length?'<div class="cwrap"><div class="chartbox"><div class="legend"></div><div class="cchart"></div></div><div class="rlab">RSI(14)</div><div class="rchart"></div></div>':'<div class="empty">일봉 없음</div>');
+    const nm=it.m==='KR'||it.m==='UP'?it.n+' '+it.s:it.n===it.s?it.s:it.s+' '+it.n;
+    c.querySelector('.nm').textContent=nm;c.querySelector('.nm').title=nm+' / '+it.src.join(', ');
+    const zoom=on=>{const chs=live.get(c);if(!chs)return;c.classList.toggle('zoom',on);chs.forEach(([ch])=>ch.applyOptions({handleScale:{mouseWheel:on}}));};
+    if(!MOBILE){c.addEventListener('click',()=>zoom(true));c.addEventListener('mouseleave',()=>zoom(false));}
+    $('grid').appendChild(c);return c;});
+  scrollTo(0,0);tick();
+}
+function home(){clear();done=true;src='';$('board').hidden=false;$('back').hidden=true;$('cnt').textContent='';options('ALL','ALL');scrollTo(0,0);}
+const dist=c=>{const r=c.getBoundingClientRect();return r.bottom<0?-r.bottom:r.top>innerHeight?r.top-innerHeight:0;};
+function tick(){
+  queued=false;if(done&&KEEP===Infinity)return;       // 다 그렸으면 스크롤 때 할 일이 없다
+  const ds=cards.map(c=>[dist(c),c]);
+  ds.forEach(([d,c])=>{if(d===0)draw(c);});           // 보이는 건 이번 프레임에 바로
+  if(KEEP<Infinity)ds.forEach(([d,c])=>{if(d>KEEP*innerHeight)drop(c);});
+  const end=performance.now()+10,todo=ds.filter(([d,c])=>!live.has(c)&&c._rows.length&&(KEEP===Infinity||d<=AHEAD*innerHeight)).sort((x,y)=>x[0]-y[0]);
+  let k=0;while(k<todo.length&&performance.now()<end)draw(todo[k++][1]);
+  if(k<todo.length)want();else done=true;
+}
+function want(){if(!queued){queued=true;requestAnimationFrame(tick);}}
+addEventListener('scroll',want,{passive:true});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ALL_CHARTS.forEach(([ch,el])=>ch.applyOptions({width:el.clientWidth,height:el.clientHeight}));want();},150);});
+$('mk').onchange=()=>{src='';options($('mk').value,$('sg').value);show();};
+$('sg').onchange=show;$('back').onclick=home;
+
+// meta 는 늘 새로 받고(주소에 현재시각), 시장별 일봉은 내용이 바뀐 것만 새로 받는다
+load('tr_chart_data/meta.js?t='+Date.now()).then(()=>{
+  M=window.TRM;ITEMS=M.items;
+  const late=M.scans.filter(c=>isOld(c.at)).map(c=>c.name);
+  $('upd').innerHTML='📡 업데이트: '+M.made+(late.length?` <span class="old">⚠ 지난 데이터: ${late.join(', ')}</span>`:' · 전 시장 최신');
+  table();options('ALL','ALL');
+  return Promise.all(Object.keys(M.ver).map(m=>load('tr_chart_data/'+m+'.js?v='+M.ver[m])));
+}).then(()=>{ITEMS.forEach(i=>delete i.d);if($('board').hidden)show();})
+ .catch(u=>{$('upd').innerHTML='<span class="old">데이터를 못 불러왔습니다. 새로고침해 주세요. ('+u+')</span>';});
+</script></body></html>
+"""
+
+if __name__ == "__main__":
+    sys.exit(main())
