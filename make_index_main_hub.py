@@ -51,13 +51,28 @@ _LC_WEIGHTS  = [3, 2, 1]
 _LC_WINDOW   = 16
 _LC_SHIFT    = 5
 _LC_MAX_PT   = _LC_WINDOW * sum(_LC_WEIGHTS)   # = 96
-_LC_CATEGORIES = ['KR', 'US', 'Commodity', 'Metals', 'Bonds', 'Crypto']
+_LC_CATEGORIES = ['KR', 'US', 'World', 'Commodity', 'Metals', 'Bonds', 'Crypto']
 
 _LC_NASDAQ_MULT_KR = {
-    '487230', '371160', '0051G0', '0038A0', '0048K0', '0023A0',
-    '195930', '478150', '453810', '446770', '449180', '449190', '241180',
+    '487230', '0051G0', '0038A0', '0023A0',
+    '478150', '446770', '449180', '449190',
 }
-_LC_FIXED_COMMODITY = {'PDBC', 'XLE', 'UNG', 'REMX', 'PICK', 'DBA'}
+# 해외국가(World): 미국·한국이 아닌 국가/지역 ETF. 2026-12-25 US 에서 분리
+_LC_WORLD = {
+    # 국가
+    'EWJ', 'EWH', 'EWT', 'EWG', 'EWQ', 'EWU', 'EWI', 'EWP', 'EWA', 'EWC', 'EWS', 'EWM',
+    'EWZ', 'EWW', 'EWL', 'EZA', 'FXI', 'INDA', 'EIDO', 'VNM', 'EPHE', 'THD', 'KSA', 'TUR',
+    'EIS', 'ENZL', 'GREK',
+    # 지역 묶음 (유럽·선진국·신흥국)
+    'EZU', 'VGK', 'FEZ', 'EFA', 'EEM', 'VEA', 'VWO', 'IEFA', 'IEMG', 'SCZ', 'EMGF',
+    # 한국 상장 해외국가 ETF: 항셍테크 / 유로스톡스 / 인디아 / 니케이 / 중국로봇
+    '371160', '195930', '453810', '241180', '0048K0',
+}
+_LC_KR_US_LISTED = {'EWY'}   # 미국 상장이지만 한국 지수
+_LC_FIXED_COMMODITY = {
+    'PDBC', 'XLE', 'UNG', 'REMX', 'PICK', 'DBA',
+    'COPX', 'XME', 'GUNR', 'URA',   # 구리광산/금속광산/천연자원/우라늄. 2026-12-25 US 에서 이동
+}
 _LC_FIXED_METALS    = {'GLD', 'SLV', '411060'}
 _LC_FIXED_BONDS     = {'AGG', 'BND', 'TLT', 'IEF', 'LQD', 'HYG'}
 _LC_CRYPTO          = {'IBIT', 'ETHA'}
@@ -68,8 +83,8 @@ _LC_RE_ALPHA     = re.compile(r'[A-Z]+')
 
 
 def classify_ticker(ticker: str):
-    """티커 → 카테고리 (KR/US/Commodity/Metals/Bonds/Crypto/None).
-    순서: 자산 클래스 > NASDAQ_MULT_KR > 6자리 숫자(KR) > 알파벳혼합/순수(US)."""
+    """티커 → 카테고리 (KR/US/World/Commodity/Metals/Bonds/Crypto/None).
+    순서: 자산 클래스 > 해외국가 > EWY(KR) > NASDAQ_MULT_KR > 6자리 숫자(KR) > 알파벳혼합/순수(US)."""
     if not ticker:
         return None
     t = ticker.replace('**', '').replace('X_', '').strip()
@@ -79,6 +94,8 @@ def classify_ticker(ticker: str):
     if t in _LC_FIXED_COMMODITY: return 'Commodity'
     if t in _LC_FIXED_BONDS:     return 'Bonds'
     if t in _LC_CRYPTO:          return 'Crypto'
+    if t in _LC_WORLD:           return 'World'
+    if t in _LC_KR_US_LISTED:    return 'KR'
     if t in _LC_NASDAQ_MULT_KR:  return 'US'
     if _LC_RE_DIGITS6.fullmatch(t):
         return 'KR'
@@ -107,10 +124,11 @@ def generate_insight(scores_today, scores_prev, flow, fill_today):
     """Money Flow → 인사이트 한 줄 (MD 결정 8 순서 그대로)."""
     kr_f     = flow.get('KR', 0)
     us_f     = flow.get('US', 0)
+    world_f  = flow.get('World', 0)
     comm_f   = flow.get('Commodity', 0)
     metals_f = flow.get('Metals', 0)
     bonds_f  = flow.get('Bonds', 0)
-    kr_us_f  = kr_f + us_f
+    kr_us_f  = kr_f + us_f + world_f   # 주식 전체(한국+미국+해외국가)
     cm_mt_f  = comm_f + metals_f
 
     if kr_f < -10 and us_f > 10:
@@ -180,6 +198,7 @@ def compute_leadership(track_data=None):
 _LC_CAT_LABEL = {
     'KR':        '🇰🇷 KR Direct',
     'US':        '🇺🇸 US Equity',
+    'World':     '🌍 해외국가',
     'Commodity': '🛢 Commodity / Energy',
     'Metals':    '🥇 Precious Metals',
     'Bonds':     '💵 Bonds',
@@ -559,7 +578,20 @@ def build_ai_core_html():
     j = h.find('<div class="basket-flow-card">', i)
     seg = h[i:j] if j > 0 else h[i:]
     k = seg.rfind('</div>')
-    return (seg[:k + 6] if k >= 0 else seg).rstrip()
+    return _ai_core_move_extra((seg[:k + 6] if k >= 0 else seg).rstrip())
+
+
+def _ai_core_move_extra(card):
+    """왼쪽 칸 맨 아래 3줄(중복영향·핵심기여·유효 basket)을 카드 맨 아래 가로 한 줄로 옮긴다.
+    (카드 높이를 1행의 다른 박스와 맞추기 위함) 구조가 다르면 원본 그대로 반환."""
+    m = re.search(r'<div class="ai-core-dup".*?<div class="ai-core-meta">.*?</div>', card, re.S)
+    if not m:
+        return card
+    rest = card[:m.start()].rstrip() + "\n  " + card[m.end():].lstrip()
+    if not rest.endswith('</div>'):
+        return card
+    return (rest[:-len('</div>')].rstrip()
+            + f'\n  <div class="ai-core-extra">\n    {m.group(0)}\n  </div>\n</div>')
 
 
 def load_stats() -> dict:
@@ -902,7 +934,7 @@ def _vix_spot_svg(spot: dict | None) -> str:
 
 
 def build_vixetf_card_html():
-    """상단 1행 오른쪽: [VIX 선물 기간구조 그래프] → [VIX 4종 표(QLD·VX선물·ZVOL·SVXY)].
+    """상황판 2행: [VIX 선물 기간구조] [VIX 현물 기간구조] [VTS 점수 해석] [VIX 4종 표] [콘탱고·롤수익 추세]. 2026-12-25 1행→2행.
     원천 = vix_etf_alert.py 가 쓰는 vix_etf_state.json (vix_data: CBOE·키움, yfinance 미사용)."""
     p = BASE / "vix_etf_state.json"
     try:
@@ -933,12 +965,15 @@ def build_vixetf_card_html():
         vco_style = ""
     tdate = (term or {}).get("date", "")
     tmeta = f'{tdate[5:].replace("-", "/")} Last · VIX {term.get("vix")}' if term else "&nbsp;"
-    # VTS = VIX Barometer(2022 Original) EMA5 최신값 (Market Regime History 주황선과 같은 값), 검정. 2026-12-10
+    # 현물 그래프 제목 = VTS(VIX Barometer 2022 Original) 원값 + EMA5. 둘 다 마지막 유효일(last_valid) 값, 배경색 = 그 값의 VTS 구간 색(모니터와 같음). 2026-12-25
     vmon = load_vix_monitor_payload()
     vts_last = vmon.get("last_valid")
-    vts_val = (vmon.get("series") or {}).get(vts_last) if vts_last else None
-    vts_html = (f'<span class="vts-val" title="VIX Barometer 2022 Original EMA5 · {vts_last}">VTS : {vts_val:.1f}</span>'
-                if isinstance(vts_val, (int, float)) else "")
+    vts_ema = (vmon.get("series") or {}).get(vts_last) if vts_last else None
+    vts_recent = vmon.get("vts_recent") or []
+    vts_raw = vts_recent[0][1] if vts_recent else None
+    vts_parts = [f'{lab}: {_vts_chip(v)}' for lab, v in (("VTS", vts_raw), ("EMA5", vts_ema)) if isinstance(v, (int, float))]
+    vts_html = (f'<span class="vts-val" title="VIX Barometer 2022 Original · {vts_last}">{" ".join(vts_parts)}</span>'
+                if vts_parts else "VIX 현물 기간구조")
     spot = vmon.get("spot")
     smeta = (f'{spot["date"][5:].replace("-", "/")} Last · VIX/VIX3M {spot["VIX"] / spot["VIX3M"]:.2f}'   # 1 미만=정상(콘탱고)
              if spot and spot.get("VIX3M") else "&nbsp;")
@@ -946,15 +981,16 @@ def build_vixetf_card_html():
     <div class="vixterm-group">
     <div class="vixterm-panel">
       <div class="meta" style="margin-bottom: 5px;">{tmeta}</div>
-      <div class="section-title"><span{vco_style}>VIX VCO : {vco_txt}</span>{vts_html}</div>
+      <div class="section-title"><span{vco_style}>VIX VCO : {vco_txt}</span></div>
       <div class="vxt-box">{_vix_term_svg(term)}</div>
     </div>
     <div class="vixterm-panel">
       <div class="meta" style="margin-bottom: 5px;">{smeta}</div>
-      <div class="section-title">VIX 현물 기간구조</div>
+      <div class="section-title">{vts_html}</div>
       <div class="vxt-box">{_vix_spot_svg(spot)}</div>
     </div>
     </div>
+    {_vts_band_panel_html(vts_recent)}
     <div class="vixetf-panel">
       <div class="meta" style="margin-bottom: 5px;">{foot or "&nbsp;"}</div>
       <div class="section-title">VIX 4종 (QLD · VX선물 · ZVOL · SVXY)</div>
@@ -962,19 +998,53 @@ def build_vixetf_card_html():
         <thead><tr><th>전략</th><th>보유</th><th>청산 / 다음</th></tr></thead>
         <tbody>{rows}</tbody>
       </table>
-      <script>
-      (function () {{
-        function sync() {{
-          var a = document.querySelector('.top-summary-row .left-panel .trend-table');
-          var b = document.querySelector('.vixetf-table');
-          if (a && b) {{ b.style.height = a.getBoundingClientRect().height + 'px'; }}
-        }}
-        window.addEventListener('load', sync);
-        window.addEventListener('resize', sync);
-      }})();
-      </script>
+    </div>
+    <div class="contango-panel">
+      <div class="meta" style="margin-bottom: 5px;">{_mon_chart_meta(vmon)}</div>
+      <div class="section-title">콘탱고 · 롤수익 추세 (%)</div>
+      <div class="vxt-box mon-canvas"><canvas id="monContango"></canvas></div>
     </div>
 """
+
+
+# VTS 점수 해석 구간·색 = VIX_Data/final_monitor/fm_template.html 의 BANDS 와 같은 값 (상한 미만). 2026-12-25
+VTS_BANDS = [(20, "0~20", "매우 낮은 위험", "#d62f2f26"), (40, "20~40", "안정", "#0a8a2a24"), (60, "40~60", "보통", "#b8b8b838"),
+             (80, "60~80", "위험 증가에 주의", "#e0601a2e"), (float("inf"), "80~100", "극심한 시장 불안", "#d62f2f4a")]
+
+
+def _vts_band(v):
+    return next(b for b in VTS_BANDS if v < b[0])
+
+
+def _vts_chip(v):
+    """VTS·EMA5 숫자 배지. 배경 = 해석표와 같은 구간 색(흰 바탕 위), 테두리 = 같은 색 조금 진하게(회색 구간이 페이지 배경에 묻히지 않게)."""
+    c = _vts_band(v)[3]
+    return f'<span class="vts-chip" style="background:linear-gradient({c},{c}),#fff;border-color:{c[:7]}66">{v:.1f}</span>'
+
+
+def _mon_chart_meta(vmon):
+    dates = (vmon.get("charts") or {}).get("dates") or []
+    return f'{dates[-1][5:].replace("-", "/")} 기준 · 최근 1년' if dates else "&nbsp;"
+
+
+def _vts_band_panel_html(recent):
+    """VTS 점수 해석표(현재 구간 테두리) + 최근 7거래일 VTS. recent = [[날짜, VTS], ...] 최신순."""
+    if not recent:
+        body = '<div class="vxt-empty">VTS 데이터 없음</div>'
+    else:
+        now = _vts_band(recent[0][1])
+        bands = "".join(f'<tr class="{"cur" if b is now else ""}" style="background:{b[3]}"><td class="n">{b[1]}</td>'
+                        f'<td>{b[2]}{" ◀" if b is now else ""}</td></tr>' for b in reversed(VTS_BANDS))
+        days = "".join(f'<tr class="{"cur" if i == 0 else ""}" style="background:{_vts_band(v)[3]}">'
+                       f'<td>{d[5:].replace("-", "/")}</td><td class="n">{v:.1f}</td></tr>' for i, (d, v) in enumerate(recent))
+        body = (f'<table class="vts-bands">{bands}</table>'
+                f'<table class="vts-days"><tr><th>날짜</th><th class="n">VTS</th></tr>{days}</table>')
+    meta = f'{recent[0][0][5:].replace("-", "/")} 기준 · 높을수록 위험' if recent else "&nbsp;"
+    return f"""<div class="vts-panel">
+      <div class="meta" style="margin-bottom: 5px;">{meta}</div>
+      <div class="section-title">VTS 점수 해석</div>
+      <div class="vxt-box vts-box">{body}</div>
+    </div>"""
 
 
 def _pine_ema(vals, n):
@@ -991,32 +1061,45 @@ def _pine_ema(vals, n):
 
 VIX_SPOT_KEYS = [("VIX9D", "9D", "9일"), ("VIX", "VIX", "30일"), ("VIX3M", "VIX3M", "3개월"),
                  ("VIX6M", "VIX6M", "6개월"), ("VIX1Y", "VIX1Y", "1년")]
+# 상황판 그래프(콘탱고·VIX 장기추세·QQQ 이평)용 열: 모니터 CSV 열 → 배율(비율 열은 %로). 2026-12-25
+VIX_CHART_COLS = {"VIX": 1, "VIX3M": 1, "QQQ_Close": 1, "QQQ_MA20": 1, "QQQ_MA60": 1, "QQQ_MA200": 1,
+                  "M1M2": 100, "VX30VIX": 100, "M4M7": 100}
+VIX_CHART_DAYS = 252     # 모니터 화면 기본값(1Y)과 같음
+VTS_RECENT_DAYS = 7
 _VIX_MON_CACHE = {}
 
 
 def load_vix_monitor_payload() -> dict:
-    """{'series': {미국 세션: EMA5|None}, 'last_valid', 'spot': {date, VIX9D..VIX1Y}}.
+    """{'series': {미국 세션: EMA5|None}, 'last_valid', 'spot': {date, VIX9D..VIX1Y},
+     'vts_recent': [[날짜, VTS 원값], ...] 최신순, 'charts': {dates, 열별 값}} — 모두 last_valid 까지(뒤쪽 잠정 행 제외).
     집이면 VIX_Data 모니터 CSV 로 다시 계산해 JSON 갱신(1회), 아니면(회사) 저장된 JSON 을 읽는다."""
     if "p" in _VIX_MON_CACHE:
         return _VIX_MON_CACHE["p"]
     payload = {}
     if VIX_MONITOR_CSV.exists():
         try:
-            dates, vals, spot = [], [], None
+            dates, vals, spot, crows = [], [], None, []
             with VIX_MONITOR_CSV.open(encoding="utf-8-sig", newline="") as f:
                 for r in csv.DictReader(f):
                     d = r["Date"][:10]
                     dates.append(d)
                     vals.append(safe_float(r.get("Baro_2022_Original")))   # 빈칸·NaN → None
+                    crows.append([safe_float(r.get(c)) for c in VIX_CHART_COLS])
                     sv = {k: safe_float(r.get(k)) for k, _, _ in VIX_SPOT_KEYS}
                     if all(v is not None for v in sv.values()):            # 현물 5종이 다 있는 마지막 날
                         spot = {"date": d, **sv}
             ema = _pine_ema(vals, 5)
             series = {d: (round(e, 2) if e is not None else None) for d, e in zip(dates, ema) if d >= VIX_BARO_FROM}
             last_valid = max((d for d, e in series.items() if e is not None), default=None)
+            n_end = dates.index(last_valid) + 1 if last_valid else 0
+            n_beg = max(0, n_end - VIX_CHART_DAYS)
+            charts = {"dates": dates[n_beg:n_end]}
+            for ci, (c, mul) in enumerate(VIX_CHART_COLS.items()):
+                charts[c] = [None if r[ci] is None else round(r[ci] * mul, 2) for r in crows[n_beg:n_end]]
+            vts_recent = [[d, round(v, 2)] for d, v in zip(dates[:n_end], vals[:n_end]) if v is not None][-VTS_RECENT_DAYS:][::-1]
             payload = {"source": "VIX_Data/final_monitor Baro_2022_Original, Pine EMA5 (full history 2007~) + 현물 VIX 기간구조",
                        "built_at": datetime.now().isoformat(timespec="seconds"), "last_valid": last_valid,
-                       "spot": spot, "series": series}
+                       "spot": spot, "vts_recent": vts_recent, "charts": charts, "series": series}
             tmp = VIX_BARO_JSON.with_name(VIX_BARO_JSON.name + ".tmp")
             tmp.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             tmp.replace(VIX_BARO_JSON)
@@ -1146,7 +1229,7 @@ def main():
 
     # --- 히스토리 동적 차트 ---
     chart_hist_html = """
-    <div class="regime-hist-box" style="background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); max-width: 60%;">
+    <div class="regime-hist-box" style="background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1);">
         <div style="display: flex; gap: 6px; margin-bottom: 10px; justify-content: flex-end;">
             <button class="hist-btn" data-period="1M">1M</button>
             <button class="hist-btn" data-period="3M">3M</button>
@@ -1189,6 +1272,9 @@ def main():
     # --- TODAY'S REGIME 카드 ---
     regime_card_html = build_regime_summary_card()
     vixetf_card_html = build_vixetf_card_html()
+
+    mon_charts_json  = json.dumps(load_vix_monitor_payload().get("charts"), ensure_ascii=False, separators=(",", ":"))
+    mon_meta         = _mon_chart_meta(load_vix_monitor_payload())
 
     # --- TODAY'S TOP3 LEADERSHIP 카드 ---
     leadership_data      = compute_leadership()
@@ -1358,7 +1444,7 @@ body {{
   flex-direction: column;
   min-width: 260px;
 }}
-.vixetf-table {{ min-width: 260px; height: 132px; }}
+.vixetf-table {{ min-width: 260px; }}
 .vixetf-table td {{ padding: 4px 10px; font-size: 13px; }}
 .vixetf-table td.vx-tk {{ font-weight: 700; color: #2c3e50; }}
 .vixetf-table td.vx-hold {{ font-weight: 700; white-space: nowrap; }}
@@ -1394,9 +1480,10 @@ body {{
 .vxt-m {{ font-size: 11px; font-weight: 700; fill: #2c3e50; text-anchor: middle; }}
 .vxt-d {{ font-size: 9.5px; fill: #111; text-anchor: middle; }}
 .vxt-d-due {{ fill: #dc2626; font-weight: 700; }}   /* M1 만기 VXT_DUE_DAYS 이하 → 전부 빨강 */
-.vts-val {{ color: #111; margin-left: 10px; }}
+.vts-val {{ color: #111; }}
+.vts-chip {{ display: inline-block; padding: 0 7px; border-radius: 5px; font-size: 1.15em; border: 1px solid; margin: -4px 6px -4px 2px; }}
 /* 선물·현물 기간구조 그래프 2개는 항상 나란히 (줄바꿈되면 같이 내려감), 모바일은 세로로 */
-.vixterm-group {{ flex: 1 1 560px; min-width: 540px; max-width: 774px; display: flex; flex-direction: row; gap: 14px; }}
+.vixterm-group {{ flex: 0 1 774px; min-width: 540px; max-width: 774px; display: flex; flex-direction: row; gap: 14px; }}
 .vixterm-group .vixterm-panel {{ flex: 1 1 0; width: auto; min-width: 0; max-width: 380px; }}
 .vxt-line {{ fill: none; stroke: #29b6f6; stroke-width: 2.2; stroke-linejoin: round; }}
 .vxt-dot {{ fill: #29b6f6; stroke: #fff; stroke-width: 1.2; }}
@@ -1404,13 +1491,70 @@ body {{
 .vxt-empty {{ font-size: 12px; color: #95a5a6; padding: 20px; }}
 .vx-stale {{ color: #e67e22; font-weight: 700; }}
 
-/* ── 상단 2열 (Market Trend + TODAY'S REGIME) ── */
+/* ── VTS 점수 해석 + 콘탱고 (2행 오른쪽) ── */
+.vts-panel, .contango-panel {{ display: flex; flex-direction: column; min-width: 0; }}
+.vts-panel {{ flex: 0 0 auto; }}   /* 글자 폭만큼 */
+.contango-panel {{ flex: 0 1 680px; min-width: 380px; }}   /* 모니터 화면(약 614px)보다 약간 크게, 더 늘어나지 않음 */
+.vts-box {{ display: flex; gap: 10px; padding: 8px 10px; }}
+.vts-box table {{ border-collapse: collapse; height: 100%; }}
+.vts-bands {{ flex: 0 0 auto; font-size: 13px; }}
+.vts-days {{ flex: 0 0 130px; font-size: 12px; font-variant-numeric: tabular-nums; }}
+.vts-box td {{ border-bottom: 2px solid #fff; padding: 2px 8px; white-space: nowrap; color: #191919; }}
+.vts-box th {{ font-size: 11px; color: #7f8c8d; text-align: left; padding: 0 8px 2px; }}
+.vts-box .n {{ text-align: right; }}
+.vts-box tr.cur td {{ font-weight: 700; }}
+.vts-bands tr.cur {{ outline: 2px solid #191919; outline-offset: -2px; }}
+.mon-canvas {{ position: relative; min-height: 215px; }}
+.mon-canvas canvas {{ position: absolute; inset: 0; }}
+
+/* ── 3행: VIX 장기 추세 · QQQ 이동평균 · 시장 온도 ── */
+.mon-row {{ display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }}
+.mon-card {{
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}}
+.mon-card-title {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; color: #2c3e50; margin-bottom: 6px; }}
+.mon-card-title .meta {{ margin: 0; font-weight: 400; }}
+.mon-card .mon-canvas {{ flex: 1 1 auto; min-height: 280px; }}
+
+/* ── 상단 1·2행 (1행 = 트렌드·레짐·Top3·AI / 2행 = VIX) ── */
 .top-summary-row {{
   display: flex;
   flex-direction: row;
   gap: 14px;
   align-items: stretch;
   flex-wrap: wrap;
+}}
+.top-summary-row.row-1 {{ align-items: flex-start; }}   /* 카드 높이 = 내용만큼 (빈 공간 없음) */
+.row-1 .ai-core-card {{ margin: 0; }}
+.row-1 .ai-core-card {{ row-gap: 5px; box-sizing: border-box; }}
+.row-1 .ai-core-state {{ margin-bottom: 0; }}
+.row-1 .ai-core-state-row {{ margin-bottom: 3px; }}
+.row-1 .ai-core-rdg {{ margin: 0 0 2px 0; gap: 4px 6px; }}
+.row-1 .ai-core-breadth {{ margin: 0; }}
+/* 중복영향 · 핵심기여 · 유효 basket: 카드 맨 아래 가로 한 줄 (너무 길면 핵심기여만 …) */
+.row-1 .ai-core-extra {{ flex: 1 0 100%; width: 0; min-width: 100%; margin-right: -14px; display: flex; align-items: center; gap: 3px 14px; }}
+.row-1 .ai-core-extra > div {{ margin: 0; white-space: nowrap; flex: 0 0 auto; }}
+.row-1 .ai-core-extra > .ai-core-dup-contrib {{ flex: 0 1 auto; min-width: 0; }}
+@media (max-width: 767px) {{ .row-1 .ai-core-extra {{ flex-wrap: wrap; }} }}
+.row-1 .ai-core-help {{ width: 0; min-width: 100%; }}   /* 설명 문구가 카드 폭을 늘리지 않게 줄바꿈 */
+/* 넓은 화면(집 2560px): 날마다 글자 길이가 달라져도 한 줄 유지. 넘치면 레짐 카드 코멘트가 줄바꿈되며 줄어든다 */
+@media (min-width: 2200px) {{
+  .top-summary-row {{ flex-wrap: nowrap; }}
+  .top-summary-row.row-1 {{ align-items: stretch; }}   /* 한 줄일 때 박스 아랫선을 맞춤 (차이 몇 px) */
+  .row-1 .leadership-card {{ align-self: stretch; }}
+  .row-1 .ai-core-section {{ display: flex; }}
+  .row-1 .ai-core-card {{ align-self: stretch; align-content: flex-start; }}
+  .row-1 .regime-summary-card {{ flex-shrink: 1; min-width: 0; }}
+  .row-1 .regime-card-grid {{ flex: 1 1 auto; }}   /* 남는 높이는 지표 칸이 나눠 가짐 (아래 빈칸 방지) */
+  .row-1 .regime-metric-card {{ justify-content: center; }}
+  .row-1 .leadership-card, .row-1 .ai-core-section {{ flex-shrink: 0; }}
 }}
 .top-summary-row .left-panel {{
   flex: 0 0 auto;
@@ -1535,9 +1679,16 @@ body {{
 }}
 
 @media (max-width: 900px) {{
-  .top-summary-row {{ flex-direction: column; }}
-  .vixterm-group {{ flex-direction: column; min-width: 0; max-width: 100%; }}
-  .vixterm-group .vixterm-panel {{ max-width: 100%; }}
+  /* 좁은 화면은 일반 블록으로 쌓음: 세로 flex 는 SVG 그래프 높이를 작게 잡아 아래 표와 겹침 */
+  .top-summary-row {{ display: block; }}
+  .top-summary-row > * {{ min-width: 0 !important; max-width: 100%; }}
+  .top-summary-row > * + * {{ margin-top: 14px !important; }}
+  .top-summary-row .leadership-card {{ width: auto; }}
+  .mon-card {{ flex: 1 1 100%; }}
+  .vixterm-group {{ min-width: 0; }}
+  .vixterm-group, .vixterm-group .vixterm-panel {{ display: block; max-width: 100%; }}
+  .vixterm-group .vixterm-panel + .vixterm-panel {{ margin-top: 14px; }}
+  .vxt-svg {{ height: auto; }}
   .regime-card-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
   .regime-state-card {{ grid-column: span 2; }}
 }}
@@ -1549,10 +1700,10 @@ body {{
 @media screen and (max-width: 950px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {{
   .top-nav-container, .top-nav {{ display: none !important; }}
 }}
-/* 모바일: Market Regime History 를 화면폭에 꽉 채움 (PC 60% 유지) */
+/* 모바일: Market Regime History */
 @media (max-width: 767px) {{
-  .regime-hist-box {{ max-width: 100% !important; padding: 8px !important; }}
-  .regime-hist-canvas {{ height: 300px !important; }}
+  .regime-hist-box {{ padding: 8px !important; }}
+  .regime-hist-box .regime-hist-canvas {{ height: 300px !important; min-height: 0; flex: none; }}
 }}
 
 /* ── Top3 Leadership 카드 (컴팩트) ── */
@@ -1568,20 +1719,6 @@ body {{
   align-self: flex-start;
   width: fit-content;
   min-width: 320px;
-}}
-.leadership-kpi-row {{
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}}
-/* 리더십 카드 + AI Core를 세로로 쌓아 우측 누적표 옆 좌측 하단 공백을 채움 */
-.leadership-left-col {{
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-self: flex-start;
-  min-width: 0;
 }}
 .auto-kpi-card {{
   background: #fff;
@@ -1681,7 +1818,7 @@ body {{
 }}
 .leadership-body {{
   display: flex;
-  gap: 18px;
+  gap: 12px;
   align-items: flex-start;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -1689,7 +1826,7 @@ body {{
 .lc-flow-section {{
   flex: 0 1 auto;
   max-width: 360px;
-  min-width: 240px;
+  min-width: 0;   /* 폭 = Money Flow 표 폭 */
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1705,16 +1842,16 @@ body {{
   font-size: 12px;
 }}
 .money-flow-table td {{
-  padding: 2.5px 10px 2.5px 4px;
+  padding: 2.5px 6px 2.5px 2px;
   border-bottom: 1px solid #f6f1ea;
   line-height: 1.3;
 }}
-.money-flow-table td:last-child {{ padding-right: 4px; }}
+.money-flow-table td:last-child {{ padding-right: 2px; }}
 .money-flow-table tr:last-child td {{ border-bottom: none; }}
 .money-flow-table td.lc-cat   {{ text-align: left; color: #2c3e50; white-space: nowrap; }}
 .money-flow-table td.lc-delta {{ text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }}
 .money-flow-table td.lc-detail{{ text-align: right; color: #95a5a6; font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }}
-.money-flow-table td.lc-arrow {{ text-align: center; width: 18px; }}
+.money-flow-table td.lc-arrow {{ text-align: center; width: 14px; }}
 .money-flow-table tr.flow-strong td {{ background: #fff3f0; }}
 .money-flow-table tr.flow-strong td.lc-cat   {{ color: #c0392b; font-weight: 700; }}
 .money-flow-table tr.flow-strong td.lc-delta {{ color: #c0392b; }}
@@ -1722,6 +1859,9 @@ body {{
 .money-flow-table tr.flow-weak td.lc-delta {{ color: #2c3e50; }}
 .money-flow-table tr.flow-noise td {{ color: #b5b5b5; font-size: 10.5px; }}
 .leadership-insight {{
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;   /* 문구가 길면 칸을 넓히지 않고 줄바꿈 */
   background: #fff8ee;
   border: 1px solid #f5d9a8;
   border-radius: 5px;
@@ -1737,13 +1877,13 @@ body {{
 .lc-insight-text {{ color: #5a4630; }}
 .doughnut-row {{
   display: flex;
-  gap: 10px;
+  gap: 4px;
   flex: 0 1 auto;
   justify-content: flex-start;
 }}
 .doughnut-wrap {{
-  flex: 0 0 180px;
-  max-width: 200px;
+  flex: 0 0 auto;
+  width: 144px;
   position: relative;
 }}
 .doughnut-label {{
@@ -1755,7 +1895,7 @@ body {{
 }}
 .doughnut-canvas-wrap {{
   position: relative;
-  height: 150px;
+  height: 142px;
 }}
 .doughnut-center {{
   position: absolute;
@@ -1791,6 +1931,7 @@ body {{
   .leadership-body {{ flex-direction: column; }}
   .lc-flow-section {{ max-width: 100%; }}
   .doughnut-row {{ width: 100%; justify-content: space-around; }}
+  .doughnut-wrap {{ flex: 1 1 0; min-width: 0; }}
   /* T1~T6 6열이 붙어 폭이 늘어난 실행이력 표: 카드 안에서만 가로 스크롤 */
   .auto-kpi-card {{ width: 100%; overflow-x: auto; }}
   .auto-kpi-table th.kpi-tk,
@@ -1808,27 +1949,31 @@ body {{
   min-width: 320px;
   align-self: flex-start;
 }}
-.market-temp-col > div {{ box-sizing: border-box; }}
+.market-temp-col > div {{ box-sizing: border-box; margin-bottom: 0 !important; }}
 
-/* ── Market Regime Map + 20거래일 실행이력 2단 ── */
+/* ── Market Regime Map + 히스토리 2단, 아래 20거래일 실행이력 ── */
 .regime-row {{
   display: flex;
   gap: 12px;
-  align-items: flex-start;
+  align-items: stretch;
   flex-wrap: nowrap;
-  width: fit-content;
-  max-width: 100%;
-  overflow-x: auto;
 }}
-.regime-chart-col {{ flex: 0 0 auto; min-width: 0; }}
+.regime-chart-col {{ flex: 0 1 900px; min-width: 0; }}
 .regime-map-img {{ display: block; }}
-.regime-side-col  {{ flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-x: auto; }}
-.regime-side-col .auto-kpi-card {{ margin: 0; }}
+.regime-side-col {{ flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }}
+.regime-hist-box {{ flex: 1 1 auto; display: flex; flex-direction: column; }}   /* 지도 그림과 같은 높이 */
+.regime-hist-box .regime-hist-canvas {{ flex: 1 1 auto; min-height: 420px; }}
+.regime-kpi-row {{ margin-top: 14px; max-width: 100%; overflow-x: auto; }}
+.regime-kpi-row .auto-kpi-card {{ margin: 0; }}
+@media (max-width: 1500px) {{   /* 나란히 놓기엔 좁으면 위아래로 */
+  .regime-row {{ flex-wrap: wrap; }}
+  .regime-chart-col {{ flex: 0 0 auto; max-width: 100%; }}
+  .regime-side-col {{ flex: 1 1 100%; }}
+}}
 
 @media (max-width: 767px) {{
   .market-temp-col {{ flex: 1 1 100%; min-width: 0; }}
-  .regime-row {{ flex-wrap: wrap; width: 100%; overflow-x: visible; }}
-  .regime-chart-col, .regime-side-col {{ flex: 1 1 100%; }}
+  .regime-chart-col {{ flex: 1 1 100%; }}
 }}
 .ai-core-card {{ display:flex; gap:14px; background:linear-gradient(135deg,#fffbea,#fff5e1); border:1px solid #f0b400; padding:12px 14px; border-radius:10px; margin:6px 0 10px 0; box-shadow:0 2px 6px rgba(0,0,0,0.08); flex-wrap:wrap; width:fit-content; max-width:900px; align-self:flex-start; }}
 .ai-core-left {{ flex:0 0 180px; min-width:170px; }}
@@ -1872,8 +2017,8 @@ body {{
 
 <div class="main-layout">
 
-  <!-- 상단 2열: 왼쪽 Market Trend + 오른쪽 TODAY'S REGIME 카드 -->
-  <div class="top-summary-row">
+  <!-- 1행: Market Trend · TODAY'S REGIME · TODAY'S TOP3 LEADERSHIP · AI Core Regime -->
+  <div class="top-summary-row row-1">
     <div class="left-panel">
       <div class="meta" style="margin-bottom: 5px;">Updated: {update_time}</div>
       <div class="section-title">Market Trend</div>
@@ -1901,41 +2046,52 @@ body {{
       {regime_card_html}
     </div>
 
-    <!-- VIX 선물 기간구조 그래프 → VIX 4종 표 (vix_etf_alert.py → vix_etf_state.json) -->
+    <!-- TODAY'S TOP3 LEADERSHIP 카드 (16d window) -->
+    <div class="leadership-card">
+      {leadership_card_html}
+    </div>
+
+    <!-- AI Core Regime (미국요약/AI 관찰판에서 이동) -->
+    <div class="ai-core-section">
+      {ai_core_html}
+    </div>
+  </div>
+
+  <!-- 2행: VIX 선물·현물 기간구조 · VTS 점수 해석 · VIX 4종 표 · 콘탱고 추세 -->
+  <div class="top-summary-row row-2">
     {vixetf_card_html}
   </div>
 
-  <!-- TODAY'S TOP3 LEADERSHIP 카드 (16d window) -->
-  <div class="leadership-kpi-row">
-    <div class="leadership-left-col">
-      <div class="leadership-card">
-        {leadership_card_html}
-      </div>
-      <!-- AI Core Regime (미국요약/AI 관찰판에서 이동) — 좌측 하단 공백 채움 -->
-      <div class="ai-core-section">
-        {ai_core_html}
-      </div>
+  <!-- 3행: VIX 장기 추세 · QQQ 이동평균 (VIX_Data 모니터와 같은 값) · 시장 온도 (KR150에서 이동) -->
+  <div class="mon-row">
+    <div class="mon-card">
+      <div class="mon-card-title">VIX 장기 추세 <span class="meta">{mon_meta}</span></div>
+      <div class="mon-canvas"><canvas id="monVix"></canvas></div>
     </div>
-    <!-- 시장 온도 (KR150에서 이동) — 게이지/EMA 그래프 + 최근 30일 막대바(최신순) -->
+    <div class="mon-card">
+      <div class="mon-card-title">QQQ · 이동평균 <span class="meta">{mon_meta}</span></div>
+      <div class="mon-canvas"><canvas id="monQqq"></canvas></div>
+    </div>
     <div class="market-temp-col">
       {market_temp_html}
     </div>
   </div>
 
-  <!-- 하단: Market Regime 차트 + 20거래일 실행이력 + 히스토리 -->
+  <!-- 하단: Market Regime Map + 히스토리 / 그 아래 20거래일 실행이력 (2026-12-25 히스토리와 자리 교체) -->
   <div class="chart-section">
-    <div class="section-title">Market Regime Map</div>
     <div class="regime-row">
       <div class="regime-chart-col">
+        <div class="section-title">Market Regime Map</div>
         {chart_html}
       </div>
-      <!-- 최근 20거래일 실행이력 (상단 우측에서 이동) -->
       <div class="regime-side-col">
-        {auto_trade_month_html}
+        <div class="section-title">Market Regime History</div>
+        {chart_hist_html}
       </div>
     </div>
-    <div class="section-title" style="margin-top:14px;">Market Regime History</div>
-    {chart_hist_html}
+    <div class="regime-kpi-row">
+      {auto_trade_month_html}
+    </div>
   </div>
 
 </div>
@@ -2041,26 +2197,80 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {{
     }});
 }})();
 
+// ── 콘탱고 · VIX 장기 추세 · QQQ 이동평균 (VIX_Data 모니터 화면과 같은 값·색, 최근 1년) ──
+(function() {{
+    const M = {mon_charts_json};
+    if (typeof Chart === 'undefined') return;
+    // 기준선(점선) + 오른쪽 끝 최신값(겹치면 위아래로 벌림)
+    const deco = {{
+        id: 'monDeco',
+        beforeDatasetsDraw(ch, a, o) {{
+            const g = ch.ctx, r = ch.chartArea, y = ch.scales.y;
+            g.save(); g.strokeStyle = '#b8b8b8'; g.lineWidth = 1; g.setLineDash([3, 3]);
+            (o.hl || []).forEach(v => {{ if (v < y.min || v > y.max) return; const p = y.getPixelForValue(v); g.beginPath(); g.moveTo(r.left, p); g.lineTo(r.right, p); g.stroke(); }});
+            g.restore();
+        }},
+        afterDatasetsDraw(ch, a, o) {{
+            const g = ch.ctx, r = ch.chartArea, y = ch.scales.y;
+            const it = ch.data.datasets.map((d, i) => {{ const v = d.data[d.data.length - 1]; return v == null || !ch.isDatasetVisible(i) ? null : {{ y: y.getPixelForValue(v), t: v.toFixed(o.nd), c: d.borderColor }}; }}).filter(Boolean).sort((p, q) => p.y - q.y);
+            for (let k = 1; k < it.length; k++) if (it[k].y < it[k - 1].y + 13) it[k].y = it[k - 1].y + 13;
+            const over = it.length ? it[it.length - 1].y - (r.bottom - 2) : 0;
+            if (over > 0) it.forEach(z => z.y -= over);
+            g.save(); g.font = 'bold 11.5px "Segoe UI", sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+            it.forEach(z => {{ g.fillStyle = z.c; g.fillText(z.t, r.right + 5, z.y); }});
+            g.restore();
+        }}
+    }};
+    function draw(id, series, nd, hl) {{
+        const cv = document.getElementById(id);
+        if (!cv) return;
+        if (!M || !M.dates || !M.dates.length) {{ cv.parentNode.innerHTML = '<div class="vxt-empty">VIX 모니터 데이터 없음</div>'; return; }}
+        new Chart(cv.getContext('2d'), {{
+            type: 'line',
+            data: {{ labels: M.dates, datasets: series.map(([k, label, color, w]) => ({{ label: label, data: M[k], borderColor: color, backgroundColor: color, borderWidth: w, pointRadius: 0, fill: false, spanGaps: false }})) }},
+            options: {{
+                responsive: true, maintainAspectRatio: false, animation: false,
+                layout: {{ padding: {{ left: 4, right: 46, top: 2, bottom: 2 }} }},
+                interaction: {{ mode: 'index', intersect: false }},
+                plugins: {{
+                    monDeco: {{ nd: nd, hl: hl }},
+                    legend: {{ position: 'top', align: 'start', labels: {{ boxWidth: 12, boxHeight: 2, font: {{ size: 11 }} }} }},
+                    tooltip: {{ callbacks: {{ label: c => c.dataset.label + ': ' + (c.parsed.y == null ? '–' : c.parsed.y.toFixed(2)) }} }}
+                }},
+                scales: {{
+                    x: {{ grid: {{ display: false }}, ticks: {{ maxTicksLimit: 7, maxRotation: 0, font: {{ size: 10 }}, callback: function(v) {{ return this.getLabelForValue(v).slice(2, 7); }} }} }},
+                    y: {{ grid: {{ color: '#efefef' }}, ticks: {{ maxTicksLimit: 6, font: {{ size: 10 }} }} }}
+                }}
+            }},
+            plugins: [deco]
+        }});
+    }}
+    draw('monContango', [['M1M2', 'M1→M2 콘탱고', '#257de0', 1.8], ['VX30VIX', 'VX30:VIX 롤수익', '#f47230', 1.8], ['M4M7', 'M4→M7', '#00b894', 1.5]], 1, [0]);
+    draw('monVix', [['VIX', 'VIX', '#4a4a4a', 1.8], ['VIX3M', 'VIX3M', '#257de0', 1.5]], 1, [20, 30]);
+    draw('monQqq', [['QQQ_Close', 'QQQ', '#4a4a4a', 1.8], ['QQQ_MA20', 'MA20', '#257de0', 1.5], ['QQQ_MA60', 'MA60', '#f47230', 1.5], ['QQQ_MA200', 'MA200', '#a77d00', 1.5]], 0, []);
+}})();
+
 // ── TODAY'S TOP3 LEADERSHIP 도넛 2개 ──
 (function() {{
     const LEADERSHIP = {leadership_json_str};
     if (!LEADERSHIP) return;
 
     // 색상: KR(큰 비중)은 차분한 파랑, US는 빨강(작은 비중일 때 강조),
-    //       Commodity는 갈색(원자재), Metals는 금색, Bonds는 다크그레이, Crypto는 보라
+    //       World(해외국가)는 청록, Commodity는 갈색(원자재), Metals는 금색, Bonds는 다크그레이, Crypto는 보라
     const CAT_COLORS = {{
         'KR':        '#4a7ac7',
         'US':        '#e74c3c',
+        'World':     '#16a085',
         'Commodity': '#8e6e3a',
         'Metals':    '#f1c40f',
         'Bonds':     '#34495e',
         'Crypto':    '#9b59b6'
     }};
     const CAT_LABELS_KO = {{
-        'KR':'KR', 'US':'US', 'Commodity':'Comm',
+        'KR':'KR', 'US':'US', 'World':'해외', 'Commodity':'Comm',
         'Metals':'Metals', 'Bonds':'Bonds', 'Crypto':'Crypto'
     }};
-    const CAT_ORDER = ['KR','US','Commodity','Metals','Bonds','Crypto'];
+    const CAT_ORDER = ['KR','US','World','Commodity','Metals','Bonds','Crypto'];
 
     function makeLeadershipDoughnut(canvasId, scores) {{
         const canvas = document.getElementById(canvasId);
@@ -2089,7 +2299,7 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {{
                 responsive: true,
                 maintainAspectRatio: false,
                 cutout: '52%',
-                layout: {{ padding: 8 }},
+                layout: {{ padding: 4 }},
                 plugins: {{
                     legend: {{ display: false }},
                     datalabels: {{
