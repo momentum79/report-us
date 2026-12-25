@@ -556,7 +556,7 @@ function newCandle(el){
     layout:{background:{color:'#fff'},textColor:'#333',fontSize:11},
     grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f3f3f3'}},
     rightPriceScale:{borderColor:'#ddd',scaleMargins:{top:0.08,bottom:0.08}},
-    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,minBarSpacing:2,visible:false},
+    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,rightBarStaysOnScroll:true,minBarSpacing:2,visible:false},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal}});
 }
 function newRsi(el){
@@ -564,7 +564,7 @@ function newRsi(el){
     layout:{background:{color:'#fff'},textColor:'#888',fontSize:10},
     grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f7f7f7'}},
     rightPriceScale:{borderColor:'#ddd',scaleMargins:{top:0.12,bottom:0.12}},
-    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,minBarSpacing:2},
+    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,rightBarStaysOnScroll:true,minBarSpacing:2},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal}});
 }
 function addRsi(rel,rdata,rmdata){
