@@ -401,12 +401,13 @@ function renderCard(card, raw, isKr){
   //   (생성 후 setVisibleLogicalRange/applyOptions 는 barSpacing 을 6 밑으로 못 줄여 ~40바에서 클램프됨)
   const initBS = Math.max(0.4, candleEl.clientWidth/(DEFAULT_BARS+RIGHT_PAD));
 
+  // rightBarStaysOnScroll: 휠 확대/축소를 커서가 아닌 화면 우측 끝 기준으로 (축소 시 오른쪽 빈칸 방지)
   const cChart = LightweightCharts.createChart(candleEl, {
     width:candleEl.clientWidth, height:candleEl.clientHeight,
     layout:{background:{color:'#fff'},textColor:'#333',fontSize:11},
     grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f3f3f3'}},
     rightPriceScale:{borderColor:'#ddd',scaleMargins:{top:0.08,bottom:0.08}},
-    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,barSpacing:initBS,minBarSpacing:0.4,visible:false,
+    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,barSpacing:initBS,rightBarStaysOnScroll:true,minBarSpacing:0.4,visible:false,
                timeVisible:false,secondsVisible:false},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
     localization:{priceFormatter:isKr?krAxisFmt:usAxisFmt},
@@ -461,7 +462,7 @@ function renderCard(card, raw, isKr){
     layout:{background:{color:'#fff'},textColor:'#888',fontSize:10},
     grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f7f7f7'}},
     rightPriceScale:{borderColor:'#ddd',scaleMargins:{top:0.12,bottom:0.12}},
-    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,barSpacing:initBS,minBarSpacing:0.4,
+    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,barSpacing:initBS,rightBarStaysOnScroll:true,minBarSpacing:0.4,
                timeVisible:false,secondsVisible:false},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
     handleScroll:{vertTouchDrag:!IS_TOUCH},

@@ -365,7 +365,7 @@ function buildColumn(col, raw, isKr, defaultBars, withKospi, trackDates){
     layout:{background:{color:'#fff'},textColor:'#333',fontSize:11},
     grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f3f3f3'}},
     rightPriceScale:{borderColor:'#ddd',scaleMargins:{top:0.08,bottom:0.08}},
-    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,minBarSpacing:0.4,visible:false},
+    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,rightBarStaysOnScroll:true,minBarSpacing:0.4,visible:false},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
     // 모바일(터치)에서만 차트 가로 드래그 비활성 → 좌우 스와이프를 '종목이동' 제스처로 사용. PC(마우스)는 영향 없음.
     handleScroll:{horzTouchDrag:!(window.matchMedia('(hover: none)').matches)},
@@ -449,7 +449,7 @@ function buildColumn(col, raw, isKr, defaultBars, withKospi, trackDates){
     layout:{background:{color:'#fff'},textColor:'#888',fontSize:10},
     grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f7f7f7'}},
     rightPriceScale:{borderColor:'#ddd',scaleMargins:{top:0.12,bottom:0.12}},
-    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,minBarSpacing:0.4},
+    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,rightBarStaysOnScroll:true,minBarSpacing:0.4},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
     handleScroll:{horzTouchDrag:!(window.matchMedia('(hover: none)').matches)},
   });
