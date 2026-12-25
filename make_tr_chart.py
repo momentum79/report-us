@@ -52,6 +52,10 @@ TREND_IX = {"코스피": ("KR", "KOSPI", "코스피"), "코스닥150": ("KR", "2
             "나스닥": ("US", "QQQ", "QQQ"), "러셀2000": ("US", "IWM", "IWM"), "업비트": ("UP", "BTCKRW", "비트코인(원)"),
             "바이낸스": ("BN", "BTCUSDT", "비트코인(달러)")}
 TREND_DAYS = 250
+# 상승 종목 비율 = 200일선 위에 있는 종목 % (SP500·코스피). 2026-12-25 후보 14개 백테스트로 고름(LIME+GREEN 합은 하위권).
+# 종목 명단은 고정 파일이다. 지수 편입·편출이 쌓이면 전 종목 CSV 로 다시 만든다.
+RATIO_UNI = DATA_DIR / "ratio_universe.json"
+KR_CACHE = BASE / "stock_kr_ohlcv_v3.parquet"             # 읽기만 한다
 OPEN = {"KR": ("Asia/Seoul", 9, 0), "US": ("America/New_York", 9, 30), "UP": ("UTC", 0, 0), "BN": ("UTC", 0, 0)}
 
 
@@ -120,6 +124,40 @@ def load_trend():
         return {}
 
 
+def ratio_closes(name, syms, first):
+    """종목별 종가 표(행=날짜). 미국은 야후에서 한 번에, 한국은 일봉 캐시에서."""
+    import pandas as pd
+    if name == "코스피":
+        d = pd.read_parquet(KR_CACHE, columns=["date", "ticker", "close"])
+        d = d[d["ticker"].isin(syms) & (d["close"] > 0)]
+        return d.pivot_table(index="date", columns="ticker", values="close")
+    import yfinance as yf
+    return yf.download([s.replace(".", "-") for s in syms], period="30mo" if first else "1y", auto_adjust=True,
+                       progress=False, threads=8)["Close"]
+
+
+def update_ratio(name, t):
+    """t["b"] = {거래일: [200일선 위 %, 위 종목수, 전체]}. 실패하면 지난 값을 그대로 둔다."""
+    try:
+        old, last = t.get("b") or {}, max(t["px"])
+        if name == "SP500" and last in old:                # 장이 끝난 뒤 한 번 받았으면 그날은 다시 안 받는다
+            end = datetime.fromisoformat(last + "T16:20").replace(tzinfo=ZoneInfo("America/New_York")).timestamp()
+            if t.get("bat", 0) >= end or time.time() < end:
+                return
+        c = ratio_closes(name, json.loads(RATIO_UNI.read_text(encoding="utf-8"))[name], len(old) < 60)
+        c.index = [str(x)[:10] for x in c.index]
+        fresh = c.notna().sum(axis=1)
+        c = c.ffill(limit=10)
+        ma = c.rolling(200).mean()
+        n, up = ma.notna().sum(axis=1), (c > ma).sum(axis=1)
+        new = {d: [round(up[d] / n[d] * 100, 1), int(up[d]), int(n[d])] for d in c.index
+               if d in t["px"] and n[d] >= 250 and fresh[d] >= n[d] * 0.6}
+        if new:
+            t["b"], t["bat"] = {**old, **new}, int(time.time())
+    except Exception as e:                                 # 비율을 못 구해도 표·차트는 나와야 한다
+        print(f"[주의] {name} 상승 종목 비율 계산 실패 - 지난 값 유지: {type(e).__name__} {e}")
+
+
 def save_trend(scans, per_src, data):
     """이번 스캔 개수를 그 거래일 칸에 적는다. 지수를 못 받은 시장(회사망 바이낸스 등)은 지난 지수를 그대로 쓴다."""
     tr = load_trend()
@@ -132,6 +170,9 @@ def save_trend(scans, per_src, data):
         if day:
             t["n"][day] = trend_counts(list(per_src[c["name"]].values()))
         t["n"] = {d: t["n"][d] for d in sorted(t["n"])[-TREND_DAYS:]}
+        if c["name"] in ("SP500", "코스피") and t["px"]:
+            update_ratio(c["name"], t)
+            t["b"] = {d: v for d, v in sorted((t.get("b") or {}).items()) if d in t["px"]}
     text = "window.TRT=" + json.dumps(tr, ensure_ascii=False, separators=(",", ":")) + ";\n"
     write_if_changed(TREND, text)
     return hashlib.md5(text.encode("utf-8")).hexdigest()[:10]
@@ -340,6 +381,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 .pop .chips button{font-size:13px;padding:5px 12px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;cursor:pointer}
 .pop .chips button.on{background:#dbeafe;border-color:#60a5fa;color:#1d4ed8;font-weight:700}
 .pop svg{display:block;margin-top:6px;touch-action:pan-y}.pop text{font-size:13px;fill:#334155}.pop .m{fill:#94a3b8;font-size:11px}.pop .b{font-weight:700}
+.pop .rt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:10px;font-size:14px;color:#475569}.pop .rt b{font-size:34px;line-height:1.1;color:#0f172a}.pop .rt strong{font-size:18px}
 .pop .note{font-size:12px;color:#64748b;margin-top:4px}
 .sec{grid-column:1/-1;position:sticky;top:var(--bar,46px);z-index:15;background:#1e3a5f;color:#fff;font-weight:700;font-size:15px;border-radius:6px;padding:8px 12px;margin-top:10px}
 .sec span{font-weight:400;font-size:13px;opacity:.85}
@@ -425,9 +467,9 @@ function options(mk,sg){
 let popM='SP500',popBack=null;
 function trend(){
   const t=(window.TRT||{})[popM],P=$('pop');if(!t)return;
-  const W=P.clientWidth-28,small=W<600,L=small?74:100,R=small?64:100,days=Object.keys(t.px).slice(small?-45:-60),n=days.length;
-  const names=['매수신호','종목수',...M.sigs],TOP=16,room=innerHeight-P.getBoundingClientRect().top-scrollY-134,
-    LH=small?24:Math.max(24,Math.min(40,Math.floor(room*.8/names.length))),PH=small?110:Math.max(110,Math.min(240,room-LH*names.length-20)),Y0=TOP+PH+20,H=Y0+names.length*LH+18;
+  const W=P.clientWidth-28,small=W<600,L=small?74:100,R=small?64:100,all=Object.keys(t.px),days=all.slice(small?-45:-60),n=days.length;
+  const names=['매수신호','종목수',...M.sigs],TOP=16,B=t.b&&days.some(d=>t.b[d])?t.b:null,BH=B?(small?90:120):0,room=innerHeight-P.getBoundingClientRect().top-scrollY-134-(B?BH+78:0),
+    LH=small?24:Math.max(24,Math.min(40,Math.floor(room*.8/names.length))),PH=small?110:Math.max(110,Math.min(240,room-LH*names.length-20)),BY=TOP+PH+34+BH,Y0=B?BY+14:TOP+PH+20,H=Y0+names.length*LH+18;
   const step=(W-L-R)/n,X=i=>L+step*(i+.5),px=days.map(d=>t.px[d]),lo=Math.min(...px),hi=Math.max(...px),Y=v=>TOP+PH-(v-lo)/((hi-lo)||1)*PH;
   const fmt=v=>v>=1000?Math.round(v).toLocaleString():v.toFixed(1),bw=Math.max(2,Math.min(14,step-2)),md=d=>d.slice(5);
   const last=days.reduce((a,d,i)=>t.n[d]?i:a,-1);
@@ -435,6 +477,10 @@ function trend(){
   [hi,lo].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8f0"/><text class="m" x="${W}" y="${Y(v)+4}" text-anchor="end">${v===hi?'최고':'최저'} ${fmt(v)}</text>`);
   s+=`<polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" points="${px.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`;
   days.forEach((d,i)=>{if(t.n[d])s+=`<circle cx="${X(i)}" cy="${Y(px[i])}" r="2.6" fill="#2563eb"/>`;});
+  const RC=v=>v>=50?'#0aac23':v>=30?'#f2a600':'#dc3c3d',BM=B?Math.max(60,Math.ceil(Math.max(...days.map(d=>B[d]?B[d][0]:0))/10)*10):100,Z=v=>BY-v/BM*BH;   // 50% 이상 상승 우세 / 30% 미만 하락 우세
+  if(B){s+=`<text class="b" x="0" y="${BY-BH+12}">상승 종목</text><text class="b" x="0" y="${BY-BH+29}">비율</text>`;
+    [0,30,50].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Z(v)}" y2="${Z(v)}" stroke="${v?'#94a3b8':'#e2e8f0'}"${v?' stroke-dasharray="6 4"':''}/><text class="m" x="${W}" y="${Z(v)+4}" text-anchor="end">${v}%</text>`);
+    days.forEach((d,i)=>{const b=B[d];if(b)s+=`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${Z(b[0]).toFixed(1)}" width="${bw.toFixed(1)}" height="${(BY-Z(b[0])).toFixed(1)}" fill="${RC(b[0])}"/>`;});}
   names.forEach((nm,k)=>{const y=Y0+(k+1)*LH-3,v=days.map(d=>t.n[d]?t.n[d][k]:undefined),mx=Math.max(0,...v.filter(x=>x!=null));
     s+=`<text x="0" y="${y-5}"${k<2?' class="b"':''}>${nm}</text><line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e2e8f0"/>`;
     v.forEach((x,i)=>{if(x==null)return;const h=x?Math.max(2.5,x/mx*(LH-6)):1;   // 0 은 바닥에 얇은 선, 기록 없는 날은 빈칸
@@ -442,10 +488,12 @@ function trend(){
     s+=`<text class="b" id="pv${k}" x="${W-R+(small?40:38)}" y="${y-5}" text-anchor="end"></text>`+(small?'':`<text class="m" x="${W}" y="${y-5}" text-anchor="end">최고 ${mx}</text>`);});
   for(let i=n-1,p=1e9;i>=0;i--)if(p-X(i)>=62){p=X(i);s+=`<text class="m" x="${X(i)}" y="${H-3}" text-anchor="middle">${md(days[i])}</text>`;}
   s+=`<line id="pc" y1="${TOP}" y2="${H-16}" stroke="#0f172a" stroke-dasharray="3 3" opacity=".55"/>`;
-  P.innerHTML='<div class="chips">'+M.scans.filter(c=>(window.TRT||{})[c.name]).map(c=>`<button data-m="${c.name}"${c.name===popM?' class="on"':''}>${c.name}</button>`).join('')+'</div>'+
-    `<svg width="${W}" height="${H}"><g>${s}</g><text class="b" id="pd" x="${W-R}" y="11" text-anchor="end"></text></svg><div class="note">오른쪽 굵은 숫자 = 점선 날짜의 종목수. 막대 높이는 신호마다 자기 최고치 기준. 빈칸 = 스캔 기록 없음.</div>`;
+  P.innerHTML='<div class="chips">'+M.scans.filter(c=>(window.TRT||{})[c.name]).map(c=>`<button data-m="${c.name}"${c.name===popM?' class="on"':''}>${c.name}</button>`).join('')+'</div>'+(B?'<div class="rt" id="rt"></div>':'')+
+    `<svg width="${W}" height="${H}"><g>${s}</g><text class="b" id="pd" x="${W-R}" y="11" text-anchor="end"></text></svg><div class="note">오른쪽 굵은 숫자 = 점선 날짜의 종목수. 막대 높이는 신호마다 자기 최고치 기준. 빈칸 = 스캔 기록 없음.${B?'<br>상승 종목 비율 = 200일 평균선 위에 있는 종목의 비율(스캔과 상관없이 일봉으로 계산). 지금 시장 상태를 보는 숫자이며 앞으로의 예측은 아닙니다.':''}</div>`;
   const at=i=>{const d=days[i],c=t.n[d];$('pd').textContent=`${md(d)}  ${fmt(px[i])}`+(c?'':'  (스캔 기록 없음)');
-    $('pc').setAttribute('x1',X(i));$('pc').setAttribute('x2',X(i));names.forEach((_,k)=>$('pv'+k).textContent=c&&c[k]!=null?c[k]:'-');};
+    $('pc').setAttribute('x1',X(i));$('pc').setAttribute('x2',X(i));names.forEach((_,k)=>$('pv'+k).textContent=c&&c[k]!=null?c[k]:'-');
+    if(!B)return;const b=B[d],o=b&&B[all[all.indexOf(d)-5]],g=o?b[0]-o[0]:0;
+    $('rt').innerHTML=b?`<b>${Math.round(b[0])}%</b><strong style="color:${b[0]>=50?'#15803d':b[0]>=30?'#a16207':'#b91c1c'}">${b[0]>=50?'상승 우세':b[0]>=30?'중간':'하락 우세'}${!o?'':g>=3?' · 좋아지는 중 ↗':g<=-3?' · 나빠지는 중 ↘':' · 비슷 →'}</strong><span>${md(d)} ${popM} ${b[2]}종목 중 ${b[1]}개가 200일선 위${o?` (5거래일 전 ${Math.round(o[0])}%)`:''}</span>`:`<b>-</b><span>${md(d)} 아직 계산 전</span>`;};
   at(last<0?n-1:last);
   P.querySelector('svg').onpointermove=P.querySelector('svg').onpointerdown=e=>{const x=e.clientX-P.querySelector('svg').getBoundingClientRect().left;
     if(x>=L&&x<=W-R)at(Math.max(0,Math.min(n-1,Math.floor((x-L)/step))));};
