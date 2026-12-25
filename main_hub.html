@@ -154,7 +154,7 @@ body {
   flex-direction: column;
   min-width: 260px;
 }
-.vixetf-table { min-width: 260px; height: 132px; }
+.vixetf-table { min-width: 260px; }
 .vixetf-table td { padding: 4px 10px; font-size: 13px; }
 .vixetf-table td.vx-tk { font-weight: 700; color: #2c3e50; }
 .vixetf-table td.vx-hold { font-weight: 700; white-space: nowrap; }
@@ -190,9 +190,10 @@ body {
 .vxt-m { font-size: 11px; font-weight: 700; fill: #2c3e50; text-anchor: middle; }
 .vxt-d { font-size: 9.5px; fill: #111; text-anchor: middle; }
 .vxt-d-due { fill: #dc2626; font-weight: 700; }   /* M1 만기 VXT_DUE_DAYS 이하 → 전부 빨강 */
-.vts-val { color: #111; margin-left: 10px; }
+.vts-val { color: #111; }
+.vts-chip { display: inline-block; padding: 0 7px; border-radius: 5px; font-size: 1.15em; border: 1px solid; margin: -4px 6px -4px 2px; }
 /* 선물·현물 기간구조 그래프 2개는 항상 나란히 (줄바꿈되면 같이 내려감), 모바일은 세로로 */
-.vixterm-group { flex: 1 1 560px; min-width: 540px; max-width: 774px; display: flex; flex-direction: row; gap: 14px; }
+.vixterm-group { flex: 0 1 774px; min-width: 540px; max-width: 774px; display: flex; flex-direction: row; gap: 14px; }
 .vixterm-group .vixterm-panel { flex: 1 1 0; width: auto; min-width: 0; max-width: 380px; }
 .vxt-line { fill: none; stroke: #29b6f6; stroke-width: 2.2; stroke-linejoin: round; }
 .vxt-dot { fill: #29b6f6; stroke: #fff; stroke-width: 1.2; }
@@ -200,13 +201,70 @@ body {
 .vxt-empty { font-size: 12px; color: #95a5a6; padding: 20px; }
 .vx-stale { color: #e67e22; font-weight: 700; }
 
-/* ── 상단 2열 (Market Trend + TODAY'S REGIME) ── */
+/* ── VTS 점수 해석 + 콘탱고 (2행 오른쪽) ── */
+.vts-panel, .contango-panel { display: flex; flex-direction: column; min-width: 0; }
+.vts-panel { flex: 0 0 auto; }   /* 글자 폭만큼 */
+.contango-panel { flex: 0 1 680px; min-width: 380px; }   /* 모니터 화면(약 614px)보다 약간 크게, 더 늘어나지 않음 */
+.vts-box { display: flex; gap: 10px; padding: 8px 10px; }
+.vts-box table { border-collapse: collapse; height: 100%; }
+.vts-bands { flex: 0 0 auto; font-size: 13px; }
+.vts-days { flex: 0 0 130px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.vts-box td { border-bottom: 2px solid #fff; padding: 2px 8px; white-space: nowrap; color: #191919; }
+.vts-box th { font-size: 11px; color: #7f8c8d; text-align: left; padding: 0 8px 2px; }
+.vts-box .n { text-align: right; }
+.vts-box tr.cur td { font-weight: 700; }
+.vts-bands tr.cur { outline: 2px solid #191919; outline-offset: -2px; }
+.mon-canvas { position: relative; min-height: 215px; }
+.mon-canvas canvas { position: absolute; inset: 0; }
+
+/* ── 3행: VIX 장기 추세 · QQQ 이동평균 · 시장 온도 ── */
+.mon-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.mon-card {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+.mon-card-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; color: #2c3e50; margin-bottom: 6px; }
+.mon-card-title .meta { margin: 0; font-weight: 400; }
+.mon-card .mon-canvas { flex: 1 1 auto; min-height: 280px; }
+
+/* ── 상단 1·2행 (1행 = 트렌드·레짐·Top3·AI / 2행 = VIX) ── */
 .top-summary-row {
   display: flex;
   flex-direction: row;
   gap: 14px;
   align-items: stretch;
   flex-wrap: wrap;
+}
+.top-summary-row.row-1 { align-items: flex-start; }   /* 카드 높이 = 내용만큼 (빈 공간 없음) */
+.row-1 .ai-core-card { margin: 0; }
+.row-1 .ai-core-card { row-gap: 5px; box-sizing: border-box; }
+.row-1 .ai-core-state { margin-bottom: 0; }
+.row-1 .ai-core-state-row { margin-bottom: 3px; }
+.row-1 .ai-core-rdg { margin: 0 0 2px 0; gap: 4px 6px; }
+.row-1 .ai-core-breadth { margin: 0; }
+/* 중복영향 · 핵심기여 · 유효 basket: 카드 맨 아래 가로 한 줄 (너무 길면 핵심기여만 …) */
+.row-1 .ai-core-extra { flex: 1 0 100%; width: 0; min-width: 100%; margin-right: -14px; display: flex; align-items: center; gap: 3px 14px; }
+.row-1 .ai-core-extra > div { margin: 0; white-space: nowrap; flex: 0 0 auto; }
+.row-1 .ai-core-extra > .ai-core-dup-contrib { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 767px) { .row-1 .ai-core-extra { flex-wrap: wrap; } }
+.row-1 .ai-core-help { width: 0; min-width: 100%; }   /* 설명 문구가 카드 폭을 늘리지 않게 줄바꿈 */
+/* 넓은 화면(집 2560px): 날마다 글자 길이가 달라져도 한 줄 유지. 넘치면 레짐 카드 코멘트가 줄바꿈되며 줄어든다 */
+@media (min-width: 2200px) {
+  .top-summary-row { flex-wrap: nowrap; }
+  .top-summary-row.row-1 { align-items: stretch; }   /* 한 줄일 때 박스 아랫선을 맞춤 (차이 몇 px) */
+  .row-1 .leadership-card { align-self: stretch; }
+  .row-1 .ai-core-section { display: flex; }
+  .row-1 .ai-core-card { align-self: stretch; align-content: flex-start; }
+  .row-1 .regime-summary-card { flex-shrink: 1; min-width: 0; }
+  .row-1 .regime-card-grid { flex: 1 1 auto; }   /* 남는 높이는 지표 칸이 나눠 가짐 (아래 빈칸 방지) */
+  .row-1 .regime-metric-card { justify-content: center; }
+  .row-1 .leadership-card, .row-1 .ai-core-section { flex-shrink: 0; }
 }
 .top-summary-row .left-panel {
   flex: 0 0 auto;
@@ -331,9 +389,16 @@ body {
 }
 
 @media (max-width: 900px) {
-  .top-summary-row { flex-direction: column; }
-  .vixterm-group { flex-direction: column; min-width: 0; max-width: 100%; }
-  .vixterm-group .vixterm-panel { max-width: 100%; }
+  /* 좁은 화면은 일반 블록으로 쌓음: 세로 flex 는 SVG 그래프 높이를 작게 잡아 아래 표와 겹침 */
+  .top-summary-row { display: block; }
+  .top-summary-row > * { min-width: 0 !important; max-width: 100%; }
+  .top-summary-row > * + * { margin-top: 14px !important; }
+  .top-summary-row .leadership-card { width: auto; }
+  .mon-card { flex: 1 1 100%; }
+  .vixterm-group { min-width: 0; }
+  .vixterm-group, .vixterm-group .vixterm-panel { display: block; max-width: 100%; }
+  .vixterm-group .vixterm-panel + .vixterm-panel { margin-top: 14px; }
+  .vxt-svg { height: auto; }
   .regime-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .regime-state-card { grid-column: span 2; }
 }
@@ -345,10 +410,10 @@ body {
 @media screen and (max-width: 950px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
   .top-nav-container, .top-nav { display: none !important; }
 }
-/* 모바일: Market Regime History 를 화면폭에 꽉 채움 (PC 60% 유지) */
+/* 모바일: Market Regime History */
 @media (max-width: 767px) {
-  .regime-hist-box { max-width: 100% !important; padding: 8px !important; }
-  .regime-hist-canvas { height: 300px !important; }
+  .regime-hist-box { padding: 8px !important; }
+  .regime-hist-box .regime-hist-canvas { height: 300px !important; min-height: 0; flex: none; }
 }
 
 /* ── Top3 Leadership 카드 (컴팩트) ── */
@@ -364,20 +429,6 @@ body {
   align-self: flex-start;
   width: fit-content;
   min-width: 320px;
-}
-.leadership-kpi-row {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  flex-wrap: wrap;
-}
-/* 리더십 카드 + AI Core를 세로로 쌓아 우측 누적표 옆 좌측 하단 공백을 채움 */
-.leadership-left-col {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-self: flex-start;
-  min-width: 0;
 }
 .auto-kpi-card {
   background: #fff;
@@ -477,7 +528,7 @@ body {
 }
 .leadership-body {
   display: flex;
-  gap: 18px;
+  gap: 12px;
   align-items: flex-start;
   flex-wrap: wrap;
   justify-content: flex-start;
@@ -485,7 +536,7 @@ body {
 .lc-flow-section {
   flex: 0 1 auto;
   max-width: 360px;
-  min-width: 240px;
+  min-width: 0;   /* 폭 = Money Flow 표 폭 */
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -501,16 +552,16 @@ body {
   font-size: 12px;
 }
 .money-flow-table td {
-  padding: 2.5px 10px 2.5px 4px;
+  padding: 2.5px 6px 2.5px 2px;
   border-bottom: 1px solid #f6f1ea;
   line-height: 1.3;
 }
-.money-flow-table td:last-child { padding-right: 4px; }
+.money-flow-table td:last-child { padding-right: 2px; }
 .money-flow-table tr:last-child td { border-bottom: none; }
 .money-flow-table td.lc-cat   { text-align: left; color: #2c3e50; white-space: nowrap; }
 .money-flow-table td.lc-delta { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .money-flow-table td.lc-detail{ text-align: right; color: #95a5a6; font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.money-flow-table td.lc-arrow { text-align: center; width: 18px; }
+.money-flow-table td.lc-arrow { text-align: center; width: 14px; }
 .money-flow-table tr.flow-strong td { background: #fff3f0; }
 .money-flow-table tr.flow-strong td.lc-cat   { color: #c0392b; font-weight: 700; }
 .money-flow-table tr.flow-strong td.lc-delta { color: #c0392b; }
@@ -518,6 +569,9 @@ body {
 .money-flow-table tr.flow-weak td.lc-delta { color: #2c3e50; }
 .money-flow-table tr.flow-noise td { color: #b5b5b5; font-size: 10.5px; }
 .leadership-insight {
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;   /* 문구가 길면 칸을 넓히지 않고 줄바꿈 */
   background: #fff8ee;
   border: 1px solid #f5d9a8;
   border-radius: 5px;
@@ -533,13 +587,13 @@ body {
 .lc-insight-text { color: #5a4630; }
 .doughnut-row {
   display: flex;
-  gap: 10px;
+  gap: 4px;
   flex: 0 1 auto;
   justify-content: flex-start;
 }
 .doughnut-wrap {
-  flex: 0 0 180px;
-  max-width: 200px;
+  flex: 0 0 auto;
+  width: 144px;
   position: relative;
 }
 .doughnut-label {
@@ -551,7 +605,7 @@ body {
 }
 .doughnut-canvas-wrap {
   position: relative;
-  height: 150px;
+  height: 142px;
 }
 .doughnut-center {
   position: absolute;
@@ -587,6 +641,7 @@ body {
   .leadership-body { flex-direction: column; }
   .lc-flow-section { max-width: 100%; }
   .doughnut-row { width: 100%; justify-content: space-around; }
+  .doughnut-wrap { flex: 1 1 0; min-width: 0; }
   /* T1~T6 6열이 붙어 폭이 늘어난 실행이력 표: 카드 안에서만 가로 스크롤 */
   .auto-kpi-card { width: 100%; overflow-x: auto; }
   .auto-kpi-table th.kpi-tk,
@@ -604,27 +659,31 @@ body {
   min-width: 320px;
   align-self: flex-start;
 }
-.market-temp-col > div { box-sizing: border-box; }
+.market-temp-col > div { box-sizing: border-box; margin-bottom: 0 !important; }
 
-/* ── Market Regime Map + 20거래일 실행이력 2단 ── */
+/* ── Market Regime Map + 히스토리 2단, 아래 20거래일 실행이력 ── */
 .regime-row {
   display: flex;
   gap: 12px;
-  align-items: flex-start;
+  align-items: stretch;
   flex-wrap: nowrap;
-  width: fit-content;
-  max-width: 100%;
-  overflow-x: auto;
 }
-.regime-chart-col { flex: 0 0 auto; min-width: 0; }
+.regime-chart-col { flex: 0 1 900px; min-width: 0; }
 .regime-map-img { display: block; }
-.regime-side-col  { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-x: auto; }
-.regime-side-col .auto-kpi-card { margin: 0; }
+.regime-side-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.regime-hist-box { flex: 1 1 auto; display: flex; flex-direction: column; }   /* 지도 그림과 같은 높이 */
+.regime-hist-box .regime-hist-canvas { flex: 1 1 auto; min-height: 420px; }
+.regime-kpi-row { margin-top: 14px; max-width: 100%; overflow-x: auto; }
+.regime-kpi-row .auto-kpi-card { margin: 0; }
+@media (max-width: 1500px) {   /* 나란히 놓기엔 좁으면 위아래로 */
+  .regime-row { flex-wrap: wrap; }
+  .regime-chart-col { flex: 0 0 auto; max-width: 100%; }
+  .regime-side-col { flex: 1 1 100%; }
+}
 
 @media (max-width: 767px) {
   .market-temp-col { flex: 1 1 100%; min-width: 0; }
-  .regime-row { flex-wrap: wrap; width: 100%; overflow-x: visible; }
-  .regime-chart-col, .regime-side-col { flex: 1 1 100%; }
+  .regime-chart-col { flex: 1 1 100%; }
 }
 .ai-core-card { display:flex; gap:14px; background:linear-gradient(135deg,#fffbea,#fff5e1); border:1px solid #f0b400; padding:12px 14px; border-radius:10px; margin:6px 0 10px 0; box-shadow:0 2px 6px rgba(0,0,0,0.08); flex-wrap:wrap; width:fit-content; max-width:900px; align-self:flex-start; }
 .ai-core-left { flex:0 0 180px; min-width:170px; }
@@ -663,7 +722,7 @@ body {
 <body>
 
 <nav class="top-nav">
-  <style>@media (max-width:767px){.top-nav{width:100%;flex-wrap:nowrap}.top-nav .nav-item{flex:1 1 auto;padding:8px 0;text-align:center;white-space:nowrap;font-size:12px}}</style>
+<style>@media (max-width:767px){.top-nav{width:100%;flex-wrap:nowrap}.top-nav .nav-item{flex:1 1 auto;padding:8px 0;text-align:center;white-space:nowrap;font-size:12px}}</style>
 <a href="main_hub.html" class="nav-item active">상황판</a>
 <a href="order.html" class="nav-item">주문</a>
 <a href="summary.html" class="nav-item">요약</a>
@@ -675,8 +734,8 @@ body {
 
 <div class="main-layout">
 
-  <!-- 상단 2열: 왼쪽 Market Trend + 오른쪽 TODAY'S REGIME 카드 -->
-  <div class="top-summary-row">
+  <!-- 1행: Market Trend · TODAY'S REGIME · TODAY'S TOP3 LEADERSHIP · AI Core Regime -->
+  <div class="top-summary-row row-1">
     <div class="left-panel">
       <div class="meta" style="margin-bottom: 5px;">Updated: 2026-12-25 07:03:03</div>
       <div class="section-title">Market Trend</div>
@@ -734,51 +793,14 @@ body {
     
     </div>
 
-    <!-- VIX 선물 기간구조 그래프 → VIX 4종 표 (vix_etf_alert.py → vix_etf_state.json) -->
-    
-    <div class="vixterm-group">
-    <div class="vixterm-panel">
-      <div class="meta" style="margin-bottom: 5px;">12/23 Last · VIX 15.68</div>
-      <div class="section-title"><span style="color:#16a34a;">VIX VCO : +24.8</span><span class="vts-val" title="VIX Barometer 2022 Original EMA5 · 2026-12-23">VTS : 49.3</span></div>
-      <div class="vxt-box"><svg class="vxt-svg" viewBox="0 0 300 165" preserveAspectRatio="xMidYMid meet" role="img" aria-label="VIX 선물 기간구조"><line x1="30" x2="292" y1="131.0" y2="131.0" class="vxt-grid"/><text x="25" y="134.5" class="vxt-ytick">18</text><line x1="30" x2="292" y1="109.2" y2="109.2" class="vxt-grid"/><text x="25" y="112.7" class="vxt-ytick">19</text><line x1="30" x2="292" y1="87.4" y2="87.4" class="vxt-grid"/><text x="25" y="90.9" class="vxt-ytick">20</text><line x1="30" x2="292" y1="65.6" y2="65.6" class="vxt-grid"/><text x="25" y="69.1" class="vxt-ytick">21</text><line x1="30" x2="292" y1="43.8" y2="43.8" class="vxt-grid"/><text x="25" y="47.3" class="vxt-ytick">22</text><line x1="30" x2="292" y1="22.0" y2="22.0" class="vxt-grid"/><text x="25" y="25.5" class="vxt-ytick">23</text><line x1="51.8" x2="51.8" y1="22" y2="131" class="vxt-vline"/><text x="51.8" y="146" class="vxt-m">M1</text><text x="51.8" y="159" class="vxt-d">26일</text><line x1="95.5" x2="95.5" y1="22" y2="131" class="vxt-vline"/><text x="95.5" y="146" class="vxt-m">M2</text><text x="95.5" y="159" class="vxt-d">54일</text><line x1="139.2" x2="139.2" y1="22" y2="131" class="vxt-vline"/><text x="139.2" y="146" class="vxt-m">M3</text><text x="139.2" y="159" class="vxt-d">82일</text><line x1="182.8" x2="182.8" y1="22" y2="131" class="vxt-vline"/><text x="182.8" y="146" class="vxt-m">M4</text><text x="182.8" y="159" class="vxt-d">117일</text><line x1="226.5" x2="226.5" y1="22" y2="131" class="vxt-vline"/><text x="226.5" y="146" class="vxt-m">M5</text><text x="226.5" y="159" class="vxt-d">144일</text><line x1="270.2" x2="270.2" y1="22" y2="131" class="vxt-vline"/><text x="270.2" y="146" class="vxt-m">M6</text><text x="270.2" y="159" class="vxt-d">173일</text><polyline points="51.8,112.5 95.5,90.2 139.2,79.8 182.8,65.4 226.5,59.5 270.2,54.5" class="vxt-line"/><circle cx="51.8" cy="112.5" r="4" class="vxt-dot"/><text x="51.8" y="104.5" class="vxt-val">18.85</text><circle cx="95.5" cy="90.2" r="4" class="vxt-dot"/><text x="95.5" y="82.2" class="vxt-val">19.87</text><circle cx="139.2" cy="79.8" r="4" class="vxt-dot"/><text x="139.2" y="71.8" class="vxt-val">20.35</text><circle cx="182.8" cy="65.4" r="4" class="vxt-dot"/><text x="182.8" y="57.4" class="vxt-val">21.01</text><circle cx="226.5" cy="59.5" r="4" class="vxt-dot"/><text x="226.5" y="51.5" class="vxt-val">21.28</text><circle cx="270.2" cy="54.5" r="4" class="vxt-dot"/><text x="270.2" y="46.5" class="vxt-val">21.51</text></svg></div>
-    </div>
-    <div class="vixterm-panel">
-      <div class="meta" style="margin-bottom: 5px;">12/23 Last · VIX/VIX3M 0.82</div>
-      <div class="section-title">VIX 현물 기간구조</div>
-      <div class="vxt-box"><svg class="vxt-svg" viewBox="0 0 300 165" preserveAspectRatio="xMidYMid meet" role="img" aria-label="VIX 현물 기간구조"><line x1="30" x2="292" y1="131.0" y2="131.0" class="vxt-grid"/><text x="25" y="134.5" class="vxt-ytick">10</text><line x1="30" x2="292" y1="103.8" y2="103.8" class="vxt-grid"/><text x="25" y="107.2" class="vxt-ytick">15</text><line x1="30" x2="292" y1="76.5" y2="76.5" class="vxt-grid"/><text x="25" y="80.0" class="vxt-ytick">20</text><line x1="30" x2="292" y1="49.2" y2="49.2" class="vxt-grid"/><text x="25" y="52.8" class="vxt-ytick">25</text><line x1="30" x2="292" y1="22.0" y2="22.0" class="vxt-grid"/><text x="25" y="25.5" class="vxt-ytick">30</text><line x1="56.2" x2="56.2" y1="22" y2="131" class="vxt-vline"/><text x="56.2" y="146" class="vxt-m">9D</text><text x="56.2" y="159" class="vxt-d">9일</text><line x1="108.6" x2="108.6" y1="22" y2="131" class="vxt-vline"/><text x="108.6" y="146" class="vxt-m">VIX</text><text x="108.6" y="159" class="vxt-d">30일</text><line x1="161.0" x2="161.0" y1="22" y2="131" class="vxt-vline"/><text x="161.0" y="146" class="vxt-m">VIX3M</text><text x="161.0" y="159" class="vxt-d">3개월</text><line x1="213.4" x2="213.4" y1="22" y2="131" class="vxt-vline"/><text x="213.4" y="146" class="vxt-m">VIX6M</text><text x="213.4" y="159" class="vxt-d">6개월</text><line x1="265.8" x2="265.8" y1="22" y2="131" class="vxt-vline"/><text x="265.8" y="146" class="vxt-m">VIX1Y</text><text x="265.8" y="159" class="vxt-d">1년</text><polyline points="56.2,116.0 108.6,100.0 161.0,81.1 213.4,68.2 265.8,61.2" class="vxt-line"/><circle cx="56.2" cy="116.0" r="4" class="vxt-dot"/><text x="56.2" y="108.0" class="vxt-val">12.75</text><circle cx="108.6" cy="100.0" r="4" class="vxt-dot"/><text x="108.6" y="92.0" class="vxt-val">15.68</text><circle cx="161.0" cy="81.1" r="4" class="vxt-dot"/><text x="161.0" y="73.1" class="vxt-val">19.16</text><circle cx="213.4" cy="68.2" r="4" class="vxt-dot"/><text x="213.4" y="60.2" class="vxt-val">21.53</text><circle cx="265.8" cy="61.2" r="4" class="vxt-dot"/><text x="265.8" y="53.2" class="vxt-val">22.80</text></svg></div>
-    </div>
-    </div>
-    <div class="vixetf-panel">
-      <div class="meta" style="margin-bottom: 5px;">VIX 15.68 · sco -6.75 · 12/23 종가 <span class="vx-stale">데이터 미확정</span></div>
-      <div class="section-title">VIX 4종 (QLD · VX선물 · ZVOL · SVXY)</div>
-      <table class="trend-table vixetf-table">
-        <thead><tr><th>전략</th><th>보유</th><th>청산 / 다음</th></tr></thead>
-        <tbody><tr class="vx-wait"><td class="vx-tk">QLD</td><td class="vx-hold">현금</td><td class="vx-exit">다음 판정 12/24(목) 종가</td></tr><tr class="vx-hold"><td class="vx-tk">VX선물</td><td class="vx-hold">보유 4/5</td><td class="vx-exit">12/28 08:00 KST 환매 (1월물)</td></tr><tr class="vx-wait"><td class="vx-tk">ZVOL</td><td class="vx-hold">대기</td><td class="vx-exit">VIX 22 돌파 시 매수</td></tr><tr class="vx-wait"><td class="vx-tk">SVXY</td><td class="vx-hold">대기</td><td class="vx-exit">sco 8↓ 신호 시 매수</td></tr></tbody>
-      </table>
-      <script>
-      (function () {
-        function sync() {
-          var a = document.querySelector('.top-summary-row .left-panel .trend-table');
-          var b = document.querySelector('.vixetf-table');
-          if (a && b) { b.style.height = a.getBoundingClientRect().height + 'px'; }
-        }
-        window.addEventListener('load', sync);
-        window.addEventListener('resize', sync);
-      })();
-      </script>
+    <!-- TODAY'S TOP3 LEADERSHIP 카드 (16d window) -->
+    <div class="leadership-card">
+      <div class="leadership-card-title"><span class="leadership-card-title-main">TODAY'S TOP3 LEADERSHIP</span><span class="lc-sub">16d window · 5d ago vs today</span></div><div class="leadership-body"><div class="lc-flow-section"><div class="lc-section-title">💸 Money Flow</div><table class="money-flow-table"><tr class="flow-weak"><td class="lc-cat">✦ 🌍 해외국가</td><td class="lc-delta">-9pt</td><td class="lc-detail">(24 → 15)</td><td class="lc-arrow">▼</td></tr><tr class="flow-noise"><td class="lc-cat">· 💵 Bonds</td><td class="lc-delta">+2pt</td><td class="lc-detail">(3 → 5)</td><td class="lc-arrow">▲</td></tr><tr class="flow-noise"><td class="lc-cat">· 🇺🇸 US Equity</td><td class="lc-delta">+1pt</td><td class="lc-detail">(43 → 44)</td><td class="lc-arrow">▲</td></tr></table><div class="leadership-insight"><span class="lc-insight-tag">📌 Insight</span><span class="lc-insight-text">혼합된 흐름</span></div></div><div class="doughnut-row"><div class="doughnut-wrap" style="opacity:0.85;"><div class="doughnut-label">오늘 (2026-12-24)</div><div class="doughnut-canvas-wrap"><canvas id="leadershipTodayChart"></canvas></div><div class="doughnut-center"><div class="dc-num">64<span>/96</span></div><div class="dc-lbl">Fill 67%</div></div></div><div class="doughnut-wrap" style="opacity:1.0;"><div class="doughnut-label">5일 전 (2026-12-15)</div><div class="doughnut-canvas-wrap"><canvas id="leadershipPrevChart"></canvas></div><div class="doughnut-center"><div class="dc-num">70<span>/96</span></div><div class="dc-lbl">Fill 73%</div></div></div></div></div>
     </div>
 
-  </div>
-
-  <!-- TODAY'S TOP3 LEADERSHIP 카드 (16d window) -->
-  <div class="leadership-kpi-row">
-    <div class="leadership-left-col">
-      <div class="leadership-card">
-        <div class="leadership-card-title"><span class="leadership-card-title-main">TODAY'S TOP3 LEADERSHIP</span><span class="lc-sub">16d window · 5d ago vs today</span></div><div class="leadership-body"><div class="lc-flow-section"><div class="lc-section-title">💸 Money Flow</div><table class="money-flow-table"><tr class="flow-weak"><td class="lc-cat">✦ 🇺🇸 US Equity</td><td class="lc-delta">-8pt</td><td class="lc-detail">(67 → 59)</td><td class="lc-arrow">▼</td></tr><tr class="flow-noise"><td class="lc-cat">· 💵 Bonds</td><td class="lc-delta">+2pt</td><td class="lc-detail">(3 → 5)</td><td class="lc-arrow">▲</td></tr></table><div class="leadership-insight"><span class="lc-insight-tag">📌 Insight</span><span class="lc-insight-text">혼합된 흐름</span></div></div><div class="doughnut-row"><div class="doughnut-wrap" style="opacity:0.85;"><div class="doughnut-label">오늘 (2026-12-24)</div><div class="doughnut-canvas-wrap"><canvas id="leadershipTodayChart"></canvas></div><div class="doughnut-center"><div class="dc-num">64<span>/96</span></div><div class="dc-lbl">Fill 67%</div></div></div><div class="doughnut-wrap" style="opacity:1.0;"><div class="doughnut-label">5일 전 (2026-12-15)</div><div class="doughnut-canvas-wrap"><canvas id="leadershipPrevChart"></canvas></div><div class="doughnut-center"><div class="dc-num">70<span>/96</span></div><div class="dc-lbl">Fill 73%</div></div></div></div></div>
-      </div>
-      <!-- AI Core Regime (미국요약/AI 관찰판에서 이동) — 좌측 하단 공백 채움 -->
-      <div class="ai-core-section">
-        <div class="ai-core-card">
+    <!-- AI Core Regime (미국요약/AI 관찰판에서 이동) -->
+    <div class="ai-core-section">
+      <div class="ai-core-card">
   <div class="ai-core-left">
     <div class="ai-core-label">🤖 AI Core Regime</div>
     <div class="ai-core-score" style="color:#2ecc71;">11.59</div>
@@ -797,15 +819,6 @@ body {
       <span class="ai-b-weak">약 17</span>
       <span class="ai-b-neg">음 6</span>
     </div>
-    <div class="ai-core-dup" title="Top10 basket의 top members 펼쳐서 ticker 등장횟수 분석">
-      <span style="color:#555;">중복영향</span>
-      <span class="ai-dup-pill" style="background:#d97706;">보통 22.4%</span>
-      <span class="ai-core-dup-meta">고유 38</span>
-    </div>
-    <div class="ai-core-dup-contrib" title="가장 많이 등장한 ticker (Top10 basket 기준)">
-      핵심기여: <b>018260×2 / 064400×2 / AMZN×2</b>
-    </div>
-    <div class="ai-core-meta">유효 basket 34 / 34</div>
   </div>
   <div class="ai-core-right">
     <div class="ai-top-title">🏆 Top AI Baskets</div>
@@ -816,10 +829,67 @@ body {
       <b>Gap</b> 소수 핵심 종목 의존도
     </div>
   </div>
-</div>
-      </div>
+  <div class="ai-core-extra">
+    <div class="ai-core-dup" title="Top10 basket의 top members 펼쳐서 ticker 등장횟수 분석">
+      <span style="color:#555;">중복영향</span>
+      <span class="ai-dup-pill" style="background:#d97706;">보통 22.4%</span>
+      <span class="ai-core-dup-meta">고유 38</span>
     </div>
-    <!-- 시장 온도 (KR150에서 이동) — 게이지/EMA 그래프 + 최근 30일 막대바(최신순) -->
+    <div class="ai-core-dup-contrib" title="가장 많이 등장한 ticker (Top10 basket 기준)">
+      핵심기여: <b>018260×2 / 064400×2 / AMZN×2</b>
+    </div>
+    <div class="ai-core-meta">유효 basket 34 / 34</div>
+  </div>
+</div>
+    </div>
+  </div>
+
+  <!-- 2행: VIX 선물·현물 기간구조 · VTS 점수 해석 · VIX 4종 표 · 콘탱고 추세 -->
+  <div class="top-summary-row row-2">
+    
+    <div class="vixterm-group">
+    <div class="vixterm-panel">
+      <div class="meta" style="margin-bottom: 5px;">12/23 Last · VIX 15.68</div>
+      <div class="section-title"><span style="color:#16a34a;">VIX VCO : +24.8</span></div>
+      <div class="vxt-box"><svg class="vxt-svg" viewBox="0 0 300 165" preserveAspectRatio="xMidYMid meet" role="img" aria-label="VIX 선물 기간구조"><line x1="30" x2="292" y1="131.0" y2="131.0" class="vxt-grid"/><text x="25" y="134.5" class="vxt-ytick">18</text><line x1="30" x2="292" y1="109.2" y2="109.2" class="vxt-grid"/><text x="25" y="112.7" class="vxt-ytick">19</text><line x1="30" x2="292" y1="87.4" y2="87.4" class="vxt-grid"/><text x="25" y="90.9" class="vxt-ytick">20</text><line x1="30" x2="292" y1="65.6" y2="65.6" class="vxt-grid"/><text x="25" y="69.1" class="vxt-ytick">21</text><line x1="30" x2="292" y1="43.8" y2="43.8" class="vxt-grid"/><text x="25" y="47.3" class="vxt-ytick">22</text><line x1="30" x2="292" y1="22.0" y2="22.0" class="vxt-grid"/><text x="25" y="25.5" class="vxt-ytick">23</text><line x1="51.8" x2="51.8" y1="22" y2="131" class="vxt-vline"/><text x="51.8" y="146" class="vxt-m">M1</text><text x="51.8" y="159" class="vxt-d">26일</text><line x1="95.5" x2="95.5" y1="22" y2="131" class="vxt-vline"/><text x="95.5" y="146" class="vxt-m">M2</text><text x="95.5" y="159" class="vxt-d">54일</text><line x1="139.2" x2="139.2" y1="22" y2="131" class="vxt-vline"/><text x="139.2" y="146" class="vxt-m">M3</text><text x="139.2" y="159" class="vxt-d">82일</text><line x1="182.8" x2="182.8" y1="22" y2="131" class="vxt-vline"/><text x="182.8" y="146" class="vxt-m">M4</text><text x="182.8" y="159" class="vxt-d">117일</text><line x1="226.5" x2="226.5" y1="22" y2="131" class="vxt-vline"/><text x="226.5" y="146" class="vxt-m">M5</text><text x="226.5" y="159" class="vxt-d">144일</text><line x1="270.2" x2="270.2" y1="22" y2="131" class="vxt-vline"/><text x="270.2" y="146" class="vxt-m">M6</text><text x="270.2" y="159" class="vxt-d">173일</text><polyline points="51.8,112.5 95.5,90.2 139.2,79.8 182.8,65.4 226.5,59.5 270.2,54.5" class="vxt-line"/><circle cx="51.8" cy="112.5" r="4" class="vxt-dot"/><text x="51.8" y="104.5" class="vxt-val">18.85</text><circle cx="95.5" cy="90.2" r="4" class="vxt-dot"/><text x="95.5" y="82.2" class="vxt-val">19.87</text><circle cx="139.2" cy="79.8" r="4" class="vxt-dot"/><text x="139.2" y="71.8" class="vxt-val">20.35</text><circle cx="182.8" cy="65.4" r="4" class="vxt-dot"/><text x="182.8" y="57.4" class="vxt-val">21.01</text><circle cx="226.5" cy="59.5" r="4" class="vxt-dot"/><text x="226.5" y="51.5" class="vxt-val">21.28</text><circle cx="270.2" cy="54.5" r="4" class="vxt-dot"/><text x="270.2" y="46.5" class="vxt-val">21.51</text></svg></div>
+    </div>
+    <div class="vixterm-panel">
+      <div class="meta" style="margin-bottom: 5px;">12/23 Last · VIX/VIX3M 0.82</div>
+      <div class="section-title"><span class="vts-val" title="VIX Barometer 2022 Original · 2026-12-23">VTS: <span class="vts-chip" style="background:linear-gradient(#0a8a2a24,#0a8a2a24),#fff;border-color:#0a8a2a66">39.2</span> EMA5: <span class="vts-chip" style="background:linear-gradient(#b8b8b838,#b8b8b838),#fff;border-color:#b8b8b866">49.3</span></span></div>
+      <div class="vxt-box"><svg class="vxt-svg" viewBox="0 0 300 165" preserveAspectRatio="xMidYMid meet" role="img" aria-label="VIX 현물 기간구조"><line x1="30" x2="292" y1="131.0" y2="131.0" class="vxt-grid"/><text x="25" y="134.5" class="vxt-ytick">10</text><line x1="30" x2="292" y1="103.8" y2="103.8" class="vxt-grid"/><text x="25" y="107.2" class="vxt-ytick">15</text><line x1="30" x2="292" y1="76.5" y2="76.5" class="vxt-grid"/><text x="25" y="80.0" class="vxt-ytick">20</text><line x1="30" x2="292" y1="49.2" y2="49.2" class="vxt-grid"/><text x="25" y="52.8" class="vxt-ytick">25</text><line x1="30" x2="292" y1="22.0" y2="22.0" class="vxt-grid"/><text x="25" y="25.5" class="vxt-ytick">30</text><line x1="56.2" x2="56.2" y1="22" y2="131" class="vxt-vline"/><text x="56.2" y="146" class="vxt-m">9D</text><text x="56.2" y="159" class="vxt-d">9일</text><line x1="108.6" x2="108.6" y1="22" y2="131" class="vxt-vline"/><text x="108.6" y="146" class="vxt-m">VIX</text><text x="108.6" y="159" class="vxt-d">30일</text><line x1="161.0" x2="161.0" y1="22" y2="131" class="vxt-vline"/><text x="161.0" y="146" class="vxt-m">VIX3M</text><text x="161.0" y="159" class="vxt-d">3개월</text><line x1="213.4" x2="213.4" y1="22" y2="131" class="vxt-vline"/><text x="213.4" y="146" class="vxt-m">VIX6M</text><text x="213.4" y="159" class="vxt-d">6개월</text><line x1="265.8" x2="265.8" y1="22" y2="131" class="vxt-vline"/><text x="265.8" y="146" class="vxt-m">VIX1Y</text><text x="265.8" y="159" class="vxt-d">1년</text><polyline points="56.2,116.0 108.6,100.0 161.0,81.1 213.4,68.2 265.8,61.2" class="vxt-line"/><circle cx="56.2" cy="116.0" r="4" class="vxt-dot"/><text x="56.2" y="108.0" class="vxt-val">12.75</text><circle cx="108.6" cy="100.0" r="4" class="vxt-dot"/><text x="108.6" y="92.0" class="vxt-val">15.68</text><circle cx="161.0" cy="81.1" r="4" class="vxt-dot"/><text x="161.0" y="73.1" class="vxt-val">19.16</text><circle cx="213.4" cy="68.2" r="4" class="vxt-dot"/><text x="213.4" y="60.2" class="vxt-val">21.53</text><circle cx="265.8" cy="61.2" r="4" class="vxt-dot"/><text x="265.8" y="53.2" class="vxt-val">22.80</text></svg></div>
+    </div>
+    </div>
+    <div class="vts-panel">
+      <div class="meta" style="margin-bottom: 5px;">12/23 기준 · 높을수록 위험</div>
+      <div class="section-title">VTS 점수 해석</div>
+      <div class="vxt-box vts-box"><table class="vts-bands"><tr class="" style="background:#d62f2f4a"><td class="n">80~100</td><td>극심한 시장 불안</td></tr><tr class="" style="background:#e0601a2e"><td class="n">60~80</td><td>위험 증가에 주의</td></tr><tr class="" style="background:#b8b8b838"><td class="n">40~60</td><td>보통</td></tr><tr class="cur" style="background:#0a8a2a24"><td class="n">20~40</td><td>안정 ◀</td></tr><tr class="" style="background:#d62f2f26"><td class="n">0~20</td><td>매우 낮은 위험</td></tr></table><table class="vts-days"><tr><th>날짜</th><th class="n">VTS</th></tr><tr class="cur" style="background:#0a8a2a24"><td>12/23</td><td class="n">39.2</td></tr><tr class="" style="background:#b8b8b838"><td>12/22</td><td class="n">48.3</td></tr><tr class="" style="background:#b8b8b838"><td>12/21</td><td class="n">45.9</td></tr><tr class="" style="background:#b8b8b838"><td>12/18</td><td class="n">45.5</td></tr><tr class="" style="background:#e0601a2e"><td>12/17</td><td class="n">62.1</td></tr><tr class="" style="background:#e0601a2e"><td>12/16</td><td class="n">77.0</td></tr><tr class="" style="background:#d62f2f4a"><td>12/15</td><td class="n">80.7</td></tr></table></div>
+    </div>
+    <div class="vixetf-panel">
+      <div class="meta" style="margin-bottom: 5px;">VIX 15.68 · sco -6.75 · 12/23 종가 <span class="vx-stale">데이터 미확정</span></div>
+      <div class="section-title">VIX 4종 (QLD · VX선물 · ZVOL · SVXY)</div>
+      <table class="trend-table vixetf-table">
+        <thead><tr><th>전략</th><th>보유</th><th>청산 / 다음</th></tr></thead>
+        <tbody><tr class="vx-wait"><td class="vx-tk">QLD</td><td class="vx-hold">현금</td><td class="vx-exit">다음 판정 12/24(목) 종가</td></tr><tr class="vx-hold"><td class="vx-tk">VX선물</td><td class="vx-hold">보유 4/5</td><td class="vx-exit">12/28 08:00 KST 환매 (1월물)</td></tr><tr class="vx-wait"><td class="vx-tk">ZVOL</td><td class="vx-hold">대기</td><td class="vx-exit">VIX 22 돌파 시 매수</td></tr><tr class="vx-wait"><td class="vx-tk">SVXY</td><td class="vx-hold">대기</td><td class="vx-exit">sco 8↓ 신호 시 매수</td></tr></tbody>
+      </table>
+    </div>
+    <div class="contango-panel">
+      <div class="meta" style="margin-bottom: 5px;">12/23 기준 · 최근 1년</div>
+      <div class="section-title">콘탱고 · 롤수익 추세 (%)</div>
+      <div class="vxt-box mon-canvas"><canvas id="monContango"></canvas></div>
+    </div>
+
+  </div>
+
+  <!-- 3행: VIX 장기 추세 · QQQ 이동평균 (VIX_Data 모니터와 같은 값) · 시장 온도 (KR150에서 이동) -->
+  <div class="mon-row">
+    <div class="mon-card">
+      <div class="mon-card-title">VIX 장기 추세 <span class="meta">12/23 기준 · 최근 1년</span></div>
+      <div class="mon-canvas"><canvas id="monVix"></canvas></div>
+    </div>
+    <div class="mon-card">
+      <div class="mon-card-title">QQQ · 이동평균 <span class="meta">12/23 기준 · 최근 1년</span></div>
+      <div class="mon-canvas"><canvas id="monQqq"></canvas></div>
+    </div>
     <div class="market-temp-col">
       <div style="
       background:white; border-radius:8px; padding:12px 16px;
@@ -887,21 +957,17 @@ body {
     </div>
   </div>
 
-  <!-- 하단: Market Regime 차트 + 20거래일 실행이력 + 히스토리 -->
+  <!-- 하단: Market Regime Map + 히스토리 / 그 아래 20거래일 실행이력 (2026-12-25 히스토리와 자리 교체) -->
   <div class="chart-section">
-    <div class="section-title">Market Regime Map</div>
     <div class="regime-row">
       <div class="regime-chart-col">
+        <div class="section-title">Market Regime Map</div>
         <img class="regime-map-img" src="market_regime_total.png" alt="Market Regime Map" style="width:900px;max-width:100%;height:auto;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
       </div>
-      <!-- 최근 20거래일 실행이력 (상단 우측에서 이동) -->
       <div class="regime-side-col">
-        <div class="auto-kpi-card auto-kpi-month"><div class="auto-kpi-title">최근 20거래일&nbsp;&nbsp;1/20 · 10% / 30% / 5%</div><table class="auto-kpi-table"><thead><tr><th class="kpi-mkt">KR</th><th class="kpi-mkt">US</th><th class="kpi-date">날짜</th><th class="kpi-run">실행</th><th>비중</th><th>금액</th><th class="kpi-actual">실투</th><th class="kpi-tk kpi-tk-top">T1</th><th class="kpi-tk kpi-tk-top">T2</th><th class="kpi-tk kpi-tk-top">T3</th><th class="kpi-tk">T4</th><th class="kpi-tk">T5</th><th class="kpi-tk">T6</th></tr></thead><tbody><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/24</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">XLC</td><td class="kpi-tk kpi-tk-top">ITA</td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/23</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">XLC</td><td class="kpi-tk kpi-tk-top">ITA</td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-yes"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/21</td><td class="kpi-run">Y</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-y">Y</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/17</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-y">Y</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/16</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">TLT</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/15</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">TLT</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/14</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/11</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/10</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/8</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top">XLP</td><td class="kpi-tk">XBI</td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/7</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top">XLU</td><td class="kpi-tk">XBI</td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/4</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">XBI</td><td class="kpi-tk">XLU</td><td class="kpi-tk">XLY</td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/3</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">0</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top">XLU</td><td class="kpi-tk">XLY</td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/1</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">0</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/27</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">0</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/20</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/18</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">XLP</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">11/16</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">XLP</td><td class="kpi-tk kpi-tk-top">XLU</td><td class="kpi-tk kpi-tk-top">XLV</td><td class="kpi-tk">INDA</td><td class="kpi-tk">XLF</td><td class="kpi-tk">EWW</td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/13</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">XLV</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">XLF</td><td class="kpi-tk">XLP</td><td class="kpi-tk">EWW</td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/10</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">EWW</td><td class="kpi-tk kpi-tk-top">XLV</td><td class="kpi-tk">XLP</td><td class="kpi-tk">XLF</td><td class="kpi-tk"></td></tr></tbody></table></div>
-      </div>
-    </div>
-    <div class="section-title" style="margin-top:14px;">Market Regime History</div>
-    
-    <div class="regime-hist-box" style="background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); max-width: 60%;">
+        <div class="section-title">Market Regime History</div>
+        
+    <div class="regime-hist-box" style="background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1);">
         <div style="display: flex; gap: 6px; margin-bottom: 10px; justify-content: flex-end;">
             <button class="hist-btn" data-period="1M">1M</button>
             <button class="hist-btn" data-period="3M">3M</button>
@@ -914,6 +980,11 @@ body {
         </div>
     </div>
     
+      </div>
+    </div>
+    <div class="regime-kpi-row">
+      <div class="auto-kpi-card auto-kpi-month"><div class="auto-kpi-title">최근 20거래일&nbsp;&nbsp;1/20 · 10% / 30% / 5%</div><table class="auto-kpi-table"><thead><tr><th class="kpi-mkt">KR</th><th class="kpi-mkt">US</th><th class="kpi-date">날짜</th><th class="kpi-run">실행</th><th>비중</th><th>금액</th><th class="kpi-actual">실투</th><th class="kpi-tk kpi-tk-top">T1</th><th class="kpi-tk kpi-tk-top">T2</th><th class="kpi-tk kpi-tk-top">T3</th><th class="kpi-tk">T4</th><th class="kpi-tk">T5</th><th class="kpi-tk">T6</th></tr></thead><tbody><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/24</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">XLC</td><td class="kpi-tk kpi-tk-top">ITA</td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/23</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">XLC</td><td class="kpi-tk kpi-tk-top">ITA</td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-yes"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/21</td><td class="kpi-run">Y</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-y">Y</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/17</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-y">Y</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/16</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">TLT</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/15</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">TLT</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/14</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/11</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/10</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">12/8</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top">XLP</td><td class="kpi-tk">XBI</td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/7</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top">XLU</td><td class="kpi-tk">XBI</td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/4</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">XBI</td><td class="kpi-tk">XLU</td><td class="kpi-tk">XLY</td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/3</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">0</td><td class="kpi-tk kpi-tk-top">CIBR</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top">XLU</td><td class="kpi-tk">XLY</td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">12/1</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">0</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">IBB</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/27</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">0</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/20</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/18</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">XLP</td><td class="kpi-tk kpi-tk-top"></td><td class="kpi-tk"></td><td class="kpi-tk"></td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-y">Y</td><td class="kpi-date">11/16</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">XLP</td><td class="kpi-tk kpi-tk-top">XLU</td><td class="kpi-tk kpi-tk-top">XLV</td><td class="kpi-tk">INDA</td><td class="kpi-tk">XLF</td><td class="kpi-tk">EWW</td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/13</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">XLV</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">XLF</td><td class="kpi-tk">XLP</td><td class="kpi-tk">EWW</td><td class="kpi-tk"></td></tr><tr class="kpi-no"><td class="kpi-mkt mkt-n">N</td><td class="kpi-mkt mkt-n">N</td><td class="kpi-date">11/10</td><td class="kpi-run">N</td><td>-</td><td>-</td><td class="kpi-actual">-</td><td class="kpi-tk kpi-tk-top">INDA</td><td class="kpi-tk kpi-tk-top">EWW</td><td class="kpi-tk kpi-tk-top">XLV</td><td class="kpi-tk">XLP</td><td class="kpi-tk">XLF</td><td class="kpi-tk"></td></tr></tbody></table></div>
+    </div>
   </div>
 
 </div>
@@ -1019,26 +1090,80 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {
     });
 })();
 
+// ── 콘탱고 · VIX 장기 추세 · QQQ 이동평균 (VIX_Data 모니터 화면과 같은 값·색, 최근 1년) ──
+(function() {
+    const M = {"dates":["2025-12-23","2025-12-24","2025-12-26","2025-12-29","2025-12-30","2025-12-31","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-01","2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23"],"VIX":[14.0,13.47,13.6,14.2,14.33,14.95,14.51,14.9,14.75,15.38,15.45,14.49,15.12,15.98,16.75,15.84,15.86,20.09,16.9,15.64,16.09,16.15,16.35,16.35,16.88,17.44,16.34,18.0,18.64,21.77,17.76,17.36,17.79,17.65,20.82,20.6,20.29,19.62,20.23,19.09,21.01,19.55,17.93,18.63,19.86,21.44,23.57,21.15,23.75,29.49,25.5,24.93,24.23,27.29,27.19,23.51,22.37,25.09,24.06,26.78,26.15,26.95,25.33,27.44,31.05,30.61,25.25,24.54,23.87,24.17,25.78,21.04,19.49,19.23,19.12,18.36,18.17,17.94,17.48,18.87,19.5,18.92,19.31,18.71,18.02,17.83,18.81,16.89,16.99,18.29,17.38,17.39,17.08,17.19,18.38,17.99,17.87,17.26,18.43,17.82,18.06,17.44,16.76,16.7,17.01,16.29,15.74,15.32,16.05,15.77,16.06,15.4,21.51,18.92,19.87,22.22,19.44,17.68,16.2,16.41,18.44,16.4,17.28,19.49,18.63,18.89,18.41,17.65,16.45,16.59,16.15,15.57,16.13,16.9,15.84,15.03,17.16,16.5,15.67,16.73,18.77,18.65,17.05,16.64,18.7,18.58,18.67,18.21,20.66,17.09,15.99,15.86,16.5,15.81,15.15,14.9,15.46,15.28,14.55,14.63,14.25,15.19,15.84,14.89,16.01,15.13,15.85,15.45,15.21,14.51,14.43,14.92,16.34,15.2,14.32,14.53,15.72,16.46,17.84,15.84,17.1,17.2,17.71,15.44,14.81,14.87,14.21,15.18,15.67,14.87,16.07,16.04,16.34,16.39,15.31,15.52,15.01,15.08,15.41,14.84,15.21,15.27,16.87,16.46,19.99,18.44,17.31,16.68,19.03,19.45,18.39,17.52,16.91,17.2,19.42,21.15,20.83,16.61,28.18,25.64,19.92,19.46,17.49,18.7,19.3,22.91,25.46,24.56,28.44,35.89,26.62,26.36,28.29,23.76,21.85,19.08,18.21,18.46,21.67,23.26,21.83,20.73,26.23,23.25,24.61,25.4,23.77,20.38,17.39,17.0,17.35,15.68],"VIX3M":[17.84,17.77,17.77,17.82,17.77,18.18,18.02,18.32,18.15,18.59,18.39,17.88,18.23,18.85,19.37,18.9,18.99,21.28,19.36,18.75,19.15,19.07,19.22,19.3,19.67,20.07,19.37,20.35,20.62,22.45,20.37,20.09,20.43,20.37,22.17,22.17,21.6,21.39,21.88,21.09,22.14,21.34,20.36,20.81,21.56,22.44,23.54,22.29,23.86,27.56,25.34,25.51,24.97,26.95,27.28,24.92,24.33,26.56,25.54,27.43,26.1,26.56,25.63,27.16,29.27,29.13,25.55,24.86,24.72,24.77,25.57,22.68,21.81,21.86,21.34,20.82,20.78,20.77,20.51,21.24,21.51,21.24,21.48,21.3,20.77,20.49,21.19,20.08,20.37,21.05,20.82,20.57,20.35,20.5,21.24,21.04,21.18,20.85,21.36,20.92,21.12,20.76,20.0,20.03,19.89,19.45,19.11,18.66,19.43,19.49,19.76,19.23,21.82,20.79,21.31,22.89,21.42,20.51,19.36,19.53,20.62,19.57,19.76,21.06,20.37,20.33,20.13,19.53,19.0,19.16,19.04,18.78,19.01,19.46,18.99,18.57,19.64,19.3,18.91,19.5,20.54,20.4,19.59,19.54,20.6,20.51,20.2,19.86,21.5,19.5,19.02,18.93,19.34,18.95,18.69,18.72,18.98,18.91,18.53,18.61,18.46,19.04,19.27,18.57,19.06,18.5,18.56,18.21,17.99,17.56,17.48,17.53,18.33,17.73,17.42,17.61,18.39,18.87,19.73,18.6,19.28,19.36,19.73,18.55,18.24,18.08,17.61,18.11,18.43,17.93,18.23,18.09,18.37,18.58,18.01,18.0,17.64,17.72,18.08,17.77,17.93,17.96,18.79,18.49,20.5,19.6,18.99,18.72,20.12,20.48,19.94,19.57,19.22,19.37,20.78,21.6,21.27,18.8,25.55,24.6,20.85,20.64,19.24,20.06,20.62,23.02,24.98,24.29,27.03,30.94,25.5,25.47,26.29,23.82,22.63,20.78,20.25,20.31,22.54,23.8,22.82,22.08,25.83,24.22,25.06,25.83,24.51,22.01,20.29,19.89,20.13,19.16],"QQQ_Close":[622.11,623.93,623.89,620.87,619.43,614.31,613.12,617.99,623.42,624.02,620.47,626.65,627.17,626.24,619.55,621.78,621.26,608.06,616.28,620.76,622.72,625.46,631.13,633.22,629.43,621.87,626.14,616.52,605.75,597.03,609.65,614.32,611.47,613.11,600.64,601.92,601.3,605.79,603.47,608.81,601.41,607.87,616.68,609.24,607.29,608.09,601.58,610.75,608.91,599.75,607.76,607.77,607.69,597.26,593.72,600.38,603.31,594.9,593.02,582.06,588.0,583.98,587.82,573.79,562.58,558.28,577.18,584.31,584.98,588.5,588.59,606.09,610.19,611.07,617.39,628.6,637.4,640.47,648.85,646.79,644.33,655.11,651.42,663.88,664.23,657.55,661.57,667.74,674.15,672.88,681.61,695.77,694.94,711.23,713.29,707.24,714.71,719.79,708.93,705.88,701.53,713.15,714.51,717.54,730.28,729.45,735.6,738.31,742.74,746.16,744.21,740.61,705.06,716.07,707.83,693.69,717.12,721.34,744.0,729.86,722.51,740.62,737.95,713.65,710.62,716.38,706.52,724.08,736.4,725.17,712.6,722.82,709.43,711.44,723.28,725.51,711.74,719.69,717.74,705.94,695.33,696.06,708.97,705.35,691.96,684.23,682.12,675.49,661.73,683.55,687.99,700.07,723.85,717.3,714.65,723.03,720.87,718.45,723.7,732.07,731.07,729.87,717.51,716.08,710.93,713.44,706.32,710.72,711.37,721.11,716.43,716.76,707.64,709.24,717.67,718.96,718.36,716.31,708.69,714.88,709.18,704.54,704.72,716.92,721.45,741.47,747.46,741.21,741.1,744.5,736.53,737.93,739.77,742.03,749.58,756.2,759.66,757.73,747.58,751.27,746.04,743.57,728.95,728.0,709.8,718.36,717.63,725.2,704.47,704.4,712.2,721.25,725.61,715.34,690.49,681.09,685.28,691.95,647.05,656.1,679.35,674.76,690.38,688.17,679.89,661.75,656.95,659.51,645.04,608.45,651.03,638.1,633.93,650.99,658.15,670.01,666.26,672.16,654.41,644.16,649.73,653.69,632.6,640.57,631.8,626.53,638.94,667.39,677.9,677.99,669.19,677.26],"QQQ_MA20":[617.99,618.74,619.23,619.31,619.42,619.03,618.51,618.27,618.16,618.15,617.92,617.87,617.95,618.58,619.03,619.54,620.58,620.53,620.49,620.57,620.6,620.67,621.03,621.65,622.15,622.53,623.18,623.11,622.22,620.88,620.33,619.72,618.93,618.28,617.33,616.34,615.34,615.23,614.59,613.99,612.92,612.04,611.32,610.12,609.01,608.33,607.1,606.81,606.97,607.1,607.01,606.68,606.49,605.7,605.35,605.28,605.38,604.83,604.31,602.97,602.3,601.11,599.66,597.89,595.66,593.17,591.95,590.62,589.43,588.87,587.91,587.82,587.95,588.64,589.82,591.23,592.94,595.22,598.01,601.24,604.06,607.62,610.8,615.3,620.38,625.35,629.57,633.74,638.2,642.41,647.07,651.55,655.79,660.79,665.59,669.52,673.39,677.35,680.36,683.31,686.17,689.07,692.23,694.91,698.22,701.81,705.51,709.04,712.47,716.13,719.26,721.5,722.01,722.25,721.98,721.3,721.42,721.5,723.25,724.45,725.5,726.88,728.05,727.85,726.87,726.22,724.76,724.05,723.73,722.68,721.1,720.22,720.43,720.2,720.97,722.57,722.3,722.21,720.9,719.71,718.35,716.12,714.67,714.25,713.32,711.71,710.49,708.06,704.33,702.25,701.02,699.88,700.6,700.89,700.46,700.34,700.8,700.73,701.03,702.34,704.12,705.82,706.24,706.78,707.73,709.19,710.4,712.16,714.64,716.52,717.94,718.78,717.97,717.56,717.71,717.51,717.38,717.28,716.53,715.67,714.57,713.31,712.67,712.71,713.24,714.64,716.69,718.22,719.71,720.87,721.88,722.94,724.54,726.18,727.78,729.64,731.71,733.78,735.72,737.54,739.38,741.34,742.55,743.1,742.52,741.36,739.87,739.07,737.24,735.24,734.02,733.18,732.48,731.14,728.19,724.43,720.71,717.42,712.4,707.64,704.3,700.86,698.94,696.94,695.45,692.62,689.58,686.3,683.33,678.53,675.47,671.32,666.73,663.51,661.9,661.34,660.39,659.4,659.77,659.17,657.69,656.64,653.75,651.37,648.96,647.2,646.3,646.7,648.34,651.82,652.73,654.68],"QQQ_MA60":[612.84,613.23,613.57,613.83,614.1,614.21,614.35,614.46,614.67,615.25,615.55,616.03,616.45,616.89,617.15,617.32,617.48,617.52,617.62,617.68,617.59,617.47,617.39,617.51,617.51,617.35,617.46,617.35,617.25,617.04,616.81,616.69,616.53,616.61,616.47,616.44,616.52,616.62,616.92,617.23,617.17,617.15,617.19,617.03,616.86,616.63,616.26,616.06,615.78,615.38,615.09,614.76,614.46,614.19,613.91,613.72,613.76,613.53,613.13,612.51,611.94,611.27,610.67,609.89,608.94,608.01,607.41,606.85,606.21,605.61,605.08,604.74,604.46,604.2,604.17,604.28,604.55,605.09,605.63,606.07,606.43,606.92,607.26,607.77,608.35,608.95,609.54,610.39,611.53,612.79,613.99,615.35,616.74,618.38,620.25,622.01,623.9,625.8,627.56,629.18,630.84,632.6,634.23,636.03,638.09,640.11,642.34,644.47,646.7,649.14,651.41,653.63,655.25,657.23,659.13,660.69,662.58,664.69,667.21,669.67,671.91,674.52,677.02,679.36,681.82,684.46,686.61,688.94,691.47,693.74,695.81,697.76,699.41,701.08,702.85,704.46,705.7,707.02,708.17,709.16,710.01,710.69,711.65,712.34,712.8,713.25,713.59,713.72,713.51,713.69,713.79,713.87,714.35,714.45,714.47,714.74,714.84,714.82,715.06,715.5,715.99,716.27,716.32,716.29,715.97,715.71,715.22,714.76,714.24,713.82,713.36,712.96,713.0,712.89,713.05,713.47,713.49,713.41,712.82,712.57,712.35,711.75,711.19,711.25,711.43,711.85,712.53,712.81,712.89,713.21,713.61,713.87,714.37,714.88,715.32,715.83,716.63,717.26,717.76,718.52,719.36,720.15,720.49,720.86,721.16,721.73,722.32,723.15,723.86,724.21,724.61,724.97,725.0,724.96,724.56,723.86,723.27,722.83,721.55,720.28,719.42,718.5,718.05,717.59,717.07,716.21,715.38,714.53,713.42,711.55,710.46,709.15,707.92,706.95,705.95,705.14,704.27,703.53,702.63,701.45,700.46,699.61,698.41,697.14,695.64,693.73,691.92,690.69,689.64,688.53,687.4,686.39],"QQQ_MA200":[554.18,554.94,555.68,556.44,557.14,557.8,558.49,559.18,559.9,560.61,561.26,561.93,562.64,563.37,564.12,564.88,565.62,566.28,567.11,568.1,569.1,570.14,570.97,571.91,572.78,573.6,574.44,575.31,576.11,576.93,577.76,578.56,579.28,579.98,580.62,581.25,581.88,582.5,583.08,583.69,584.29,584.91,585.56,586.16,586.66,587.12,587.54,588.0,588.43,588.82,589.26,589.73,590.2,590.64,591.0,591.41,591.83,592.21,592.55,592.83,593.12,593.42,593.71,593.93,594.07,594.2,594.41,594.7,594.96,595.25,595.55,595.95,596.34,596.7,597.08,597.49,597.93,598.38,598.89,599.37,599.81,600.32,600.82,601.36,601.9,602.42,602.95,603.5,604.09,604.64,605.24,605.9,606.57,607.3,608.05,608.75,609.48,610.25,610.95,611.65,612.39,613.14,613.91,614.66,615.47,616.24,617.05,617.85,618.66,619.49,620.32,621.14,621.82,622.57,623.29,623.9,624.64,625.38,626.23,627.0,627.76,628.63,629.47,630.16,630.84,631.52,632.15,632.87,633.63,634.33,634.93,635.59,636.18,636.76,637.38,638.0,638.57,639.19,639.81,640.36,640.84,641.32,641.85,642.35,642.79,643.17,643.56,643.88,644.14,644.61,645.04,645.55,646.15,646.74,647.29,647.85,648.4,648.97,649.53,650.11,650.62,651.11,651.51,651.96,652.37,652.78,653.22,653.65,654.15,654.71,655.17,655.65,656.08,656.59,657.13,657.71,658.32,658.9,659.51,660.14,660.66,661.14,661.59,662.08,662.6,663.2,663.82,664.41,664.99,665.59,666.14,666.7,667.27,667.91,668.6,669.33,670.12,670.87,671.52,672.18,672.8,673.4,673.92,674.46,674.91,675.43,675.95,676.49,676.89,677.29,677.75,678.23,678.72,679.16,679.52,679.82,680.14,680.55,680.71,680.89,681.17,681.42,681.71,681.99,682.24,682.44,682.59,682.81,683.0,683.06,683.27,683.39,683.5,683.69,683.98,684.32,684.64,684.97,685.23,685.4,685.65,685.88,685.96,686.11,686.23,686.33,686.51,686.8,687.14,687.53,687.84,688.19],"M1M2":[10.59,11.56,12.02,11.64,12.35,12.11,13.42,12.15,11.99,9.92,9.87,10.59,11.2,10.79,8.86,10.77,10.34,0.83,4.84,5.69,4.85,5.24,5.01,5.03,4.81,4.48,6.44,3.85,3.04,-0.06,2.98,4.53,3.77,4.2,-0.14,-0.97,0.8,3.01,2.36,3.04,1.45,3.31,4.48,3.99,2.5,1.64,-0.08,0.72,-2.12,-7.28,-2.44,-4.69,-2.69,-5.6,-5.96,-1.39,1.81,-2.02,-1.74,-3.87,-2.87,-3.16,-2.0,-4.42,-7.02,-6.23,-2.44,-2.21,-2.18,-2.22,-3.91,1.12,4.63,5.67,7.31,10.12,2.37,2.54,3.22,3.39,2.7,3.22,3.19,3.15,5.23,5.38,4.56,6.0,5.57,5.47,6.49,7.09,8.02,7.64,7.8,8.21,9.8,11.84,8.11,15.08,6.4,7.5,9.18,8.55,9.74,11.15,12.5,13.4,12.93,14.38,15.41,15.71,6.85,7.5,7.98,3.73,6.49,9.41,13.95,14.23,5.49,7.72,6.54,3.99,3.67,3.83,3.98,4.61,5.56,5.48,5.93,7.84,6.54,5.17,7.1,7.93,5.43,6.99,9.1,7.14,2.64,2.79,8.04,5.89,3.65,3.92,3.6,3.7,1.32,4.83,6.33,6.87,6.69,7.33,8.46,9.84,9.67,9.78,12.15,13.21,15.17,15.63,14.66,10.12,9.27,9.41,8.75,10.0,9.9,11.2,10.42,11.37,9.28,11.07,12.16,11.51,10.67,9.22,5.52,10.57,9.81,8.9,2.38,3.79,3.68,3.92,4.85,4.12,4.17,5.03,4.36,3.99,3.27,2.9,3.95,3.92,3.25,1.8,2.18,4.28,4.97,4.48,2.4,2.87,-3.36,2.43,7.36,1.69,-0.77,-0.6,0.19,0.61,0.95,1.34,-2.81,-2.61,-1.77,1.35,-9.55,-6.38,-2.57,-1.98,1.95,1.22,1.73,-6.32,-8.3,0.27,-2.23,-7.77,-1.53,-1.39,-2.93,-0.24,0.97,3.42,5.04,4.47,2.51,1.0,1.91,1.21,-5.59,-2.6,-3.75,-4.02,0.34,2.76,4.11,4.39,4.16,4.99],"VX30VIX":[23.3,28.4,27.71,21.41,19.39,16.06,17.93,16.84,17.32,14.89,13.63,19.54,15.31,12.53,10.69,13.88,14.77,1.46,8.93,15.31,14.6,14.1,14.92,15.27,12.95,11.0,12.59,6.96,5.16,-4.27,9.78,8.68,8.65,9.27,-0.9,1.2,-0.4,2.75,2.71,6.26,0.64,4.28,9.69,7.32,4.82,-1.73,-6.25,0.61,-4.4,-12.55,-9.05,-2.64,-4.64,-9.65,-7.92,-2.07,1.46,-1.73,-0.56,-4.25,-7.49,-8.07,-4.62,-5.64,-10.62,-10.27,-2.05,-1.53,1.26,-2.74,-5.71,3.82,7.84,11.19,7.56,11.0,13.32,14.39,16.4,9.6,7.94,9.88,7.84,12.5,13.21,12.83,9.71,18.49,19.14,12.33,18.1,16.06,17.6,17.84,12.13,12.52,15.33,17.41,11.38,13.19,13.05,15.06,16.52,18.46,13.1,16.1,18.48,20.19,18.41,19.49,18.07,19.91,-7.22,3.87,0.98,-4.28,4.11,9.78,11.95,11.54,4.42,13.14,7.38,0.6,4.95,1.99,4.6,5.8,11.23,11.46,13.71,14.95,12.53,9.18,14.72,18.63,7.45,10.31,13.13,9.35,2.48,1.45,7.62,11.2,4.54,3.91,3.07,5.1,-1.37,11.43,15.73,16.26,12.67,14.29,18.09,20.77,16.58,17.39,20.15,20.93,23.27,17.24,14.11,18.24,11.73,16.83,12.5,13.7,15.73,18.89,21.87,16.31,10.23,15.24,20.63,20.09,13.5,10.64,6.05,14.16,7.19,7.37,5.73,16.57,22.18,21.21,23.12,17.81,14.78,19.37,11.73,11.79,10.78,11.85,17.46,14.76,15.88,16.19,15.96,18.71,14.21,14.05,6.65,8.4,-3.36,0.67,6.51,9.34,1.79,0.78,4.21,8.31,10.25,5.95,3.81,-4.67,-5.23,7.54,-17.51,-11.12,-1.23,0.88,4.72,1.16,0.46,-7.25,-10.48,-10.68,-13.83,-21.36,-9.74,-9.31,-12.22,-3.94,-1.68,4.2,6.66,5.7,-3.15,-4.83,-2.99,0.01,-9.64,-2.16,-5.49,-6.29,-3.98,1.83,13.15,13.64,13.01,22.58],"M4M7":[4.98,4.63,4.89,4.95,5.06,4.75,5.19,4.74,5.31,5.63,6.06,6.17,6.34,5.64,5.02,6.02,5.85,2.71,4.18,5.01,4.7,4.63,4.48,4.63,4.38,4.23,4.85,4.51,4.76,3.74,4.11,5.0,4.94,4.94,4.17,3.81,3.87,4.82,4.53,5.3,4.49,5.2,5.06,5.53,4.86,5.19,3.79,4.62,3.74,0.59,2.67,1.35,2.56,1.06,0.68,2.59,2.76,0.49,1.26,0.0,0.97,0.47,1.38,-0.44,-1.58,-1.88,0.37,1.05,0.31,1.48,0.98,2.56,3.77,3.14,4.47,4.97,3.79,3.88,3.86,3.63,3.02,2.84,3.0,2.62,3.47,3.96,3.34,3.83,3.62,3.16,3.2,3.72,3.52,3.61,3.37,4.26,3.95,3.87,3.58,4.11,0.65,1.12,1.47,1.45,1.94,2.16,2.42,2.69,1.96,1.9,2.09,2.56,1.5,2.19,2.12,1.01,1.49,2.79,4.73,5.12,3.64,4.52,4.99,4.29,4.34,4.61,4.53,5.54,5.45,5.73,6.24,5.88,6.02,5.68,5.79,6.45,5.63,5.96,6.62,6.4,6.13,6.33,6.96,7.32,6.34,7.0,7.02,7.07,6.14,6.66,7.23,7.49,7.01,7.61,8.25,7.92,8.1,8.26,9.07,8.91,9.12,8.95,8.39,9.37,9.03,9.58,9.41,9.53,9.64,9.89,9.86,10.0,9.26,9.24,9.24,9.25,8.83,8.02,6.89,7.86,7.13,7.01,3.6,4.35,4.45,4.91,5.22,4.86,5.0,5.32,5.0,5.21,5.0,4.64,5.27,5.39,5.91,5.4,5.17,5.45,5.7,5.88,5.16,5.09,4.22,5.0,4.71,3.89,2.94,2.69,2.82,3.11,3.58,3.93,2.13,2.29,2.75,3.86,-0.76,-0.96,2.25,2.94,4.45,4.21,3.62,1.4,-1.35,0.23,-1.44,-3.85,-1.06,-1.44,-1.81,0.05,1.39,2.48,3.2,3.16,1.7,0.69,1.8,2.7,0.1,0.18,-0.11,-0.32,0.68,2.0,2.8,3.7,3.44,4.39]};
+    if (typeof Chart === 'undefined') return;
+    // 기준선(점선) + 오른쪽 끝 최신값(겹치면 위아래로 벌림)
+    const deco = {
+        id: 'monDeco',
+        beforeDatasetsDraw(ch, a, o) {
+            const g = ch.ctx, r = ch.chartArea, y = ch.scales.y;
+            g.save(); g.strokeStyle = '#b8b8b8'; g.lineWidth = 1; g.setLineDash([3, 3]);
+            (o.hl || []).forEach(v => { if (v < y.min || v > y.max) return; const p = y.getPixelForValue(v); g.beginPath(); g.moveTo(r.left, p); g.lineTo(r.right, p); g.stroke(); });
+            g.restore();
+        },
+        afterDatasetsDraw(ch, a, o) {
+            const g = ch.ctx, r = ch.chartArea, y = ch.scales.y;
+            const it = ch.data.datasets.map((d, i) => { const v = d.data[d.data.length - 1]; return v == null || !ch.isDatasetVisible(i) ? null : { y: y.getPixelForValue(v), t: v.toFixed(o.nd), c: d.borderColor }; }).filter(Boolean).sort((p, q) => p.y - q.y);
+            for (let k = 1; k < it.length; k++) if (it[k].y < it[k - 1].y + 13) it[k].y = it[k - 1].y + 13;
+            const over = it.length ? it[it.length - 1].y - (r.bottom - 2) : 0;
+            if (over > 0) it.forEach(z => z.y -= over);
+            g.save(); g.font = 'bold 11.5px "Segoe UI", sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+            it.forEach(z => { g.fillStyle = z.c; g.fillText(z.t, r.right + 5, z.y); });
+            g.restore();
+        }
+    };
+    function draw(id, series, nd, hl) {
+        const cv = document.getElementById(id);
+        if (!cv) return;
+        if (!M || !M.dates || !M.dates.length) { cv.parentNode.innerHTML = '<div class="vxt-empty">VIX 모니터 데이터 없음</div>'; return; }
+        new Chart(cv.getContext('2d'), {
+            type: 'line',
+            data: { labels: M.dates, datasets: series.map(([k, label, color, w]) => ({ label: label, data: M[k], borderColor: color, backgroundColor: color, borderWidth: w, pointRadius: 0, fill: false, spanGaps: false })) },
+            options: {
+                responsive: true, maintainAspectRatio: false, animation: false,
+                layout: { padding: { left: 4, right: 46, top: 2, bottom: 2 } },
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    monDeco: { nd: nd, hl: hl },
+                    legend: { position: 'top', align: 'start', labels: { boxWidth: 12, boxHeight: 2, font: { size: 11 } } },
+                    tooltip: { callbacks: { label: c => c.dataset.label + ': ' + (c.parsed.y == null ? '–' : c.parsed.y.toFixed(2)) } }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { maxTicksLimit: 7, maxRotation: 0, font: { size: 10 }, callback: function(v) { return this.getLabelForValue(v).slice(2, 7); } } },
+                    y: { grid: { color: '#efefef' }, ticks: { maxTicksLimit: 6, font: { size: 10 } } }
+                }
+            },
+            plugins: [deco]
+        });
+    }
+    draw('monContango', [['M1M2', 'M1→M2 콘탱고', '#257de0', 1.8], ['VX30VIX', 'VX30:VIX 롤수익', '#f47230', 1.8], ['M4M7', 'M4→M7', '#00b894', 1.5]], 1, [0]);
+    draw('monVix', [['VIX', 'VIX', '#4a4a4a', 1.8], ['VIX3M', 'VIX3M', '#257de0', 1.5]], 1, [20, 30]);
+    draw('monQqq', [['QQQ_Close', 'QQQ', '#4a4a4a', 1.8], ['QQQ_MA20', 'MA20', '#257de0', 1.5], ['QQQ_MA60', 'MA60', '#f47230', 1.5], ['QQQ_MA200', 'MA200', '#a77d00', 1.5]], 0, []);
+})();
+
 // ── TODAY'S TOP3 LEADERSHIP 도넛 2개 ──
 (function() {
-    const LEADERSHIP = {"scores_today": {"KR": 0, "US": 59, "Commodity": 0, "Metals": 0, "Bonds": 5, "Crypto": 0}, "scores_prev": {"KR": 0, "US": 67, "Commodity": 0, "Metals": 0, "Bonds": 3, "Crypto": 0}, "flow": {"KR": 0, "US": -8, "Commodity": 0, "Metals": 0, "Bonds": 2, "Crypto": 0}, "fill_today": 66.66666666666666, "fill_prev": 72.91666666666666, "total_today": 64, "total_prev": 70, "today_date": "2026-12-24", "prev_date": "2026-12-15", "insight": "혼합된 흐름"};
+    const LEADERSHIP = {"scores_today": {"KR": 0, "US": 44, "World": 15, "Commodity": 0, "Metals": 0, "Bonds": 5, "Crypto": 0}, "scores_prev": {"KR": 0, "US": 43, "World": 24, "Commodity": 0, "Metals": 0, "Bonds": 3, "Crypto": 0}, "flow": {"KR": 0, "US": 1, "World": -9, "Commodity": 0, "Metals": 0, "Bonds": 2, "Crypto": 0}, "fill_today": 66.66666666666666, "fill_prev": 72.91666666666666, "total_today": 64, "total_prev": 70, "today_date": "2026-12-24", "prev_date": "2026-12-15", "insight": "혼합된 흐름"};
     if (!LEADERSHIP) return;
 
     // 색상: KR(큰 비중)은 차분한 파랑, US는 빨강(작은 비중일 때 강조),
-    //       Commodity는 갈색(원자재), Metals는 금색, Bonds는 다크그레이, Crypto는 보라
+    //       World(해외국가)는 청록, Commodity는 갈색(원자재), Metals는 금색, Bonds는 다크그레이, Crypto는 보라
     const CAT_COLORS = {
         'KR':        '#4a7ac7',
         'US':        '#e74c3c',
+        'World':     '#16a085',
         'Commodity': '#8e6e3a',
         'Metals':    '#f1c40f',
         'Bonds':     '#34495e',
         'Crypto':    '#9b59b6'
     };
     const CAT_LABELS_KO = {
-        'KR':'KR', 'US':'US', 'Commodity':'Comm',
+        'KR':'KR', 'US':'US', 'World':'해외', 'Commodity':'Comm',
         'Metals':'Metals', 'Bonds':'Bonds', 'Crypto':'Crypto'
     };
-    const CAT_ORDER = ['KR','US','Commodity','Metals','Bonds','Crypto'];
+    const CAT_ORDER = ['KR','US','World','Commodity','Metals','Bonds','Crypto'];
 
     function makeLeadershipDoughnut(canvasId, scores) {
         const canvas = document.getElementById(canvasId);
@@ -1067,7 +1192,7 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {
                 responsive: true,
                 maintainAspectRatio: false,
                 cutout: '52%',
-                layout: { padding: 8 },
+                layout: { padding: 4 },
                 plugins: {
                     legend: { display: false },
                     datalabels: {
