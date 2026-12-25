@@ -999,7 +999,7 @@ POPUP_JS = r"""
       layout:{background:{color:'#fff'},textColor:'#333',fontSize:11},
       grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f3f3f3'}},
       rightPriceScale:{borderColor:'#ddd',minimumWidth:RIGHT_SCALE_W,scaleMargins:{top:0.08,bottom:0.08}},
-      timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,minBarSpacing:intraday?1.2:0.4,visible:false},
+      timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,rightBarStaysOnScroll:true,minBarSpacing:intraday?1.2:0.4,visible:false},
       localization:{priceFormatter:fmtP},
       crosshair:{mode:LWC.CrosshairMode.Normal}});
   }
@@ -1008,7 +1008,7 @@ POPUP_JS = r"""
       layout:{background:{color:'#fff'},textColor:'#888',fontSize:10},
       grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f7f7f7'}},
       rightPriceScale:{borderColor:'#ddd',minimumWidth:RIGHT_SCALE_W,scaleMargins:{top:0.12,bottom:0.12}},
-      timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,minBarSpacing:intraday?1.2:0.4,
+      timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,rightBarStaysOnScroll:true,minBarSpacing:intraday?1.2:0.4,
         timeVisible:!!intraday,secondsVisible:false},
       crosshair:{mode:LWC.CrosshairMode.Normal}});
   }
