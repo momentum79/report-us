@@ -18,6 +18,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -45,6 +46,13 @@ N_BUY_SIGS = 9
 # 기타 = CSV 신호 칸이 전부 0 인 종목. Pine 의 스캔 조건은 거래량 급증(volSpike)이면 통과인데 vol빵 칸은
 # 거래대금 500억 이상일 때만 2 를 찍는다 -> 500억 미만 급증 종목은 스캔에는 나오고 신호는 비어 있다.
 HIST = DATA_DIR / "hist.json"      # 증감 비교용: CSV 별 날짜별 마지막 스캔 (최근 4일치)
+# 추이 그래프: 시장별 거래일마다 [매수신호, 종목수, *SIGS] 개수 + 비교할 지수 종가. 스캔 때마다 한 칸씩 쌓인다(되돌려 만들 수 없음).
+TREND = DATA_DIR / "trend.js"
+TREND_IX = {"코스피": ("KR", "KOSPI", "코스피"), "코스닥150": ("KR", "229200", "KODEX 코스닥150"), "SP500": ("US", "SPY", "SPY"),
+            "나스닥": ("US", "QQQ", "QQQ"), "러셀2000": ("US", "IWM", "IWM"), "업비트": ("UP", "BTCKRW", "비트코인(원)"),
+            "바이낸스": ("BN", "BTCUSDT", "비트코인(달러)")}
+TREND_DAYS = 250
+OPEN = {"KR": ("Asia/Seoul", 9, 0), "US": ("America/New_York", 9, 30), "UP": ("UTC", 0, 0), "BN": ("UTC", 0, 0)}
 
 
 def signals(row):
@@ -90,6 +98,43 @@ def compare_base(scans, per_src):
         hist[c["name"]] = {d: days[d] for d in sorted(days)[-4:]}
     HIST.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return [{**it, "sig": [SIGS[i] for i in it["sig"]]} for it in prev.values()]
+
+
+def session_day(mk, at, days):
+    """스캔에 담긴 마지막 일봉의 날짜. 장 시작 전 스캔은 직전 거래일 것이다."""
+    tz, h, m = OPEN[mk]
+    t = datetime.fromisoformat(at).astimezone(ZoneInfo(tz))
+    d = (t if (t.hour, t.minute) >= (h, m) else t - timedelta(days=1)).strftime("%Y-%m-%d")
+    return max((x for x in days if x <= d), default="")
+
+
+def trend_counts(sig_lists):
+    buy = set(SIGS[:N_BUY_SIGS])
+    return [sum(1 for g in sig_lists if buy & set(g)), len(sig_lists)] + [sum(k in g for g in sig_lists) for k in SIGS]
+
+
+def load_trend():
+    try:
+        return json.loads(TREND.read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))
+    except (OSError, ValueError, IndexError):
+        return {}
+
+
+def save_trend(scans, per_src, data):
+    """이번 스캔 개수를 그 거래일 칸에 적는다. 지수를 못 받은 시장(회사망 바이낸스 등)은 지난 지수를 그대로 쓴다."""
+    tr = load_trend()
+    for c in scans:
+        mk, sym, label = TREND_IX[c["name"]]
+        t = tr.setdefault(c["name"], {"ix": label, "px": {}, "n": {}})
+        t["px"].update({r[0]: float(f"{r[4]:.6g}") for r in data.get((mk, sym)) or []})
+        t["px"] = {d: t["px"][d] for d in sorted(t["px"])[-TREND_DAYS:]}
+        day = session_day(mk, c["at"], t["px"]) if c["at"] else ""
+        if day:
+            t["n"][day] = trend_counts(list(per_src[c["name"]].values()))
+        t["n"] = {d: t["n"][d] for d in sorted(t["n"])[-TREND_DAYS:]}
+    text = "window.TRT=" + json.dumps(tr, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    write_if_changed(TREND, text)
+    return hashlib.md5(text.encode("utf-8")).hexdigest()[:10]
 
 
 def scan_time(p: Path) -> str:
@@ -214,7 +259,9 @@ def write_if_changed(p: Path, text: str) -> bool:
 def main() -> int:
     t0 = time.time()
     items, scans, per_src = load_items()
-    data = fetch_all(items)
+    data = fetch_all(list(items) + [(mk, sym) for mk, sym, _ in TREND_IX.values() if (mk, sym) not in items])
+    index = {(mk, sym): data.get((mk, sym)) for mk, sym, _ in TREND_IX.values()}
+    data = {k: v for k, v in data.items() if k in items}
     # 네이버가 통째로 막힌 날 빈 게시판으로 덮지 않는다 (바이낸스는 회사망에서 원래 막힘 -> 제외)
     for m in ("KR", "US", "UP"):
         syms = [k for k in items if k[0] == m]
@@ -239,7 +286,7 @@ def main() -> int:
             if mk == m:
                 it["last"] = rows[s][-1][0] if rows[s] else ""
     prev = compare_base(scans, per_src)
-    meta = {"prev": prev, "made": datetime.now().strftime("%Y-%m-%d %H:%M"), "scans": scans, "ver": ver, "sigs": SIGS,
+    meta = {"tv": save_trend(scans, per_src, index), "prev": prev, "made": datetime.now().strftime("%Y-%m-%d %H:%M"), "scans": scans, "ver": ver, "sigs": SIGS,
             "nbuy": N_BUY_SIGS, "items": list(items.values())}
     (DATA_DIR / "meta.js").write_text("window.TRM=" + json.dumps(meta, ensure_ascii=False, separators=(",", ":"))
                                       + ";\n", encoding="utf-8")
@@ -287,6 +334,14 @@ TEMPLATE = r"""<!DOCTYPE html>
 .tbl td:not(:first-child),.tbl thead th:not(:first-child){padding-left:4px}
 .tbl .up,.tbl .up button{color:#16a34a}.tbl .dn,.tbl .dn button,.tbl .dn .z{color:#dc2626}
 .tbl th.ds,.tbl tbody td.ds,.tbl thead td.ds{text-align:left;padding-left:20px!important}.tbl td.ds,.tbl .cnt td.ds{font-weight:400;color:#475569}
+[hidden]{display:none!important}
+#tr{font-weight:700;color:#1d4ed8}#tr.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.pop{box-sizing:border-box;max-width:1480px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:10px 14px}
+.pop .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pop .chips button{font-size:13px;padding:5px 12px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;cursor:pointer}
+.pop .chips button.on{background:#dbeafe;border-color:#60a5fa;color:#1d4ed8;font-weight:700}
+.pop svg{display:block;margin-top:6px;touch-action:pan-y}.pop text{font-size:13px;fill:#334155}.pop .m{fill:#94a3b8;font-size:11px}.pop .b{font-weight:700}
+.pop .note{font-size:12px;color:#64748b;margin-top:4px}
 .sec{grid-column:1/-1;position:sticky;top:var(--bar,46px);z-index:15;background:#1e3a5f;color:#fff;font-weight:700;font-size:15px;border-radius:6px;padding:8px 12px;margin-top:10px}
 .sec span{font-weight:400;font-size:13px;opacity:.85}
 .hint{font-size:12px;color:#64748b;margin:8px 2px}
@@ -310,10 +365,11 @@ __NAV__
 </div></div>
 <h1>📈 TR차트 (TradingView 스캔 신호)</h1>
 <div class="upd" id="upd">불러오는 중...</div>
-<div class="bar"><button id="back" hidden>◀ 표</button><select id="mk"></select><select id="sg"></select><span id="cnt"></span></div>
+<div class="bar"><button id="back" hidden>◀ 표</button><select id="mk"></select><select id="sg"></select><button id="tr">추이</button><span id="cnt"></span></div>
 <div class="board" id="board"><div class="tbl" id="tbl"></div>
 <div class="hint">숫자를 누르면 그 종목들의 차트가 나옵니다. <b style="color:#16a34a">녹색 = 늘어남</b>, <b style="color:#dc2626">빨강 = 줄어듦</b> (열 제목의 비교 시각 = 전날 마지막 스캔 대비).<br>매수신호와 종목수는 한 종목에 신호가 여러 개 붙어도 한 번만 셉니다.</div></div>
 <div class="chart-grid" id="grid"></div>
+<div class="pop" id="pop" hidden></div>
 <script>
 __CORE__
 const $=id=>document.getElementById(id);
@@ -367,6 +423,47 @@ function options(mk,sg){
   $('mk').value=mk;$('sg').value=sg;
 }
 
+// ── 추이 ── 추이 버튼을 누르면 표(차트) 자리에 지수 + 모든 신호의 날짜별 종목수가 나오고, 다시 누르면 보던 화면으로 돌아간다
+let popM='SP500',popBack=null;
+function trend(){
+  const t=(window.TRT||{})[popM],P=$('pop');if(!t)return;
+  const W=P.clientWidth-28,small=W<600,L=small?74:100,R=small?64:100,days=Object.keys(t.px).slice(small?-45:-60),n=days.length;
+  const names=['매수신호','종목수',...M.sigs],TOP=16,room=innerHeight-P.getBoundingClientRect().top-scrollY-134,
+    LH=small?24:Math.max(24,Math.min(40,Math.floor(room*.8/names.length))),PH=small?110:Math.max(110,Math.min(240,room-LH*names.length-20)),Y0=TOP+PH+20,H=Y0+names.length*LH+18;
+  const step=(W-L-R)/n,X=i=>L+step*(i+.5),px=days.map(d=>t.px[d]),lo=Math.min(...px),hi=Math.max(...px),Y=v=>TOP+PH-(v-lo)/((hi-lo)||1)*PH;
+  const fmt=v=>v>=1000?Math.round(v).toLocaleString():v.toFixed(1),bw=Math.max(2,Math.min(14,step-2)),md=d=>d.slice(5);
+  const last=days.reduce((a,d,i)=>t.n[d]?i:a,-1);
+  let s=`<text class="b" x="0" y="${TOP+12}">${t.ix.length>8?t.ix.replace(/^KODEX /,''):t.ix}</text>`;
+  [hi,lo].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8f0"/><text class="m" x="${W}" y="${Y(v)+4}" text-anchor="end">${v===hi?'최고':'최저'} ${fmt(v)}</text>`);
+  s+=`<polyline fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" points="${px.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`;
+  days.forEach((d,i)=>{if(t.n[d])s+=`<circle cx="${X(i)}" cy="${Y(px[i])}" r="2.6" fill="#2563eb"/>`;});
+  names.forEach((nm,k)=>{const y=Y0+(k+1)*LH-3,v=days.map(d=>t.n[d]?t.n[d][k]:undefined),mx=Math.max(0,...v.filter(x=>x!=null));
+    s+=`<text x="0" y="${y-5}"${k<2?' class="b"':''}>${nm}</text><line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e2e8f0"/>`;
+    v.forEach((x,i)=>{if(x==null)return;const h=x?Math.max(2.5,x/mx*(LH-6)):1;   // 0 은 바닥에 얇은 선, 기록 없는 날은 빈칸
+      s+=`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${!x?'#94a3b8':k<2?'#475569':k<2+M.nbuy?'#f97316':'#8b5cf6'}"/>`;});
+    s+=`<text class="b" id="pv${k}" x="${W-R+(small?40:38)}" y="${y-5}" text-anchor="end"></text>`+(small?'':`<text class="m" x="${W}" y="${y-5}" text-anchor="end">최고 ${mx}</text>`);});
+  for(let i=n-1,p=1e9;i>=0;i--)if(p-X(i)>=62){p=X(i);s+=`<text class="m" x="${X(i)}" y="${H-3}" text-anchor="middle">${md(days[i])}</text>`;}
+  s+=`<line id="pc" y1="${TOP}" y2="${H-16}" stroke="#0f172a" stroke-dasharray="3 3" opacity=".55"/>`;
+  P.innerHTML='<div class="chips">'+M.scans.filter(c=>(window.TRT||{})[c.name]).map(c=>`<button data-m="${c.name}"${c.name===popM?' class="on"':''}>${c.name}</button>`).join('')+'</div>'+
+    `<svg width="${W}" height="${H}"><g>${s}</g><text class="b" id="pd" x="${W-R}" y="11" text-anchor="end"></text></svg><div class="note">오른쪽 굵은 숫자 = 점선 날짜의 종목수. 막대 높이는 신호마다 자기 최고치 기준. 빈칸 = 스캔 기록 없음.</div>`;
+  const at=i=>{const d=days[i],c=t.n[d];$('pd').textContent=`${md(d)}  ${fmt(px[i])}`+(c?'':'  (스캔 기록 없음)');
+    $('pc').setAttribute('x1',X(i));$('pc').setAttribute('x2',X(i));names.forEach((_,k)=>$('pv'+k).textContent=c&&c[k]!=null?c[k]:'-');};
+  at(last<0?n-1:last);
+  P.querySelector('svg').onpointermove=P.querySelector('svg').onpointerdown=e=>{const x=e.clientX-P.querySelector('svg').getBoundingClientRect().left;
+    if(x>=L&&x<=W-R)at(Math.max(0,Math.min(n-1,Math.floor((x-L)/step))));};
+}
+function trendOff(){if(!popBack)return;popBack=null;$('pop').hidden=true;$('tr').classList.remove('on');$('grid').hidden=false;}
+$('tr').onclick=()=>{
+  if(popBack){const b=popBack;trendOff();$('board').hidden=b.board;$('back').hidden=b.back;$('cnt').textContent=b.cnt;scrollTo(0,b.y);if(innerWidth!==b.w)dispatchEvent(new Event('resize'));want();return;}
+  if(!window.TRT)return;
+  popBack={w:innerWidth,board:$('board').hidden,back:$('back').hidden,cnt:$('cnt').textContent,y:scrollY};
+  if(src)popM=src;else{const c=M.scans.find(c=>c.m===$('mk').value);if(c&&M.scans.find(x=>x.name===popM).m!==c.m)popM=c.name;}   // 보던 시장부터
+  $('board').hidden=true;$('grid').hidden=true;$('back').hidden=true;$('cnt').textContent='';$('tr').classList.add('on');$('pop').hidden=false;
+  scrollTo(0,0);trend();
+};
+$('pop').addEventListener('click',e=>{const b=e.target.closest('button');if(b){popM=b.dataset.m;trend();}});
+let pw=0;addEventListener('resize',()=>{if(popBack&&innerWidth!==pw){pw=innerWidth;trend();}});
+
 // ── 차트 ──
 const TS={L:'LIME',G:'GREEN',P:'PURPLE',R:'RED'};
 function rowsOf(it){
@@ -394,6 +491,7 @@ function draw(c){
 }
 function clear(){[...live.keys()].forEach(drop);live=new Map();cards=[];$('grid').textContent='';}
 function show(){
+  trendOff();
   clear();done=false;MOBILE=IS_TOUCH||innerWidth<=768;KEEP=MOBILE?5:Infinity;    // 폰은 5화면보다 먼 차트를 지워 메모리를 아낀다
   const mk=$('mk').value,sg=$('sg').value;
   $('board').hidden=true;$('back').hidden=false;
@@ -420,7 +518,7 @@ function show(){
     const h=document.createElement('div');h.className='sec';h.innerHTML=s+` <span>${g.length}종목</span>`;$('grid').appendChild(h);g.forEach(add);});
   scrollTo(0,0);tick();
 }
-function home(){clear();done=true;src='';$('board').hidden=false;$('back').hidden=true;$('cnt').textContent='';options('','');scrollTo(0,0);}
+function home(){trendOff();clear();done=true;src='';$('board').hidden=false;$('back').hidden=true;$('cnt').textContent='';options('','');scrollTo(0,0);}
 const dist=c=>{const r=c.getBoundingClientRect();return r.bottom<0?-r.bottom:r.top>innerHeight?r.top-innerHeight:0;};
 function tick(){
   queued=false;if(done&&KEEP===Infinity)return;       // 다 그렸으면 스크롤 때 할 일이 없다
@@ -433,7 +531,7 @@ function tick(){
 }
 function want(){if(!queued){queued=true;requestAnimationFrame(tick);}}
 addEventListener('scroll',want,{passive:true});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{ALL_CHARTS.forEach(([ch,el])=>ch.applyOptions({width:el.clientWidth,height:el.clientHeight}));want();},150);});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(popBack)return;ALL_CHARTS.forEach(([ch,el])=>ch.applyOptions({width:el.clientWidth,height:el.clientHeight}));want();},150);});
 const pick=()=>$('mk').value||$('sg').value?show():home();
 $('mk').onchange=()=>{src='';options($('mk').value,$('sg').value);pick();};
 $('sg').onchange=pick;$('back').onclick=home;
@@ -444,6 +542,7 @@ load('tr_chart_data/meta.js?t='+Date.now()).then(()=>{
   const late=M.scans.filter(c=>isOld(c.at)).map(c=>c.name);
   $('upd').innerHTML='📡 업데이트: '+M.made+(late.length?` <span class="old">⚠ 지난 데이터: ${late.join(', ')}</span>`:' · 전 시장 최신');
   table();options('','');
+  load('tr_chart_data/trend.js?v='+M.tv).catch(()=>{});      // 못 받아도 표·차트는 그대로 쓴다
   return Promise.all(Object.keys(M.ver).map(m=>load('tr_chart_data/'+m+'.js?v='+M.ver[m])));
 }).then(()=>{ITEMS.forEach(i=>delete i.d);if($('board').hidden)show();})
  .catch(u=>{$('upd').innerHTML='<span class="old">데이터를 못 불러왔습니다. 새로고침해 주세요. ('+u+')</span>';});
