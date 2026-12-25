@@ -468,9 +468,9 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') { Ch
 (function() {
     const LEADERSHIP = %%LEADERSHIP%%;
     if (!LEADERSHIP) return;
-    const CAT_COLORS = { 'KR':'#4a7ac7','US':'#e74c3c','Commodity':'#8e6e3a','Metals':'#f1c40f','Bonds':'#34495e','Crypto':'#9b59b6' };
-    const CAT_LABELS_KO = { 'KR':'KR','US':'US','Commodity':'Comm','Metals':'Metals','Bonds':'Bonds','Crypto':'Crypto' };
-    const CAT_ORDER = ['KR','US','Commodity','Metals','Bonds','Crypto'];
+    const CAT_COLORS = { 'KR':'#4a7ac7','US':'#e74c3c','World':'#16a085','Commodity':'#8e6e3a','Metals':'#f1c40f','Bonds':'#34495e','Crypto':'#9b59b6' };
+    const CAT_LABELS_KO = { 'KR':'KR','US':'US','World':'해외','Commodity':'Comm','Metals':'Metals','Bonds':'Bonds','Crypto':'Crypto' };
+    const CAT_ORDER = ['KR','US','World','Commodity','Metals','Bonds','Crypto'];
     function makeLeadershipDoughnut(canvasId, scores) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return null;
