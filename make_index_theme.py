@@ -676,7 +676,7 @@ def build_theme_tracking_table(tracking: dict) -> str:
             days = (datetime.now() - datetime.strptime(added_dt, "%Y-%m-%d")).days
         except Exception:
             days = 0
-        expire_in = TRACKING_DAYS - days
+        expire_in = max(0, TRACKING_DAYS - days)
         d_color   = "#27ae60" if days <= 5 else ("#e67e22" if days <= 10 else "#e74c3c")
 
         # 체결강도 셀

@@ -47,7 +47,8 @@ def fmt_cell(value, kind):
         number = parse_float(text)
         if number is None:
             return ""
-        if abs(number) >= 1_000_000_000:
+        number = abs(number)   # 키움이 하락 종목 값에 '-' 를 붙인다(등락 방향 표시)
+        if number >= 1_000_000_000:
             return f"${number / 1_000_000_000:,.2f}B"
         return f"${number / 1_000_000:,.1f}M"
     return text

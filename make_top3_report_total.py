@@ -236,7 +236,7 @@ canvas{{max-height:340px}}
       </div>
       <div class="sb">
         <div class="sl">SCO 구간</div>
-        <div class="sv" style="color:{last_col};font-size:16px">{last_bin}</div>
+        <div class="sv" style="color:{last_col};font-size:16px">{last_bin if last_avg is not None else "-"}</div>
         <div class="ss">현재 구간</div>
       </div>
       <div class="sb">
