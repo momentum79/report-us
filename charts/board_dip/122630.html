@@ -56,7 +56,7 @@ var m=q.match(/[?&]focus=([0-9-]{10})/);if(m)window.FOCUS_DAY=m[1];})();</script
     <span id="status">렌더링…</span></div>
   <div class="cwrap" id="card-0">
     <div class="chartbox"><div class="legend"></div><div class="cchart"></div></div>
-    <div class="rlab">RSI(14) · 파랑=RSI 빨강=14이평 · 저/저2=저점신호 X=고점신호 B/S=매매 · 갱신 2026-12-24 21:55</div>
+    <div class="rlab">RSI(14) · 파랑=RSI 빨강=14이평 · 저/저2=저점신호 X=고점신호 B/S=매매 · 갱신 2026-12-25 21:42</div>
     <div class="rchart"></div>
   </div>
 </div>
@@ -204,7 +204,7 @@ function newCandle(el){
     layout:{background:{color:'#fff'},textColor:'#333',fontSize:11},
     grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f3f3f3'}},
     rightPriceScale:{borderColor:'#ddd',scaleMargins:{top:0.08,bottom:0.08}},
-    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,minBarSpacing:1.2,visible:false},
+    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,rightBarStaysOnScroll:true,minBarSpacing:1.2,visible:false},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
     handleScroll:{vertTouchDrag:!IS_TOUCH}});
 }
@@ -213,7 +213,7 @@ function newRsi(el){
     layout:{background:{color:'#fff'},textColor:'#888',fontSize:10},
     grid:{vertLines:{color:'#f3f3f3'},horzLines:{color:'#f7f7f7'}},
     rightPriceScale:{borderColor:'#ddd',scaleMargins:{top:0.12,bottom:0.12}},
-    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,minBarSpacing:1.2,
+    timeScale:{borderColor:'#ddd',rightOffset:RIGHT_PAD,rightBarStaysOnScroll:true,minBarSpacing:1.2,
       timeVisible:true,secondsVisible:false},
     crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
     handleScroll:{vertTouchDrag:!IS_TOUCH}});
