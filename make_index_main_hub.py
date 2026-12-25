@@ -4,6 +4,7 @@
 # 2. market_regime_total.png 차트 임베딩
 
 import csv
+import html
 import io
 import json
 import math
@@ -120,6 +121,28 @@ def score_top3_window(track_data: dict, days):
     return scores
 
 
+_LC_ETF_LIST_CATS = ('World', 'Commodity', 'Metals')   # 지수·채권은 이름만으로 충분해 제외
+
+
+def list_top3_etfs(track_data: dict, days):
+    """카테고리별로 점수를 낸 ETF 이름 목록 (점수 큰 순). 숫자 코드는 이름(top3_names)으로 표시."""
+    pts = {c: {} for c in _LC_ETF_LIST_CATS}
+    label = {}
+    for d in days:
+        row = track_data.get(d) or {}
+        tics  = [x.strip() for x in (row.get('top3_tickers') or '').split(',')]
+        names = [x.strip() for x in (row.get('top3_names') or '').split(',')]
+        for i, tic in enumerate([x for x in tics if x][:3]):
+            cat = classify_ticker(tic)
+            if cat not in pts:
+                continue
+            pts[cat][tic] = pts[cat].get(tic, 0) + _LC_WEIGHTS[i]
+            if len(names) == len(tics) and names[tics.index(tic)]:
+                label[tic] = names[tics.index(tic)]
+    return {c: [label.get(t, t) for t, _ in sorted(v.items(), key=lambda x: -x[1])]
+            for c, v in pts.items() if v}
+
+
 def generate_insight(scores_today, scores_prev, flow, fill_today):
     """Money Flow → 인사이트 한 줄 (MD 결정 8 순서 그대로)."""
     kr_f     = flow.get('KR', 0)
@@ -192,6 +215,7 @@ def compute_leadership(track_data=None):
         'today_date':   recent_dates[-1],
         'prev_date':    shifted_dates[-1],
         'insight':      insight,
+        'etfs_today':   list_top3_etfs(track_data, recent_dates),
     }
 
 
@@ -204,6 +228,23 @@ _LC_CAT_LABEL = {
     'Bonds':     '💵 Bonds',
     'Crypto':    '₿ Crypto',
 }
+
+
+_LC_ETF_LIST_LABEL = {'World': '🌍 해외국가', 'Commodity': '🛢 커머디티', 'Metals': '🥇 귀금속'}
+
+
+def _lc_etf_list_html(leadership):
+    """Insight 아래 남는 공간에 넣는 ETF 목록. 높이는 늘리지 않는다 (넘치면 JS 가 글자를 줄이고, 그래도 넘치면 뒤에서부터 생략)."""
+    etfs = leadership.get('etfs_today') or {}
+    cats = sorted(etfs, key=lambda c: -leadership['scores_today'].get(c, 0))
+    if not cats:
+        return ''
+    lines = ''.join(
+        f'<div class="lc-etf-line"><b>{_LC_ETF_LIST_LABEL[c]}</b> '
+        f'<span>{html.escape(" · ".join(etfs[c]))}</span></div>'
+        for c in cats
+    )
+    return f'<div class="lc-etf" title="최근 16거래일 Top3에 든 ETF (점수 큰 순)"><div class="lc-etf-in">{lines}</div></div>'
 
 
 def _lc_fill_visual(rate):
@@ -304,6 +345,7 @@ def build_leadership_card_html(leadership):
         '<div class="lc-section-title">💸 Money Flow</div>'
         f'{money_flow_html}'
         f'{insight_html}'
+        f'{_lc_etf_list_html(leadership)}'
         '</div>'
         f'{doughnut_html}'
         '</div>'
@@ -1817,6 +1859,7 @@ body {{
   font-weight: 500;
 }}
 .leadership-body {{
+  flex: 1 1 auto;
   display: flex;
   gap: 12px;
   align-items: flex-start;
@@ -1827,10 +1870,15 @@ body {{
   flex: 0 1 auto;
   max-width: 360px;
   min-width: 0;   /* 폭 = Money Flow 표 폭 */
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }}
+/* ETF 목록: Insight 아래 남는 높이만 쓴다 (안쪽이 absolute 라 박스 높이에 영향 없음) */
+.lc-etf {{ flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; }}
+.lc-etf-in {{ position: absolute; top: 0; left: 0; right: 0; padding: 0 2px; font-size: 11.5px; line-height: 1.4; color: #1f4e79; font-weight: 600; overflow-wrap: anywhere; }}
+.lc-etf-in b {{ color: #5a4630; font-weight: 700; margin-right: 3px; white-space: nowrap; }}
 .lc-section-title {{
   font-size: 11.5px;
   font-weight: 700;
@@ -1929,7 +1977,10 @@ body {{
 }}
 @media (max-width: 780px) {{
   .leadership-body {{ flex-direction: column; }}
-  .lc-flow-section {{ max-width: 100%; }}
+  /* 모바일: ETF 목록은 표 오른쪽 빈칸에 */
+  .lc-flow-section {{ max-width: 100%; width: 100%; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; }}
+  .lc-flow-section > * {{ grid-column: 1; }}
+  .lc-flow-section > .lc-etf {{ grid-column: 2; grid-row: 1 / span 3; }}
   .doughnut-row {{ width: 100%; justify-content: space-around; }}
   .doughnut-wrap {{ flex: 1 1 0; min-width: 0; }}
   /* T1~T6 6열이 붙어 폭이 늘어난 실행이력 표: 카드 안에서만 가로 스크롤 */
@@ -2221,7 +2272,17 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {{
             g.restore();
         }}
     }};
-    function draw(id, series, nd, hl) {{
+    // step 을 주면 세로축을 데이터 최소·최대에 맞춰 step 단위로 자른다 (0 은 항상 포함)
+    function yAxis(series, step) {{
+        const y = {{ grid: {{ color: '#efefef' }}, ticks: {{ maxTicksLimit: 6, font: {{ size: 10 }} }} }};
+        if (!step) return y;
+        const v = series.flatMap(([k]) => M[k] || []).filter(x => x != null);
+        y.min = Math.floor(Math.min(0, ...v) / step) * step;
+        y.max = Math.ceil(Math.max(0, ...v) / step) * step;
+        y.ticks = {{ stepSize: y.max - y.min > 80 ? step * 2 : step, font: {{ size: 10 }} }};
+        return y;
+    }}
+    function draw(id, series, nd, hl, step) {{
         const cv = document.getElementById(id);
         if (!cv) return;
         if (!M || !M.dates || !M.dates.length) {{ cv.parentNode.innerHTML = '<div class="vxt-empty">VIX 모니터 데이터 없음</div>'; return; }}
@@ -2239,13 +2300,13 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {{
                 }},
                 scales: {{
                     x: {{ grid: {{ display: false }}, ticks: {{ maxTicksLimit: 7, maxRotation: 0, font: {{ size: 10 }}, callback: function(v) {{ return this.getLabelForValue(v).slice(2, 7); }} }} }},
-                    y: {{ grid: {{ color: '#efefef' }}, ticks: {{ maxTicksLimit: 6, font: {{ size: 10 }} }} }}
+                    y: yAxis(series, step)
                 }}
             }},
             plugins: [deco]
         }});
     }}
-    draw('monContango', [['M1M2', 'M1→M2 콘탱고', '#257de0', 1.8], ['VX30VIX', 'VX30:VIX 롤수익', '#f47230', 1.8], ['M4M7', 'M4→M7', '#00b894', 1.5]], 1, [0]);
+    draw('monContango', [['M1M2', 'M1→M2 콘탱고', '#257de0', 1.8], ['VX30VIX', 'VX30:VIX 롤수익', '#f47230', 1.8], ['M4M7', 'M4→M7', '#00b894', 1.5]], 1, [0], 10);
     draw('monVix', [['VIX', 'VIX', '#4a4a4a', 1.8], ['VIX3M', 'VIX3M', '#257de0', 1.5]], 1, [20, 30]);
     draw('monQqq', [['QQQ_Close', 'QQQ', '#4a4a4a', 1.8], ['QQQ_MA20', 'MA20', '#257de0', 1.5], ['QQQ_MA60', 'MA60', '#f47230', 1.5], ['QQQ_MA200', 'MA200', '#a77d00', 1.5]], 0, []);
 }})();
@@ -2331,6 +2392,29 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {{
             }}
         }});
     }}
+
+    // ETF 목록을 남는 높이에 맞춤: 글자 11.5 → 9px, 그래도 넘치면 뒤 종목부터 생략(…), 한 줄도 안 되면 숨김
+    function fitEtfList() {{
+        const box = document.querySelector('.lc-etf');
+        if (!box) return;
+        const inn = box.firstElementChild;
+        if (!inn.dataset.full) inn.dataset.full = inn.innerHTML;
+        inn.innerHTML = inn.dataset.full;
+        inn.style.visibility = '';
+        const over = () => inn.offsetHeight > box.clientHeight;
+        for (let f = 11.5; f >= 9; f -= 0.5) {{ inn.style.fontSize = f + 'px'; if (!over()) return; }}
+        while (over()) {{
+            const line = inn.lastElementChild;
+            if (!line) break;
+            const sp = line.querySelector('span');
+            const t = sp.textContent.replace(/ …$/, '').split(' · ');
+            t.pop();
+            if (t.length) sp.textContent = t.join(' · ') + ' …'; else line.remove();
+        }}
+    }}
+    fitEtfList();
+    window.addEventListener('load', fitEtfList);
+    window.addEventListener('resize', fitEtfList);
 
     makeLeadershipDoughnut('leadershipTodayChart', LEADERSHIP.scores_today);
     makeLeadershipDoughnut('leadershipPrevChart',  LEADERSHIP.scores_prev);
