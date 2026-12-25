@@ -1438,6 +1438,46 @@ def build_stats_html(s_data: dict, data: list = None) -> str:
     return bench_table + stats_box
 
 
+REGIME_DAYS = 7
+
+
+def build_regime_table(today: date = None) -> str:
+    """상단 오른쪽 '지수 추세' 표 - 최근 7일 x 코닥미나업바일유인상홍브 (2026-12-25 사용자 요청).
+    글자 = 일봉 coloryp. 티커·판정·날짜 규칙은 index_regime.py(자동일지차트 일별 손익과 같은 원천).
+    실패하면 빈 문자열 - 표만 빠지고 게시판·주문 파일은 그대로 만들어진다."""
+    try:
+        if str(PROJECT_ROOT) not in sys.path:
+            sys.path.insert(0, str(PROJECT_ROOT))
+        import index_regime as ir
+        today = today or date.today()
+        days = [today - timedelta(days=i) for i in range(REGIME_DAYS - 1, -1, -1)]
+        letters = ir.letters_by_day([d.isoformat() for d in days], ir.BOARD_SOURCES)
+        if not any(letters.values()):
+            return ""
+        sep = {"업", "일"}          # 한국·미국 | 코인 | 기타 국가 구분선
+        cls = {m: (' class="rg-sep"' if m in sep else "") for m in ir.BOARD_SOURCES}
+        head = "".join(f'<th{cls[m]} title="{code}">{m}</th>'
+                       for m, (_k, code, _o) in ir.BOARD_SOURCES.items())
+        rows = []
+        for d in days:
+            lt = letters.get(d.isoformat()) or {}
+            tds = "".join(
+                f'<td{cls[m]}>' + (f'<i class="rg {lt[m]}">{lt[m]}</i>' if lt.get(m) else "-") + '</td>'
+                for m in ir.BOARD_SOURCES)
+            row_cls = "rg-today" if d == today else ("rg-off" if d.weekday() >= 5 else "")
+            rows.append(f'<tr class="{row_cls}"><td class="rg-d">{d.month}/{d.day}'
+                        f'({"월화수목금토일"[d.weekday()]})</td>{tds}</tr>')
+        return ('<div class="regime-card"><div class="regime-title">지수 추세 '
+                f'<small>최근 {REGIME_DAYS}일 · 일봉 coloryp</small></div>'
+                f'<table class="regime-table"><thead><tr><th class="rg-d">날짜</th>{head}</tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table>'
+                '<div class="regime-note"><i class="rg L">L</i>최강 <i class="rg G">G</i>상승 '
+                '<i class="rg M">M</i>중립 <i class="rg P">P</i>약세 <i class="rg R">R</i>하락</div></div>')
+    except Exception as e:                       # noqa: BLE001 - 표만 빠진다
+        print(f"[지수추세표] 생략: {type(e).__name__}: {e}")
+        return ""
+
+
 def build_trend_badge(trend: str) -> str:
     t = str(trend).strip().upper()
     mapping = {
@@ -1489,6 +1529,7 @@ def main():
     stats_status, s_data   = read_stats()
     now         = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     stats_html  = build_stats_html(s_data, data)
+    regime_html = build_regime_table()
 
     top5_section_html = build_top5_section_global(held_list, data)
     weekly_perf_html = build_weekly_perf_card()
@@ -1659,6 +1700,31 @@ h3 {{ margin: 8px 0 4px 0; padding-bottom: 3px; color: #2c3e50; border-bottom: 2
 .stats-box .lbl {{ font-weight: bold; color: #2c3e50; }}
 .stats-box .sub {{ font-size: 0.85em; color: #7f8c8d; }}
 .vol-legend {{ background: #f0f8ff; border: 1px solid #aed6f1; border-radius: 6px; padding: 6px 12px; margin-bottom: 8px; font-size: 12px; color: #34495e; display: inline-block; }}
+/* ══ 상단 2열: 왼쪽(공식·배지·투자비중, 폭 고정) | 오른쪽(지수 추세표) ══ */
+.head-cols {{ display: flex; flex-wrap: wrap; gap: 0 16px; align-items: flex-start; }}
+.head-left {{ width: 491px; max-width: 100%; }}
+.head-left .stats-box .sub {{ display: inline-block; }}
+.head-left .vol-legend, .head-left .stats-box {{ display: block; box-sizing: border-box; width: 100%; min-width: 0; }}
+.regime-card {{ background: #fff; border: 1px solid #dfe4e8; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; max-width: 100%; box-sizing: border-box; }}
+.regime-title {{ font-size: 13px; font-weight: bold; color: #2c3e50; margin-bottom: 4px; }}
+.regime-title small {{ font-weight: normal; color: #7f8c8d; margin-left: 4px; }}
+.regime-table {{ border-collapse: collapse; font-size: 13px; }}
+.regime-table th {{ color: #2c3e50; font-weight: bold; border-bottom: 1px solid #dfe4e8; }}
+.regime-table th, .regime-table td {{ padding: 3px 5px; text-align: center; white-space: nowrap; }}
+.regime-table .rg-d {{ text-align: left; padding-right: 8px; color: #2c3e50; font-weight: 600; }}
+.regime-table .rg-sep {{ border-left: 1px solid #dfe4e8; }}
+.regime-table .rg-off .rg-d {{ color: #aab2b8; font-weight: normal; }}
+.regime-table .rg-today td {{ background: #fff6d6; }}
+.rg {{ font-style: normal; font-size: 11px; font-weight: 700; display: inline-block; width: 18px; line-height: 18px; text-align: center; border-radius: 4px; color: #fff; }}
+.rg.L {{ background: #22c55e; }} .rg.G {{ background: #15803d; }} .rg.M {{ background: #9ca3af; }} .rg.P {{ background: #a855f7; }} .rg.R {{ background: #ef4444; }}
+.regime-note {{ margin-top: 6px; font-size: 11px; color: #7f8c8d; }}
+.regime-note .rg {{ width: 14px; line-height: 14px; font-size: 9.5px; margin: 0 2px 0 6px; }}
+@media (max-width: 767px) {{
+    .regime-card {{ width: 100%; padding: 8px 6px; }}
+    .regime-table {{ width: 100%; font-size: 12px; }}
+    .regime-table th, .regime-table td {{ padding: 3px 1px; }}
+    .regime-table .rg-d {{ padding-right: 2px; font-size: 11px; }}
+}}
 .styled-table {{ width: auto; min-width: 400px; max-width: 100%; border-collapse: collapse; margin: 4px 0 12px 0; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-size: 13px; border-radius: 8px; overflow: hidden; }}
 .styled-table thead tr {{ background: linear-gradient(135deg, #8e44ad, #6c3483); color: #ffffff; text-align: center; }}
 .styled-table th, .styled-table td {{ padding: 5px 10px; border-bottom: 1px solid #eee; white-space: nowrap; }}
@@ -1873,12 +1939,16 @@ body.naver-popup-open {{ overflow: hidden; }}
     </div>
     <h1>📈 ETF 수익률 상위 (통합 ETF — KR/US 통합)</h1>
     <p class="meta">Updated: {now}</p>
-    <div class="vol-legend">
-        📉 <b>통합 ETF flow</b> &nbsp;|&nbsp;
-        Final = Base × (0.80 + 0.20×Stab) × ATR벌점 &nbsp;|&nbsp;
-        Stab = 하방변동성×45% + MDD×35% + VolSpike×20% (역방향, 높을수록 안정)
+    <div class="head-cols">
+        <div class="head-left">
+            <div class="vol-legend">
+                📉 <b>통합 ETF flow</b> &nbsp;|&nbsp; Final = Base × (0.80 + 0.20×Stab) × ATR벌점<br>
+                Stab = 하방변동성×45% + MDD×35% + VolSpike×20% (역방향, 높을수록 안정)
+            </div>
+            {stats_html}
+        </div>
+        {regime_html}
     </div>
-    {stats_html}
 
     <div class="cols-tight">
         <div>
