@@ -500,7 +500,7 @@ function trend(){
 }
 function trendOff(){if(!popBack)return;popBack=null;$('pop').hidden=true;$('tr').classList.remove('on');$('grid').hidden=false;}
 $('tr').onclick=()=>{
-  if(popBack){const b=popBack;trendOff();$('board').hidden=b.board;$('back').hidden=b.back;$('cnt').textContent=b.cnt;scrollTo(0,b.y);if(innerWidth!==b.w)dispatchEvent(new Event('resize'));want();return;}
+  if(popBack){const b=popBack;trendOff();$('board').hidden=b.board;$('back').hidden=b.back;$('cnt').textContent=b.cnt;scrollTo(0,b.y);if(innerWidth!==b.w)dispatchEvent(new Event('resize'));if(b.re)show();else want();return;}
   if(!window.TRT)return;
   popBack={w:innerWidth,board:$('board').hidden,back:$('back').hidden,cnt:$('cnt').textContent,y:scrollY};
   if(src)popM=src;else{const c=M.scans.find(c=>c.m===$('mk').value);if(c&&M.scans.find(x=>x.name===popM).m!==c.m)popM=c.name;}   // 보던 시장부터
@@ -590,7 +590,7 @@ load('tr_chart_data/meta.js?t='+Date.now()).then(()=>{
   table();options('','');
   load('tr_chart_data/trend.js?v='+M.tv).catch(()=>{});      // 못 받아도 표·차트는 그대로 쓴다
   return Promise.all(Object.keys(M.ver).map(m=>load('tr_chart_data/'+m+'.js?v='+M.ver[m])));
-}).then(()=>{ITEMS.forEach(i=>delete i.d);if($('board').hidden)show();})
+}).then(()=>{ITEMS.forEach(i=>delete i.d);if(popBack)popBack.re=popBack.board;else if($('board').hidden)show();})
  .catch(u=>{$('upd').innerHTML='<span class="old">데이터를 못 불러왔습니다. 새로고침해 주세요. ('+u+')</span>';});
 </script></body></html>
 """
