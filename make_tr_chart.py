@@ -308,20 +308,20 @@ __NAV__
 </div></div>
 <h1>📈 TR차트 (TradingView 스캔 신호)</h1>
 <div class="upd" id="upd">불러오는 중...</div>
-<div class="board" id="board"><div class="tbl" id="tbl"></div>
-<div class="hint">숫자를 누르면 그 종목들의 차트가 나옵니다. <b style="color:#16a34a">녹색 = 늘어남</b>, <b style="color:#dc2626">빨강 = 줄어듦</b> (열 제목의 비교 시각 = 전날 마지막 스캔 대비).<br>종목수 = CSV에 실린 종목의 수입니다. 한 종목에 신호가 여러 개 붙으므로 아래 숫자를 더하면 종목수보다 큽니다. 기타 = 거래량은 급증했지만 거래대금이 500억 미만이라 신호 칸이 빈 종목.</div></div>
 <div class="bar"><button id="back" hidden>◀ 표</button><select id="mk"></select><select id="sg"></select><span id="cnt"></span></div>
+<div class="board" id="board"><div class="tbl" id="tbl"></div>
+<div class="hint">숫자를 누르면 그 종목들의 차트가 나옵니다. <b style="color:#16a34a">녹색 = 늘어남</b>, <b style="color:#dc2626">빨강 = 줄어듦</b> (열 제목의 비교 시각 = 전날 마지막 스캔 대비).<br>매수신호 = 매수 신호(ORD_B~vol빵)가 하나라도 있는 종목의 수, 종목수 = CSV에 실린 전체 종목의 수입니다. 한 종목에 신호가 여러 개 붙어도 한 번만 셉니다. 기타 = 거래량은 급증했지만 거래대금이 500억 미만이라 신호 칸이 빈 종목.</div></div>
 <div class="chart-grid" id="grid"></div>
 <script>
 __CORE__
 const $=id=>document.getElementById(id);
-let M=null,ITEMS=[],src='';                 // src = 표에서 누른 열(코스피·SP500 등), 목록으로 고르면 풀린다
+let M=null,ITEMS=[],BUYS=new Set(),src='';                 // src = 표에서 누른 열(코스피·SP500 등), 목록으로 고르면 풀린다
 const MK={ALL:'전체 시장',KR:'한국',US:'미국',UP:'업비트',BN:'바이낸스'};
 const OLD_H=26;                             // 하루 한 번은 스캔하므로 26시간 넘으면 지난 데이터
 const load=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(u);document.head.appendChild(s);});
 const isOld=at=>!at||(Date.now()-Date.parse(at))/36e5>OLD_H;
 const hm=at=>at?at.slice(5,16).replace('T',' '):'시각 없음';
-const hit=(i,mk,s,sg)=>(s?i.src.includes(s):!mk||mk==='ALL'||i.m===mk)&&(!sg||sg==='EACH'||i.sig.includes(sg));
+const hit=(i,mk,s,sg)=>(s?i.src.includes(s):!mk||mk==='ALL'||i.m===mk)&&(!sg||sg==='EACH'||(sg==='BUY'?i.sig.some(s=>BUYS.has(s)):i.sig.includes(sg)));
 const count=(mk,s,sg,L=ITEMS)=>L.filter(i=>hit(i,mk,s,sg)).length;
 
 // ── 표 ──
@@ -336,15 +336,15 @@ function table(){
       `<small>${d>0?'+'+d:d<0?d:''}</small></td>`;};
   const head='<tr><th>신호</th>'+cols.map(c=>`<th class="${c.src?'':'tot'}">${c.t}<span class="at${c.c&&isOld(c.c.at)?' old':''}">`+
     (c.c?(isOld(c.c.at)?'⚠ 지난 데이터<br>':'')+hm(c.c.at):c.sub)+'</span>'+(c.c?`<span class="at">비교 ${c.c.base?hm(c.c.base):'없음'}</span>`:'')+'</th>').join('')+'</tr>';
-  const row=(name,sg)=>`<tr${sg===''?' class="cnt"':''}><td>${name}</td>`+cols.map(c=>cell(c,sg)).join('')+'</tr>';
+  const row=(name,sg)=>`<tr${sg===''||sg==='BUY'?' class="cnt"':''}><td>${name}</td>`+cols.map(c=>cell(c,sg)).join('')+'</tr>';
   const grp=t=>`<tr class="grp"><td>${t}</td><td colspan="${cols.length}"></td></tr>`;
-  $('tbl').innerHTML='<table><thead>'+head+'</thead><tbody>'+row('종목수','')+grp('매수 신호')+
+  $('tbl').innerHTML='<table><thead>'+row('매수신호','BUY')+head+'</thead><tbody>'+row('종목수','')+grp('매수 신호')+
     M.sigs.slice(0,M.nbuy).map(s=>row(s,s)).join('')+grp('참고 신호')+M.sigs.slice(M.nbuy).map(s=>row(s,s)).join('')+'</tbody></table>';
   $('tbl').onclick=e=>{const b=e.target.closest('button');if(!b)return;src=b.dataset.src;options(b.dataset.mk,b.dataset.sg);show();};
 }
 function options(mk,sg){
   $('mk').innerHTML='<option value="">시장 선택</option>'+Object.entries(MK).map(([k,v])=>`<option value="${k}">${v} (${count(k,'','')})</option>`).join('');
-  $('sg').innerHTML=`<option value="">신호 선택</option><option value="EACH">전체 신호 - 신호별로 묶어 보기</option>`+M.sigs.map(s=>`<option value="${s}">${s} (${count(mk,src,s)})</option>`).join('');
+  $('sg').innerHTML=`<option value="">신호 선택</option><option value="EACH">전체 신호 - 신호별로 묶어 보기</option><option value="BUY">매수신호 있는 종목 (${count(mk,src,'BUY')})</option>`+M.sigs.map(s=>`<option value="${s}">${s} (${count(mk,src,s)})</option>`).join('');
   $('mk').value=mk;$('sg').value=sg;
 }
 
@@ -379,7 +379,7 @@ function show(){
   const mk=$('mk').value,sg=$('sg').value;
   $('board').hidden=true;$('back').hidden=false;
   const list=ITEMS.filter(i=>hit(i,mk,src,sg));
-  $('cnt').textContent=(src?src+' · ':'')+(sg==='EACH'?'신호별 · ':sg?sg+' · ':'')+list.length+'종목';
+  $('cnt').textContent=(src?src+' · ':'')+(sg==='EACH'?'신호별 · ':sg==='BUY'?'매수신호 · ':sg?sg+' · ':'')+list.length+'종목';
   document.documentElement.style.setProperty('--bar',document.querySelector('.bar').offsetHeight+'px');
   const add=it=>{
     const c=document.createElement('div');c.className='chart-card';c._it=it;c._rows=rowsOf(it);
@@ -421,7 +421,7 @@ $('sg').onchange=pick;$('back').onclick=home;
 
 // meta 는 늘 새로 받고(주소에 현재시각), 시장별 일봉은 내용이 바뀐 것만 새로 받는다
 load('tr_chart_data/meta.js?t='+Date.now()).then(()=>{
-  M=window.TRM;ITEMS=M.items;
+  M=window.TRM;ITEMS=M.items;BUYS=new Set(M.sigs.slice(0,M.nbuy));
   const late=M.scans.filter(c=>isOld(c.at)).map(c=>c.name);
   $('upd').innerHTML='📡 업데이트: '+M.made+(late.length?` <span class="old">⚠ 지난 데이터: ${late.join(', ')}</span>`:' · 전 시장 최신');
   table();options('','');
