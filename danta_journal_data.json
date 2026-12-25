@@ -1,32 +1,62 @@
 {
-  "generated": "2026-12-25 07:09:27",
+  "generated": "2026-12-25 17:03:36",
   "dates": [
+    "2026-12-18",
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24",
-    "2026-12-25"
+    "2026-12-24"
   ],
   "rows": [
     {
-      "date": "2026-12-21",
-      "acct": "8042ETF",
-      "code": "000EWT",
-      "name": "EWT",
-      "strategy": "allone",
+      "date": "2026-12-18",
+      "acct": "8042",
+      "code": "005930",
+      "name": "삼성전자",
+      "strategy": "lowhigh",
       "buys": [],
       "sells": [
         {
+          "tm": "08:26",
+          "qty": 1,
+          "price": 179600,
+          "ord_no": "0037223"
+        },
+        {
+          "tm": "08:26",
+          "qty": 1,
+          "price": 179900,
+          "ord_no": "0037248"
+        },
+        {
+          "tm": "08:27",
+          "qty": 1,
+          "price": 180200,
+          "ord_no": "0037285"
+        },
+        {
+          "tm": "08:27",
+          "qty": 1,
+          "price": 180300,
+          "ord_no": "0037338"
+        },
+        {
+          "tm": "08:27",
+          "qty": 1,
+          "price": 179900,
+          "ord_no": "0037423"
+        },
+        {
           "tm": "09:00",
-          "qty": 21,
-          "price": 79,
-          "ord_no": ""
+          "qty": 2,
+          "price": 177500,
+          "ord_no": "0065431"
         }
       ],
-      "realized": -706,
-      "basis": 2365,
-      "remain": 37,
-      "avg": 113
+      "realized": -44804,
+      "basis": 1299704,
+      "remain": 18,
+      "avg": 185672
     },
     {
       "date": "2026-12-21",
@@ -79,6 +109,26 @@
       "avg": 185379
     },
     {
+      "date": "2026-12-21",
+      "acct": "8042ETF",
+      "code": "EWT",
+      "name": "EWT",
+      "strategy": "allone",
+      "buys": [],
+      "sells": [
+        {
+          "tm": "09:00",
+          "qty": 21,
+          "price": 79.13,
+          "ord_no": ""
+        }
+      ],
+      "realized": -712.67,
+      "basis": 2374.4,
+      "remain": 37,
+      "avg": 113.07
+    },
+    {
       "date": "2026-12-22",
       "acct": "8042",
       "code": "005930",
@@ -123,139 +173,6 @@
     },
     {
       "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "000AJG",
-      "name": "아서 갤러거 앤드 컴퍼니",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 1,
-          "price": 283
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 2,
-      "avg": 286
-    },
-    {
-      "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "000AMT",
-      "name": "아메리칸 타워",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 1,
-          "price": 201
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 1,
-      "avg": 201
-    },
-    {
-      "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "000AWK",
-      "name": "아메리칸 워터 웍스",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 2,
-          "price": 153
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 2,
-      "avg": 153
-    },
-    {
-      "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "000BDX",
-      "name": "벡턴 디킨슨",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 1,
-          "price": 210
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 3,
-      "avg": 193
-    },
-    {
-      "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "000CAH",
-      "name": "카디널 헬스",
-      "strategy": "us_pine_lowbuy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 1,
-          "price": 277
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 1,
-      "avg": 277
-    },
-    {
-      "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "000CCL",
-      "name": "카니발",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 22,
-          "price": 30
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 38,
-      "avg": 27
-    },
-    {
-      "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "000MSI",
-      "name": "모토로라 솔루션스",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 1,
-          "price": 567
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 1,
-      "avg": 567
-    },
-    {
-      "date": "2026-12-23",
       "acct": "8042",
       "code": "005930",
       "name": "삼성전자",
@@ -276,176 +193,233 @@
     {
       "date": "2026-12-23",
       "acct": "1887US",
-      "code": "00ABBV",
+      "code": "ABBV",
       "name": "애브비",
       "strategy": "us_pine_buy",
       "buys": [
         {
           "tm": "09:00",
           "qty": 1,
-          "price": 290
+          "price": 290.46
         }
       ],
       "sells": [],
       "realized": 0,
       "basis": 0,
       "remain": 6,
-      "avg": 275
+      "avg": 275.47
     },
     {
       "date": "2026-12-23",
       "acct": "1887US",
-      "code": "00ASST",
-      "name": "스트라이브",
-      "strategy": "us_pine_lowbuy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 23,
-          "price": 10
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 23,
-      "avg": 10
-    },
-    {
-      "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "00CPAY",
-      "name": "코페이",
+      "code": "AJG",
+      "name": "아서 갤러거 앤드 컴퍼니",
       "strategy": "us_pine_buy",
       "buys": [
         {
           "tm": "09:00",
           "qty": 1,
-          "price": 466
+          "price": 283.47
         }
       ],
       "sells": [],
       "realized": 0,
       "basis": 0,
       "remain": 2,
-      "avg": 438
+      "avg": 286.1
     },
     {
       "date": "2026-12-23",
       "acct": "1887US",
-      "code": "00CTAS",
-      "name": "신타스",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 3,
-          "price": 224
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 3,
-      "avg": 224
-    },
-    {
-      "date": "2026-12-23",
-      "acct": "1887US",
-      "code": "00ECHO",
-      "name": "에코스타",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 6,
-          "price": 100
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 13,
-      "avg": 97
-    },
-    {
-      "date": "2026-12-24",
-      "acct": "1887US",
-      "code": "0000BR",
-      "name": "브로드리지 파이낸셜 솔루션",
-      "strategy": "us_pine_buy",
-      "buys": [
-        {
-          "tm": "09:00",
-          "qty": 2,
-          "price": 198
-        }
-      ],
-      "sells": [],
-      "realized": 0,
-      "basis": 0,
-      "remain": 2,
-      "avg": 198
-    },
-    {
-      "date": "2026-12-24",
-      "acct": "1887US",
-      "code": "000DRI",
-      "name": "다든 레스토랑",
+      "code": "AMT",
+      "name": "아메리칸 타워",
       "strategy": "us_pine_buy",
       "buys": [
         {
           "tm": "09:00",
           "qty": 1,
-          "price": 243
+          "price": 201.07
         }
       ],
       "sells": [],
       "realized": 0,
       "basis": 0,
       "remain": 1,
-      "avg": 243
+      "avg": 201.07
     },
     {
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "acct": "1887US",
-      "code": "00FOXA",
-      "name": "폭스 A",
-      "strategy": "us_pine_buy",
+      "code": "ASST",
+      "name": "스트라이브",
+      "strategy": "us_pine_lowbuy",
       "buys": [
         {
           "tm": "09:00",
-          "qty": 5,
-          "price": 73
+          "qty": 23,
+          "price": 10.57
         }
       ],
       "sells": [],
       "realized": 0,
       "basis": 0,
-      "remain": 5,
-      "avg": 73
+      "remain": 23,
+      "avg": 10.57
     },
     {
-      "date": "2026-12-24",
+      "date": "2026-12-23",
       "acct": "1887US",
-      "code": "00SGRY",
-      "name": "서저리 파트너스",
+      "code": "AWK",
+      "name": "아메리칸 워터 웍스",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 2,
+          "price": 153.97
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 2,
+      "avg": 153.97
+    },
+    {
+      "date": "2026-12-23",
+      "acct": "1887US",
+      "code": "BDX",
+      "name": "벡턴 디킨슨",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 1,
+          "price": 210.02
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 3,
+      "avg": 193.7
+    },
+    {
+      "date": "2026-12-23",
+      "acct": "1887US",
+      "code": "CAH",
+      "name": "카디널 헬스",
+      "strategy": "us_pine_lowbuy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 1,
+          "price": 277.2
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 1,
+      "avg": 277.2
+    },
+    {
+      "date": "2026-12-23",
+      "acct": "1887US",
+      "code": "CCL",
+      "name": "카니발",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 22,
+          "price": 30.8
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 38,
+      "avg": 27.55
+    },
+    {
+      "date": "2026-12-23",
+      "acct": "1887US",
+      "code": "CPAY",
+      "name": "코페이",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 1,
+          "price": 466.15
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 2,
+      "avg": 437.87
+    },
+    {
+      "date": "2026-12-23",
+      "acct": "1887US",
+      "code": "CTAS",
+      "name": "신타스",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 3,
+          "price": 224.93
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 3,
+      "avg": 224.93
+    },
+    {
+      "date": "2026-12-23",
+      "acct": "1887US",
+      "code": "ECHO",
+      "name": "에코스타",
       "strategy": "us_pine_buy",
       "buys": [
         {
           "tm": "09:00",
           "qty": 6,
-          "price": 27
+          "price": 100.73
         }
       ],
       "sells": [],
       "realized": 0,
       "basis": 0,
-      "remain": 6,
-      "avg": 27
+      "remain": 13,
+      "avg": 97.55
     },
     {
-      "date": "2026-12-25",
+      "date": "2026-12-23",
+      "acct": "1887US",
+      "code": "MSI",
+      "name": "모토로라 솔루션스",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 1,
+          "price": 567.53
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 1,
+      "avg": 567.53
+    },
+    {
+      "date": "2026-12-24",
       "acct": "8042",
       "code": "005930",
       "name": "삼성전자",
@@ -464,7 +438,7 @@
       "avg": 183239
     },
     {
-      "date": "2026-12-25",
+      "date": "2026-12-24",
       "acct": "8042",
       "code": "034020",
       "name": "두산에너빌리티",
@@ -481,10 +455,110 @@
       "basis": 0,
       "remain": 1,
       "avg": 54900
+    },
+    {
+      "date": "2026-12-24",
+      "acct": "1887US",
+      "code": "BR",
+      "name": "브로드리지 파이낸셜 솔루션",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 2,
+          "price": 198.02
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 2,
+      "avg": 198.02
+    },
+    {
+      "date": "2026-12-24",
+      "acct": "1887US",
+      "code": "DRI",
+      "name": "다든 레스토랑",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 1,
+          "price": 243.42
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 1,
+      "avg": 243.42
+    },
+    {
+      "date": "2026-12-24",
+      "acct": "1887US",
+      "code": "FOXA",
+      "name": "폭스 A",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 5,
+          "price": 73.73
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 5,
+      "avg": 73.73
+    },
+    {
+      "date": "2026-12-24",
+      "acct": "1887US",
+      "code": "SGRY",
+      "name": "서저리 파트너스",
+      "strategy": "us_pine_buy",
+      "buys": [
+        {
+          "tm": "09:00",
+          "qty": 6,
+          "price": 27.9
+        }
+      ],
+      "sells": [],
+      "realized": 0,
+      "basis": 0,
+      "remain": 6,
+      "avg": 27.9
     }
   ],
   "trade_marks": {
     "005930": [
+      {
+        "t": "2026-12-18 08:25",
+        "s": "S"
+      },
+      {
+        "t": "2026-12-18 08:25",
+        "s": "S"
+      },
+      {
+        "t": "2026-12-18 08:25",
+        "s": "S"
+      },
+      {
+        "t": "2026-12-18 08:25",
+        "s": "S"
+      },
+      {
+        "t": "2026-12-18 08:25",
+        "s": "S"
+      },
+      {
+        "t": "2026-12-18 09:00",
+        "s": "S"
+      },
       {
         "t": "2026-12-21 08:50",
         "s": "B"
@@ -518,11 +592,11 @@
         "s": "B"
       },
       {
-        "t": "2026-12-25 08:00",
+        "t": "2026-12-24 08:00",
         "s": "B"
       }
     ],
-    "000EWT": [
+    "EWT": [
       {
         "t": "2026-12-21 09:00",
         "s": "S"
@@ -538,105 +612,105 @@
         "s": "B"
       }
     ],
-    "000CCL": [
+    "CCL": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "00CPAY": [
+    "CPAY": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "00CTAS": [
+    "CTAS": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "00ECHO": [
+    "ECHO": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "000MSI": [
+    "MSI": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "00ABBV": [
+    "ABBV": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "000AJG": [
+    "AJG": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "000AMT": [
+    "AMT": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "000AWK": [
+    "AWK": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "000BDX": [
+    "BDX": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "000CAH": [
+    "CAH": [
       {
         "t": "2026-12-23 09:00",
         "s": "B"
       }
     ],
-    "00ASST": [
+    "ASST": [
       {
         "t": "2026-12-23 09:00",
-        "s": "B"
-      }
-    ],
-    "0000BR": [
-      {
-        "t": "2026-12-24 09:00",
-        "s": "B"
-      }
-    ],
-    "000DRI": [
-      {
-        "t": "2026-12-24 09:00",
-        "s": "B"
-      }
-    ],
-    "00FOXA": [
-      {
-        "t": "2026-12-24 09:00",
-        "s": "B"
-      }
-    ],
-    "00SGRY": [
-      {
-        "t": "2026-12-24 09:00",
         "s": "B"
       }
     ],
     "034020": [
       {
-        "t": "2026-12-25 08:25",
+        "t": "2026-12-24 08:25",
+        "s": "B"
+      }
+    ],
+    "BR": [
+      {
+        "t": "2026-12-24 09:00",
+        "s": "B"
+      }
+    ],
+    "DRI": [
+      {
+        "t": "2026-12-24 09:00",
+        "s": "B"
+      }
+    ],
+    "FOXA": [
+      {
+        "t": "2026-12-24 09:00",
+        "s": "B"
+      }
+    ],
+    "SGRY": [
+      {
+        "t": "2026-12-24 09:00",
         "s": "B"
       }
     ]

@@ -475,7 +475,7 @@ def make_leader_tracking_table(tracking: dict, high52w_set=None) -> str:
         inv_ndays = inv.get("ndays")
         inv_days  = inv.get("days", days_passed)
 
-        expire_in = 14 - days_passed
+        expire_in = max(0, 14 - days_passed)   # 휴장일엔 만료 항목이 남아 음수가 됨
 
         # sco 색상
         try:

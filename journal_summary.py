@@ -664,6 +664,16 @@ def build_summary_file(output_path, charts_dir=None):
     # 2x(레버리지 추세봇)는 "요약-단타 게시판"에 따로 표시 → 매매일지에선 제외(당일 손익합계 포함).
     rows = [r for r in rows if r["ledger"] != "2x"]
 
+    # 나눠 산 종목을 한 번에 팔면 원본 장부의 매수행마다 '그날 매도 전체' 손익이 똑같이 적힌다.
+    # 같은 매도(계좌·종목·매도일·수익률·손익)는 한 줄만 남긴다 - 안 그러면 합계가 배로 잡힌다 (2026-12-25)
+    seen, uniq = set(), []
+    for r in rows:
+        k = (r["acct"], r["ticker"], r["sell_ymd"], r["ret"], r["pnl"])
+        if k not in seen:
+            seen.add(k)
+            uniq.append(r)
+    rows = uniq
+
     # 종목명 → 차트 URL. 장부 전용 보드 차트(고저/주도주=5분봉, 로켓=일봉) 우선 → 없으면 20일 일봉.
     for r in rows:
         r["chart"] = _chart_url(charts_dir, r["name"], r["acct"], r["sell_ymd"],

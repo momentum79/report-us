@@ -109,9 +109,10 @@ def read_us_etf_top(n: int) -> list:
         return []
     txt = SRC_US_ETF.read_text(encoding='utf-8', errors='replace')
 
-    # '===' 로 시작하는 줄 중 마지막 것 = 최종 리스트 섹션
-    matches = list(re.finditer(r'(?m)^===', txt))
+    # 제목 줄로 찾는다. '===' 만 보면 뒤쪽 구분선(=====)이 잡혀 4월부터 기록이 멈췄었다 (2026-12-25)
+    matches = list(re.finditer(r'(?m)^=== 최종 리스트', txt))
     if not matches:
+        print(f"  [WARN] {SRC_US_ETF.name} 에 '=== 최종 리스트' 없음 - US 기록 생략")
         return []
     idx = matches[-1].start()
 

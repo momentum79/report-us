@@ -725,7 +725,7 @@ def build_leader_tracking_volume_table(tracking, stocks):
         except Exception:
             days_passed = 0
 
-        expire_in  = TRACKING_DAYS - days_passed
+        expire_in  = max(0, TRACKING_DAYS - days_passed)
         short_date = added_date[5:] if len(added_date) == 10 else added_date
 
         if days_passed <= 5:

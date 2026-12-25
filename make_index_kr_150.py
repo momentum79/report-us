@@ -881,7 +881,7 @@ def build_leader_tracking_table(tracking: dict) -> str:
         ma_cell = (f'<td><span style="background:{ma_color};color:white;padding:2px 6px;'
                    f'border-radius:4px;font-size:11px;font-weight:bold;">{html.escape(closest_ma)}</span></td>')
 
-        expire_in = 14 - days_passed
+        expire_in = max(0, 14 - days_passed)   # 휴장일엔 만료 항목이 남아 음수가 됨
         nxt_val = info.get("nxt", "")
         nxt_cls = 'nxt-badge-both' if nxt_val == 'NXT선' else 'nxt-badge'
         nxt_html = f'<span class="{nxt_cls}">{nxt_val}</span>' if nxt_val in ('NXT', '선', 'NXT선') else ''
