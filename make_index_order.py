@@ -180,10 +180,20 @@ def frag_asset_donut():
     return build_card_html()
 
 
+def frag_model_portfolio():
+    """1억 모델 포트 카드 (가상). 실패하면 카드만 빠지고 아래 도넛 카드는 그대로 나온다."""
+    try:
+        from model_portfolio_card import build_model_card_html
+        return build_model_card_html()
+    except Exception as e:
+        print(f"[경고] 1억 모델 포트 카드 생략: {e}")
+        return ""
+
+
 def build_content():
     badges = _safe(frag_badges)
     top5 = _safe(frag_top5)
-    donut = _safe(frag_asset_donut)
+    donut = _safe(frag_model_portfolio) + _safe(frag_asset_donut)
     total_tbl = _safe(frag_total_order_table)
     kr_top3 = _safe(frag_kr_top3)
     kr_tbl = _safe(frag_kr_order_table)
@@ -221,7 +231,7 @@ def build_content():
     # 8) 국가별 랭킹 Top5
     parts.append(f'<div class="section country-rank-section"><h2>🌍 국가별 랭킹 Top5</h2>{country}</div>')
 
-    # 도넛 카드는 오른쪽 레일로 뺀다. 첫 행(.cols-tight) 안에 두면 그 행 높이가 카드 높이까지
+    # 1억 모델 포트(위) + 투자·통화비중(아래) 카드는 오른쪽 레일로 뺀다. 첫 행(.cols-tight) 안에 두면 그 행 높이가 카드 높이까지
     # 늘어나 왼쪽 표들 아래로 빈 공간이 크게 생긴다(flex 행 높이 = 가장 큰 항목).
     body = "\n".join(parts)
     if not donut:
@@ -411,10 +421,10 @@ CSS += r"""
    1560px 미만은 둘을 나란히 둘 수 없어(1241+290+16) 도넛을 아래로 내린다. */
 .ord-shell { display:flex; gap:16px; align-items:flex-start; }
 .ord-main { flex:0 0 auto; min-width:0; }
-.ord-side { flex:0 1 430px; min-width:290px; }
+.ord-side { flex:0 1 430px; min-width:290px; display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; }
 @media (max-width:1560px) {
   .ord-shell { display:block; }
-  .ord-side { max-width:430px; margin-top:14px; }
+  .ord-side { margin-top:14px; }
 }
 """
 
