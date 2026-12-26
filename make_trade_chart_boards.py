@@ -52,7 +52,8 @@ DAILY_BARS  = 60        # 일봉 기본 보기 봉수
 
 CHARTS_DIR = os.path.join(BASE_DIR, "charts")
 LEDGER_DIR = os.path.join(ROOT_DIR, "0order", "tr", "ledger")
-LEDGER_FILES = {"KR": "tr_ledger_2773_KR.json", "US": "tr_ledger_1887_US.json"}
+LEDGER_FILES = [("KR", "tr_ledger_2773_KR.json"), ("US", "tr_ledger_1887_US.json"),
+                ("US", "tr_ledger_8042_US.json")]     # 미국 TR 신규매수는 2026-12-26 부터 8042
 COIN_LEDGERS = [   # (venue, 경로) — 포지션 history 를 replay
     ("UPBIT",   os.path.join(ROOT_DIR, "coin", "0order", "ledger", "coin_tr_upbit_live.json")),
     ("UPBIT",   os.path.join(ROOT_DIR, "coin", "0order", "ledger", "coin_ctop3_upbit_live.json")),
@@ -318,7 +319,7 @@ def _replay_orders(orders, sign=1.0, add=False):
 def _tr_positions():
     """KR/US TR 장부 → [(ledger, tag, code, name, market, sign, orders)]."""
     out = []
-    for market, fname in LEDGER_FILES.items():
+    for market, fname in LEDGER_FILES:
         path = os.path.join(LEDGER_DIR, fname)
         if not os.path.exists(path):
             continue
