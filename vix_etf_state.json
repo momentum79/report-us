@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 07:00",
+ "updated": "2026-12-26 15:05",
  "bar": "2026-12-24",
  "stale": false,
  "vix": 14.82,
@@ -9,27 +9,59 @@
    "ticker": "QLD",
    "hold": "매수",
    "level": "buy",
-   "exit": "12/28 시가 매수"
+   "exit": "12/28 시가 매수",
+   "weight": 50.0,
+   "qty": 481,
+   "unit": "주"
   },
   {
    "ticker": "VX선물",
    "hold": "환매",
    "level": "sell",
-   "exit": "12/28 08:00 KST 환매"
+   "exit": "12/28 08:00 KST 환매",
+   "weight": 25.0,
+   "qty": 8,
+   "unit": "계약"
   },
   {
    "ticker": "ZVOL",
    "hold": "대기",
    "exit": "VIX 22 돌파 시 매수",
-   "level": "wait"
+   "level": "wait",
+   "weight": 12.5,
+   "qty": null,
+   "unit": "주"
   },
   {
    "ticker": "SVXY",
    "hold": "대기",
    "exit": "sco 8↓ 신호 시 매수",
-   "level": "wait"
+   "level": "wait",
+   "weight": 12.5,
+   "qty": null,
+   "unit": "주"
   }
  ],
+ "sizing": {
+  "capital_krw": 100000000,
+  "usdkrw": 1338.2,
+  "QLD": {
+   "entry": "2026-12-28",
+   "filled": false,
+   "price": 77.57,
+   "usdkrw": 1338.2,
+   "weight": 50.0,
+   "qty": 481
+  },
+  "VX선물": {
+   "entry": "2026-12-18",
+   "filled": true,
+   "price": 20.9,
+   "usdkrw": 1338.2,
+   "weight": 25.0,
+   "qty": 8
+  }
+ },
  "term": {
   "date": "2026-12-24",
   "vix": 14.82,
