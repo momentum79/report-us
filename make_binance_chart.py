@@ -1,0 +1,220 @@
+# -*- coding: utf-8 -*-
+r"""바이낸차트 게시판 (2026-12-26) - 바이낸스 TradFi 거래대금 순위표 + 티커에 마우스를 올리면 본주 차트.
+
+    python make_binance_chart.py            ->  binance_chart.html
+    python make_binance_chart.py --daily    오늘 이미 만들었고 순위도 그대로면 건너뜀 (tr_after_scan.py 가 부른다)
+
+- 표 = scan/binance_tradfi_rank.py 결과(binance_tradfi_rank.json, 주말 마스터가 갱신)에서 7일 평균 거래대금 1,000억 이상만.
+- 차트 = chart_popup_v4 (일봉+주봉). 본주 후보의 최근 종가가 코인 가격과 맞을 때만 본주를 쓰고,
+  본주가 없거나(금·원유 등) 가격이 안 맞으면 바이낸스 코인 차트를 쓴다. 이름만 같은 다른 종목이 붙는 걸 막는다.
+- 일봉은 매번 새로 받고 공용 캐시(cache/*.parquet)는 읽지도 쓰지도 않는다.
+종료코드: 0 정상·건너뜀 / 1 데이터를 못 받아 게시판을 안 바꿈 (회사망은 바이낸스가 막혀 늘 1 -> 집에서 만든 것이 유지된다)
+"""
+import csv
+import html
+import json
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+BASE = Path(__file__).resolve().parent
+sys.path[:0] = [str(BASE), str(BASE.parent)]
+import pandas as pd                                    # noqa: E402
+import requests                                        # noqa: E402
+from board_nav import nav_items                        # noqa: E402
+
+RANK = BASE / "binance_tradfi_rank.json"
+OUT = BASE / "binance_chart.html"
+KR_CSV = BASE.parent / "korea" / "kr.csv"
+MIN_EOK = 1000                                         # 7일 평균 거래대금 하한(억원) - 사용자 지정
+KEEP_DAILY = 400                                       # 화면에 싣는 일봉 수 (고점X 표시에 약 280봉 필요)
+MATCH = 0.10                                           # 본주 종가와 코인 종가 차이 허용폭 (실측은 1% 안팎)
+COLS = ["Open", "High", "Low", "Close", "Volume"]
+# 미국은 코인 이름이 곧 티커, 한국은 kr.csv 에서 이름으로 찾는다. 여기는 그 둘로 못 찾는 것만.
+FIXED = {"KODEX200": "069500.KS", "MINIMAX": "0100.HK", "ZHIPU": "2513.HK", "TENCENT": "0700.HK", "XIAOMI": "1810.HK",
+         "BYD": "1211.HK", "MEITUAN": "3690.HK", "KUAISHOU": "1024.HK", "POPMART": "9992.HK"}
+HKD = 7.78                                             # 달러 고정환율제라 상수로 충분하다 (가격 대조에만 씀)
+
+
+def underlying(items):
+    """코인 티커 -> 본주 야후 심볼 후보 (없으면 빠진다)"""
+    with KR_CSV.open(encoding="utf-8-sig", newline="") as f:
+        kr = {r["종목명"].strip(): r["티커"].strip().zfill(6) + (".KQ" if (r.get("시장") or "").strip() == "kosdaq" else ".KS")
+              for r in csv.DictReader(f)}
+    out = {}
+    for i in items:
+        b, u = i["base_asset"], i["underlying_type"]
+        y = FIXED.get(b) or (b if u == "EQUITY" else kr.get(i["name"]) if u == "KR_EQUITY" else None)
+        if y:
+            out[i["ticker"]] = y
+    return out
+
+
+def coin_daily(sym):
+    r = requests.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": sym, "interval": "1d", "limit": 1100}, timeout=10)
+    r.raise_for_status()
+    rows = r.json()
+    ix = pd.to_datetime([f"{datetime.fromtimestamp(x[0] / 1000, timezone.utc):%Y-%m-%d}" for x in rows])
+    return pd.DataFrame([[float(v) for v in x[1:6]] for x in rows], index=ix, columns=COLS)
+
+
+def stock_daily(syms):
+    """야후 수정주가 3년치. {심볼: DataFrame}"""
+    import yfinance as yf
+    if not syms:
+        return {}
+    raw = yf.download(syms, start=(date.today() - timedelta(days=1105)).isoformat(), end=(date.today() + timedelta(days=1)).isoformat(),
+                      auto_adjust=True, progress=False, threads=8, group_by="ticker")
+    out = {}
+    for s in syms:
+        try:
+            df = raw[s][COLS].dropna()
+        except KeyError:
+            continue
+        if len(df):
+            df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+            out[s] = df
+    return out
+
+
+def same_price(coin, stock, fx):
+    """같은 날짜 종가 비율(최근 5일 중앙값)이 1 근처인가"""
+    both = coin["Close"].mul(fx).div(stock["Close"]).dropna().tail(5)
+    return len(both) > 0 and abs(both.median() - 1) <= MATCH
+
+
+def pct(item, key):
+    v = item.get("return_" + key)
+    if v is None:
+        return '<td class="na">N/A</td>'
+    warn = '<b class="wn" title="기간 안에 주식분할 등으로 가격이 끊겨 맞지 않는 수익률입니다">!</b>' if key in (item.get("return_warnings") or {}) else ""
+    return f'<td class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:+,.1f}%{warn}</td>'
+
+
+def main() -> int:
+    t0 = time.time()
+    rank = json.loads(RANK.read_text(encoding="utf-8"))
+    meta = rank["metadata"]
+    mark = f"<!-- built:{date.today()} rank:{meta['generated_at']} -->"
+    if "--daily" in sys.argv and OUT.exists() and mark in OUT.read_text(encoding="utf-8"):
+        print("[OK] 바이낸차트: 오늘 이미 만들었음 - 건너뜀")
+        return 0
+    items = [i for i in rank["items"] if (i.get("avg7_amount_eok") or 0) >= MIN_EOK]
+    if not items:
+        print("[실패] 거래대금 1,000억 이상 종목이 없음 - 게시판을 안 바꿉니다")
+        return 1
+    try:
+        coin_daily(items[0]["ticker"])                 # 회사망처럼 막힌 곳이면 여기서 바로 끝낸다
+    except (requests.RequestException, ValueError) as exc:
+        print(f"[실패] 바이낸스 접속 안 됨 - 게시판을 안 바꿉니다 ({type(exc).__name__})")
+        return 1
+
+    def one(sym):
+        try:
+            return sym, coin_daily(sym)
+        except Exception as exc:                       # noqa: BLE001
+            print(f"  [코인 일봉ERR] {sym}: {exc}")
+            return sym, None
+    with ThreadPoolExecutor(6) as ex:
+        coins = dict(ex.map(one, [i["ticker"] for i in items]))
+    want = underlying(items)
+    stocks = stock_daily(sorted(set(want.values())))
+
+    ohlcv, market, links, rows, as_coin, empty = {}, {}, {}, [], [], []
+    for i in items:
+        sym, y = i["ticker"], want.get(i["ticker"])
+        coin, stock = coins.get(sym), stocks.get(y)
+        fx = meta["usd_krw_rate"] if y and y[-3:] in (".KS", ".KQ") else HKD if y and y.endswith(".HK") else 1
+        if coin is not None and stock is not None and same_price(coin, stock, fx):
+            code, mk = (y[:6], "KR") if y[-3:] in (".KS", ".KQ") else (y, "US")
+            ohlcv[code], what = stock, "본주"
+            if y.endswith(".HK"):
+                links[code] = "https://finance.yahoo.com/quote/" + y
+        else:
+            if y:
+                print(f"  [주의] {sym}: 본주 후보 {y} {'가격이 안 맞음' if stock is not None and coin is not None else '일봉 없음'} -> 코인 차트")
+            code, mk, what = sym, "COIN", "바이낸스 코인"
+            links[code] = "https://www.binance.com/en/futures/" + sym
+            as_coin.append(sym)
+            if coin is None or coin.empty:
+                empty.append(sym)
+            else:
+                ohlcv[code] = coin
+        market[code] = mk
+        name = html.escape(i["name"])
+        rows.append(f'<tr><td>{i["rank"]}</td><td class="tk" data-ticker="{code}" data-v4-market="{mk}" data-name="{name} · {what}">{sym}</td>'
+                    f'<td class="l">{name}</td><td class="l">{html.escape(i["category"])}</td>'
+                    + "".join(pct(i, k) for k in ("1w", "1m", "3m", "6m", "12m"))
+                    + f'<td class="vol">{i["avg7_amount_eok"]:,.0f}</td></tr>')
+    if len(empty) > len(items) * 0.3:
+        print(f"[실패] 차트 데이터를 {len(empty)}/{len(items)}개 못 받음 - 게시판을 안 바꿉니다")
+        return 1
+
+    from chart_popup_v4 import build_chart_popup
+    popup = build_chart_popup(list(market), market_map=market, ohlcv=ohlcv, links=links, keep_daily=KEEP_DAILY)
+    page = TEMPLATE
+    for k, v in {"__MARK__": mark, "__NAV__": nav_items(OUT.name), "__ROWS__": "\n".join(rows), "__N__": str(len(items)),
+                 "__MIN__": f"{MIN_EOK:,}", "__RANKED__": meta["generated_at"][:16],
+                 "__PERIOD__": f'{meta["volume_period_start"][5:]} ~ {meta["volume_period_end"][5:]}',
+                 "__MADE__": f"{datetime.now():%Y-%m-%d %H:%M}", "__POPUP__": popup}.items():
+        page = page.replace(k, v)
+    OUT.write_bytes(page.encode("utf-8"))
+    print(f"[OK] 바이낸차트 {len(items)}종목 / 본주 {len(items) - len(as_coin)} / 코인 차트 {as_coin} / 차트 없음 {empty or '없음'} / "
+          f"{len(page) / 1e6:.2f}MB / {time.time() - t0:.0f}초")
+    return 0
+
+
+TEMPLATE = r"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">__MARK__
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>바이낸차트</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f0f2f5;font-family:-apple-system,'Malgun Gothic',sans-serif;padding:16px;color:#1f2937}
+.top-nav-container{display:flex;margin-bottom:10px}
+.top-nav{display:flex;background:#2c3e50;border-radius:8px;overflow:hidden}
+.nav-item{padding:7px 14px;color:#bdc3c7;cursor:pointer;text-decoration:none;font-size:.85em;font-weight:bold;transition:.2s}
+.nav-item:hover{background:#34495e;color:#fff}.nav-item.active{background:#3498db;color:#fff}
+h1{margin-bottom:4px;font-size:16px;color:#333}
+.upd{font-size:13px;font-weight:700;color:#334155;margin-bottom:10px}
+.old{color:#dc2626}
+.tbl{overflow-x:auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:1000px}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid #eef1f5;font-variant-numeric:tabular-nums}
+thead th{background:#f8fafc;color:#475569;font-size:13px}
+th:first-child,td:first-child{text-align:center;color:#64748b}
+.l,td.tk{text-align:left}
+td.tk{font-weight:700;color:#1d4ed8;cursor:pointer}td.tk:hover{background:#dbeafe}
+.up{color:#dc2626}.dn{color:#2563eb}.na{color:#94a3b8}.wn{color:#ea580c;margin-left:1px}.vol{font-weight:700}
+.hint{font-size:12px;color:#64748b;margin:8px 2px;line-height:1.6}
+@media(max-width:767px){body{padding:10px 8px}table{font-size:13px}th,td{padding:8px 7px}
+ th:nth-child(2),td:nth-child(2){position:sticky;left:0;z-index:1;background:#fff}thead th:nth-child(2){background:#f8fafc}}
+</style></head><body>
+<div class="top-nav-container"><div class="top-nav">
+__NAV__
+</div></div>
+<h1>📊 바이낸차트 (바이낸스 TradFi 거래대금 순위)</h1>
+<div class="upd" id="upd">순위: __RANKED__ · 차트: __MADE__ · 7일 평균 __MIN__억 이상 __N__종목</div>
+<div class="tbl"><table><thead><tr><th>순위</th><th class="l">티커</th><th class="l">종목명</th><th class="l">분류</th><th>1W</th><th>1M</th><th>3M</th><th>6M</th><th>12M</th><th>7vol(억)</th></tr></thead>
+<tbody>
+__ROWS__
+</tbody></table></div>
+<div class="hint">티커에 마우스를 올리면(폰은 누르면) 차트가 나옵니다. 본주가 있으면 본주, 금·원유처럼 없으면 바이낸스 코인 차트입니다.<br>
+수익률은 바이낸스 코인 가격 기준, 7vol은 __PERIOD__ 하루 평균 거래대금입니다. <b class="wn">!</b> = 주식분할 등으로 가격이 끊겨 맞지 않는 수익률.</div>
+<script>
+// 순위는 주말에 한 번 바뀐다. 9일이 넘으면 지난 데이터로 표시
+if(Date.now()-Date.parse('__RANKED__'.replace(' ','T')+':00+09:00')>9*864e5)document.getElementById('upd').insertAdjacentHTML('beforeend',' <span class="old">⚠ 지난 순위 (주말 마스터 실행 필요)</span>');
+</script>
+__POPUP__
+</body></html>
+"""
+
+if __name__ == "__main__":
+    sys.exit(main())
