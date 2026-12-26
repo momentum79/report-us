@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-r"""바이낸차트 게시판 (2026-12-26) - 바이낸스 TradFi 거래대금 순위표 + 티커에 마우스를 올리면 본주 차트.
+r"""바이낸차트 게시판 (2026-12-26) - 바이낸스 TradFi 거래대금 순위표 + 티커에 마우스를 올리면 본주 차트 + '차트 표시' 버튼.
 
     python make_binance_chart.py            ->  binance_chart.html
     python make_binance_chart.py --daily    오늘 이미 만들었고 순위도 그대로면 건너뜀 (tr_after_scan.py 가 부른다)
@@ -7,6 +7,7 @@ r"""바이낸차트 게시판 (2026-12-26) - 바이낸스 TradFi 거래대금 �
 - 표 = scan/binance_tradfi_rank.py 결과(binance_tradfi_rank.json, 주말 마스터가 갱신)에서 7일 평균 거래대금 1,000억 이상만.
 - 차트 = chart_popup_v4 (일봉+주봉). 본주 후보의 최근 종가가 코인 가격과 맞을 때만 본주를 쓰고,
   본주가 없거나(금·원유 등) 가격이 안 맞으면 바이낸스 코인 차트를 쓴다. 이름만 같은 다른 종목이 붙는 걸 막는다.
+- '차트 표시' 버튼 = 표의 종목 전부를 TR차트처럼 4열로. 화면 코드는 make_tr_chart.chart_core(), 일봉은 호버 차트에 실린 것을 같이 쓴다.
 - 일봉은 매번 새로 받고 공용 캐시(cache/*.parquet)는 읽지도 쓰지도 않는다.
 종료코드: 0 정상·건너뜀 / 1 데이터를 못 받아 게시판을 안 바꿈 (회사망은 바이낸스가 막혀 늘 1 -> 집에서 만든 것이 유지된다)
 """
@@ -156,9 +157,14 @@ def main() -> int:
         return 1
 
     from chart_popup_v4 import build_chart_popup
-    popup = build_chart_popup(list(market), market_map=market, ohlcv=ohlcv, links=links, keep_daily=KEEP_DAILY)
+    from make_tr_chart import chart_core
+    popup = build_chart_popup(list(market), market_map=market, ohlcv=ohlcv, links=links, keep_daily=KEEP_DAILY, share_daily=True)
+    css, core = chart_core()
+    if not core:
+        print("[실패] make_us_chart_display.py 구조가 바뀌어 그리기 함수를 못 가져옴")
+        return 1
     page = TEMPLATE
-    for k, v in {"__MARK__": mark, "__NAV__": nav_items(OUT.name), "__ROWS__": "\n".join(rows), "__N__": str(len(items)),
+    for k, v in {"__MARK__": mark, "__CSS__": css, "__CORE__": core, "__NAV__": nav_items(OUT.name), "__ROWS__": "\n".join(rows), "__N__": str(len(items)),
                  "__MIN__": f"{MIN_EOK:,}", "__RANKED__": meta["generated_at"][:16],
                  "__PERIOD__": f'{meta["volume_period_start"][5:]} ~ {meta["volume_period_end"][5:]}',
                  "__MADE__": f"{datetime.now():%Y-%m-%d %H:%M}", "__POPUP__": popup}.items():
@@ -175,44 +181,66 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>바이낸차트</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#f0f2f5;font-family:-apple-system,'Malgun Gothic',sans-serif;padding:16px;color:#1f2937}
-.top-nav-container{display:flex;margin-bottom:10px}
-.top-nav{display:flex;background:#2c3e50;border-radius:8px;overflow:hidden}
-.nav-item{padding:7px 14px;color:#bdc3c7;cursor:pointer;text-decoration:none;font-size:.85em;font-weight:bold;transition:.2s}
-.nav-item:hover{background:#34495e;color:#fff}.nav-item.active{background:#3498db;color:#fff}
-h1{margin-bottom:4px;font-size:16px;color:#333}
-.upd{font-size:13px;font-weight:700;color:#334155;margin-bottom:10px}
+<style>__CSS__
+.upd{font-size:13px;font-weight:700;color:#334155;margin-bottom:2px}
+#vw{font-weight:700;color:#1d4ed8}
+.rk{flex:none;font-weight:400;color:#64748b}
 .old{color:#dc2626}
 .tbl{overflow-x:auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:1000px}
-table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
-th,td{padding:8px 12px;text-align:right;border-bottom:1px solid #eef1f5;font-variant-numeric:tabular-nums}
-thead th{background:#f8fafc;color:#475569;font-size:13px}
-th:first-child,td:first-child{text-align:center;color:#64748b}
-.l,td.tk{text-align:left}
-td.tk{font-weight:700;color:#1d4ed8;cursor:pointer}td.tk:hover{background:#dbeafe}
-.up{color:#dc2626}.dn{color:#2563eb}.na{color:#94a3b8}.wn{color:#ea580c;margin-left:1px}.vol{font-weight:700}
+/* 차트 라이브러리도 안에서 table 을 쓴다. 표 스타일은 반드시 .tbl 안으로 한정할 것 (안 그러면 폰에서 추세 배경이 가려진다) */
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+.tbl th,.tbl td{padding:8px 12px;text-align:right;border-bottom:1px solid #eef1f5;font-variant-numeric:tabular-nums}
+.tbl thead th{background:#f8fafc;color:#475569;font-size:13px}
+.tbl th:first-child,.tbl td:first-child{text-align:center;color:#64748b}
+.tbl .l,.tbl td.tk{text-align:left}
+.tbl td.tk{font-size:inherit;font-weight:700;color:#1d4ed8;cursor:pointer}.tbl td.tk:hover{background:#dbeafe}
+.tbl .up{color:#dc2626}.tbl .dn{color:#2563eb}.tbl .na{color:#94a3b8}.wn{color:#ea580c;margin-left:1px}.tbl .vol{font-weight:700}
 .hint{font-size:12px;color:#64748b;margin:8px 2px;line-height:1.6}
-@media(max-width:767px){body{padding:10px 8px}table{font-size:13px}th,td{padding:8px 7px}
- th:nth-child(2),td:nth-child(2){position:sticky;left:0;z-index:1;background:#fff}thead th:nth-child(2){background:#f8fafc}}
+@media(max-width:768px){.board{margin-right:-28px}}
+@media(max-width:767px){.tbl table{font-size:13px}.tbl th,.tbl td{padding:8px 7px}
+ .tbl th:nth-child(2),.tbl td:nth-child(2){position:sticky;left:0;z-index:1;background:#fff}.tbl thead th:nth-child(2){background:#f8fafc}}
 </style></head><body>
 <div class="top-nav-container"><div class="top-nav">
 __NAV__
 </div></div>
 <h1>📊 바이낸차트 (바이낸스 TradFi 거래대금 순위)</h1>
 <div class="upd" id="upd">순위: __RANKED__ · 차트: __MADE__ · 7일 평균 __MIN__억 이상 __N__종목</div>
-<div class="tbl"><table><thead><tr><th>순위</th><th class="l">티커</th><th class="l">종목명</th><th class="l">분류</th><th>1W</th><th>1M</th><th>3M</th><th>6M</th><th>12M</th><th>7vol(억)</th></tr></thead>
+<div class="bar"><button id="vw">📈 차트 표시</button><span id="cnt"></span></div>
+<div class="board" id="board"><div class="tbl"><table><thead><tr><th>순위</th><th class="l">티커</th><th class="l">종목명</th><th class="l">분류</th><th>1W</th><th>1M</th><th>3M</th><th>6M</th><th>12M</th><th>7vol(억)</th></tr></thead>
 <tbody>
 __ROWS__
 </tbody></table></div>
 <div class="hint">티커에 마우스를 올리면(폰은 누르면) 차트가 나옵니다. 본주가 있으면 본주, 금·원유처럼 없으면 바이낸스 코인 차트입니다.<br>
-수익률은 바이낸스 코인 가격 기준, 7vol은 __PERIOD__ 하루 평균 거래대금입니다. <b class="wn">!</b> = 주식분할 등으로 가격이 끊겨 맞지 않는 수익률.</div>
+수익률은 바이낸스 코인 가격 기준, 7vol은 __PERIOD__ 하루 평균 거래대금입니다. <b class="wn">!</b> = 주식분할 등으로 가격이 끊겨 맞지 않는 수익률.</div></div>
+<div class="chart-grid" id="grid" hidden></div>
 <script>
+__CORE__
 // 순위는 주말에 한 번 바뀐다. 9일이 넘으면 지난 데이터로 표시
 if(Date.now()-Date.parse('__RANKED__'.replace(' ','T')+':00+09:00')>9*864e5)document.getElementById('upd').insertAdjacentHTML('beforeend',' <span class="old">⚠ 지난 순위 (주말 마스터 실행 필요)</span>');
 </script>
 __POPUP__
+<script>
+// ── 차트 표시 ── 표의 순서대로 4열. 다시 누르면 보던 표로 돌아간다 (일봉 = 호버 차트에 실린 것)
+let tblY=0;
+function showCharts(on){
+  if(on)tblY=scrollY;
+  $('board').hidden=on;$('grid').hidden=!on;$('vw').textContent=on?'◀ 표':'📈 차트 표시';$('cnt').textContent='';
+  if(!on){clear();done=true;scrollTo(0,tblY);return;}
+  startGrid();
+  const list=[...document.querySelectorAll('td.tk')];
+  list.forEach((td,k)=>{
+    const t=new Date();t.setMonth(t.getMonth()-2);const cut=t.toISOString().slice(0,10);      // 추세 배경은 TR차트처럼 최근 2개월만
+    const d=(window.v4Daily[td.dataset.ticker.toUpperCase()]||[]).slice(-260).map(r=>r[0]<cut?r.slice(0,6):r);
+    const [nm,what]=td.dataset.name.split(' · '),c=newCard(k,d,td.dataset.v4Market==='KR',
+      '<span class="rk"></span><span class="tk"></span><span class="nm"></span>'+(what==='본주'?'':'<span class="bdg" title="본주가 없어 바이낸스 코인 차트">코인</span>'),d.length?d.at(-1)[0]:'');
+    c.querySelector('.rk').textContent=td.previousElementSibling.textContent;
+    c.querySelector('.tk').textContent=td.textContent.replace(/USDT$/,'');c.querySelector('.nm').textContent=nm;
+    c.querySelector('.chart-title').title=td.textContent+' / '+td.dataset.name;});
+  $('cnt').textContent=list.length+'종목';
+  scrollTo(0,0);tick();
+}
+$('vw').onclick=()=>showCharts($('grid').hidden);
+</script>
 </body></html>
 """
 

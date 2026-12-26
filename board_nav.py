@@ -16,11 +16,11 @@ BOARDS = [
     ("main_hub.html", "상황판"),
     ("order.html", "주문"),
     ("summary.html", "요약"),
-    ("danta_chart.html", "단타"),
     ("kr_chart.html", "차트"),
     ("tr_chart.html", "TR차트"),
     ("binance_chart.html", "바이낸차트"),
     ("us_summary.html", "미국요약"),
+    ("danta_chart.html", "단타"),
 ]
 # 폰(767px 이하)에서만: 8개가 한 줄에 다 들어오게 좁힌다. PC 는 각 게시판 CSS 그대로.
 _MOBILE = ('<style>@media (max-width:767px){.top-nav{width:100%;flex-wrap:nowrap}'
