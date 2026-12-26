@@ -32,7 +32,9 @@ PARQUET     = r"D:\py\cache\us_adj_ohlcv.parquet"
 # ETF 는 v3 스캔 유니버스에 없어 etf_kr_ohlcv.parquet 로 보완. 겹치는 날짜는 _load_store 에서 최신 우선 dedup.
 KR_PARQUETS = [r"D:\py\report-us\stock_kr_ohlcv_v3.parquet", r"D:\py\cache\etf_kr_ohlcv.parquet"]
 KR_WK_PARQUET = r"D:\py\cache\kr_wk_warmup.parquet"
-WK_PARQUET  = r"D:\py\cache\us_wk_warmup.parquet"   # 주봉 warmup용 ~3년 일봉 (머신별 로컬)
+WK_PARQUET  = r"D:\py\cache\us_wk_warmup.parquet"   # 주봉 warmup용 ~3년 일봉 (집→회사 공유본, git 추적)
+# 2026-12-26: 위 두 공유본은 읽기만 한다. 매 실행 저장은 cache\local\ (git 제외)에 하고,
+#   공유본은 주말에 0bat/weekend_git_care.py 가 집에서 한 번만 갱신 → git 이 매일 불어나지 않고 집/회사 충돌도 없다.
 WK_YEARS    = 3          # 매집분산 M4=SMA120(주) warmup 확보용. 최근 ~8개월 주봉색 정확
 DISPLAY_WEEKS = 120      # 주봉 embed 개수(~2.3년). 색은 그중 M4 유효한 최근분만
 COLS        = ["Open", "High", "Low", "Close", "Volume"]
@@ -133,18 +135,32 @@ def weekly_rows(daily):
 
 
 # ───────── 주봉 warmup: ~3년 일봉 별도 캐시 (매집분산 M4=SMA120 warmup용) ─────────
+def _wk_local(path):
+    """공유본 경로 → 이 PC 전용 저장 경로"""
+    return os.path.join(os.path.dirname(path), "local", os.path.basename(path))
+
+
+def _put_newer(store, tk, g):
+    """공유본·로컬 중 마지막 날짜가 더 최신인 쪽을 종목별로 쓴다 (같으면 나중에 읽은 로컬)"""
+    old = store.get(tk)
+    if len(g) and (old is None or old.empty or g.index.max() >= old.index.max()):
+        store[tk] = g
+
+
 _WK_STORE = None
 def _load_wk_store():
     global _WK_STORE
     if _WK_STORE is not None:
         return _WK_STORE
     _WK_STORE = {}
-    if os.path.exists(WK_PARQUET):
+    for path in (WK_PARQUET, _wk_local(WK_PARQUET)):
+        if not os.path.exists(path):
+            continue
         try:
-            df = pd.read_parquet(WK_PARQUET)
+            df = pd.read_parquet(path)
             df["date"] = pd.to_datetime(df["date"])
             for t, g in df.groupby("ticker"):
-                _WK_STORE[str(t).upper()] = g.set_index("date")[COLS].sort_index()
+                _put_newer(_WK_STORE, str(t).upper(), g.set_index("date")[COLS].sort_index())
         except Exception as e:
             print(f"  [wk warmup] 캐시 read 실패: {e}")
     return _WK_STORE
@@ -160,8 +176,9 @@ def _save_wk_store(store):
             gg.insert(1, "ticker", t)
             frames.append(gg[["date", "ticker"] + COLS])
         if frames:
-            os.makedirs(os.path.dirname(WK_PARQUET), exist_ok=True)
-            pd.concat(frames, ignore_index=True).to_parquet(WK_PARQUET, index=False)
+            path = _wk_local(WK_PARQUET)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            pd.concat(frames, ignore_index=True).to_parquet(path, index=False)
     except Exception as e:
         print(f"  [wk warmup] 캐시 저장 실패: {e}")
 
@@ -272,15 +289,17 @@ def _load_kr_wk_store():
     if _KR_WK_STORE is not None:
         return _KR_WK_STORE
     _KR_WK_STORE = {}
-    if os.path.exists(KR_WK_PARQUET):
+    for path in (KR_WK_PARQUET, _wk_local(KR_WK_PARQUET)):
+        if not os.path.exists(path):
+            continue
         try:
-            df = _normalize_ohlcv_columns(pd.read_parquet(KR_WK_PARQUET))
+            df = _normalize_ohlcv_columns(pd.read_parquet(path))
             df["date"] = pd.to_datetime(df["date"])
             for t, g in df.groupby("ticker"):
                 tk = str(t).strip().zfill(6)
                 if any(c not in g.columns for c in COLS):
                     continue
-                _KR_WK_STORE[tk] = g.set_index("date")[COLS].sort_index()
+                _put_newer(_KR_WK_STORE, tk, g.set_index("date")[COLS].sort_index())
         except Exception as e:
             print(f"  [KR wk warmup] cache read failed: {e}")
     return _KR_WK_STORE
@@ -296,8 +315,9 @@ def _save_kr_wk_store(store):
             gg.insert(1, "ticker", t)
             frames.append(gg[["date", "ticker"] + COLS])
         if frames:
-            os.makedirs(os.path.dirname(KR_WK_PARQUET), exist_ok=True)
-            pd.concat(frames, ignore_index=True).to_parquet(KR_WK_PARQUET, index=False)
+            path = _wk_local(KR_WK_PARQUET)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            pd.concat(frames, ignore_index=True).to_parquet(path, index=False)
     except Exception as e:
         print(f"  [KR wk warmup] cache save failed: {e}")
 
@@ -1104,9 +1124,10 @@ def _fetch_kospi_daily(days_back=80):
 
 def build_chart_popup(tickers, auto_ticker=None, market="US", market_map=None,
                       trigger_attr="data-ticker", include_kospi=False, track_dates=None,
-                      ohlcv=None, links=None, keep_daily=None):
+                      ohlcv=None, links=None, keep_daily=None, share_daily=False):
     """ohlcv={티커: 일봉 DataFrame(COLS, 날짜 index)} 를 주면 그 종목은 캐시 대신 이 일봉을 쓴다(메모리만, 캐시 파일 무관).
-    links={티커: '차트' 링크 주소}, keep_daily=싣는 일봉 수. 셋 다 안 주면 기존과 같다. (2026-12-26 바이낸차트용)"""
+    links={티커: '차트' 링크 주소}, keep_daily=싣는 일봉 수,
+    share_daily=True 면 페이지에서 window.v4Daily 로 같은 일봉을 쓸 수 있다. 넷 다 안 주면 기존과 같다. (2026-12-26 바이낸차트용)"""
     def _norm(t, m):
         return str(t).strip().upper().zfill(6) if str(m).upper() == "KR" else str(t).strip().upper()
     raw_map = market_map or {}
@@ -1152,6 +1173,8 @@ def build_chart_popup(tickers, auto_ticker=None, market="US", market_map=None,
         auto = (f"window.addEventListener('load',function(){{pop.style.left='50%';"
                 f"pop.style.top='40px';pop.style.transform='translateX(-50%)';"
                 f"openPop();pinned=true;showChart('{at}');}});")
+    if share_daily:
+        auto += "\nwindow.v4Daily=DAILY;"
     kospi_daily = _fetch_kospi_daily() if include_kospi and kr_tickers else {}
     track_dates = track_dates or {}
     js = (POPUP_JS
