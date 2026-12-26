@@ -960,9 +960,9 @@ function showChart(ticker,name){
   curCode=ticker;
   const meta=metaOf(ticker);
   popTitle.textContent=ticker+(name?('  '+name):'');
-  popLink.href=meta.market==='KR'
+  popLink.href=meta.link||(meta.market==='KR'
     ?('https://finance.naver.com/item/main.naver?code='+ticker)
-    :('https://finviz.com/quote.ashx?t='+ticker);
+    :('https://finviz.com/quote.ashx?t='+ticker));
   destroyChart();builtD=false;builtW=false;
   curD=DAILY[ticker]||[]; curW=WEEKLY[ticker]||[];
   if(!curD.length&&!curW.length){popBoxEmpty(true);popMs.textContent='';return;}
@@ -1103,7 +1103,10 @@ def _fetch_kospi_daily(days_back=80):
 
 
 def build_chart_popup(tickers, auto_ticker=None, market="US", market_map=None,
-                      trigger_attr="data-ticker", include_kospi=False, track_dates=None):
+                      trigger_attr="data-ticker", include_kospi=False, track_dates=None,
+                      ohlcv=None, links=None, keep_daily=None):
+    """ohlcv={티커: 일봉 DataFrame(COLS, 날짜 index)} 를 주면 그 종목은 캐시 대신 이 일봉을 쓴다(메모리만, 캐시 파일 무관).
+    links={티커: '차트' 링크 주소}, keep_daily=싣는 일봉 수. 셋 다 안 주면 기존과 같다. (2026-12-26 바이낸차트용)"""
     def _norm(t, m):
         return str(t).strip().upper().zfill(6) if str(m).upper() == "KR" else str(t).strip().upper()
     raw_map = market_map or {}
@@ -1114,9 +1117,14 @@ def build_chart_popup(tickers, auto_ticker=None, market="US", market_map=None,
         return "<!-- chart_popup_v4: no tickers -->"
     t0 = time.time()
     meta = {tk: {"market": market_map.get(tk, str(market).upper())} for tk in tickers}
-    kr_tickers = [tk for tk, v in meta.items() if v["market"] == "KR"]
+    own = {str(k).strip().upper(): v for k, v in (ohlcv or {}).items()}
+    if own:
+        _STORE_BY_MARKET["OWN"] = own
+    for k, v in (links or {}).items():
+        meta[str(k).strip().upper()]["link"] = v
+    kr_tickers = [tk for tk, v in meta.items() if v["market"] == "KR" and tk not in own]
     _all_tickers = tickers
-    tickers = [tk for tk in tickers if meta[tk]["market"] != "KR"]
+    tickers = [tk for tk in tickers if meta[tk]["market"] != "KR" and tk not in own]
     ensure_wk_warmup(tickers)            # 주봉 배경용 ~3년 일봉 확보(부족분만 수집)
     if kr_tickers:
         ensure_kr_wk_warmup(kr_tickers)
@@ -1124,10 +1132,12 @@ def build_chart_popup(tickers, auto_ticker=None, market="US", market_map=None,
     daily, weekly = {}, {}
     nD = nW = nBg = 0
     for tk in tickers:
-        mkt = meta[tk]["market"]
+        mkt = "OWN" if tk in own else meta[tk]["market"]
         d = daily_rows(tk, mkt)
         daily[tk] = add_trend_states(d) if d else []   # 일봉 = coloryp 배경
-        wk = weekly_rows_maejib(tk)                     # 주봉 = 매집분산 end4 배경
+        if keep_daily:
+            daily[tk] = daily[tk][-keep_daily:]
+        wk = weekly_rows_maejib(tk, "OWN" if tk in own else "US")   # 주봉 = 매집분산 end4 배경
         weekly[tk] = wk
         if mkt == "KR":
             wk = weekly_rows_maejib(tk, mkt)
