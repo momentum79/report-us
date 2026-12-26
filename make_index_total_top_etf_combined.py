@@ -70,7 +70,7 @@ def _load_asset_8042() -> int:
         pass
     return 0
 
-def _manual_managed_value_krw(fx_order, token, raw_kr: dict) -> tuple[int, list]:
+def _manual_managed_value_krw(fx_order, token, raw_kr: dict, usd_rate: float) -> tuple[int, list]:
     """8042 계좌의 '사용자 직접관리' 종목 평가금 합(원화).
 
     리밸런싱(allone)이 protected 로 절대 건드리지 않는 자금이라, 통합총자산에서 빼야
@@ -80,6 +80,7 @@ def _manual_managed_value_krw(fx_order, token, raw_kr: dict) -> tuple[int, list]
     · 실제 '보유 중'인 것만 집계(리스트에 있어도 미보유면 0원)
     · 파킹ETF(459580)는 차감하지 않음 — 주문기가 매도해 현금화하는 대상
     · KR = kt00018 의 rmnd_qty × cur_prc / US = ust21070 의 evlt_amt_krw
+    · 8042 를 같이 쓰는 미국 TR 봇의 보유·걸린 매수주문도 뺀다(주문기와 같은 함수, 2026-12-26)
     조회/파싱 실패 → RuntimeError(fail-closed). 0원으로 삼키면 예전 과대 사이징으로
     조용히 되돌아가므로 파일 생성을 중단한다.
     반환: (manual_krw, items[{ticker, qty, krw}])"""
@@ -88,9 +89,12 @@ def _manual_managed_value_krw(fx_order, token, raw_kr: dict) -> tuple[int, list]
     items, total = [], 0
     if "acnt_evlt_remn_indv_tot" not in (raw_kr or {}):
         raise RuntimeError("kt00018 에 acnt_evlt_remn_indv_tot 없음 → 직접관리 평가금 산출 불가")
-    for row in raw_kr.get("acnt_evlt_remn_indv_tot") or []:
+    kr_rows = raw_kr.get("acnt_evlt_remn_indv_tot") or []
+    # 국내는 통합ETF 봇 종목이 아닌 보유 전부가 직접관리다(주문기와 같은 함수, 2026-12-26)
+    kr_manual = live_order.kr_manual_tickers({str(r.get("stk_cd", "")).lstrip("A").strip() for r in kr_rows})
+    for row in kr_rows:
         ticker = str(row.get("stk_cd", "")).lstrip("A").strip()
-        if ticker not in live_order.MANUAL_STOCKS_2X:
+        if ticker not in kr_manual:
             continue
         qty = int(str(row.get("rmnd_qty", "0")).replace(",", "").strip() or 0)
         price = int(str(row.get("cur_prc", "0")).replace(",", "").strip() or 0)
@@ -116,6 +120,10 @@ def _manual_managed_value_krw(fx_order, token, raw_kr: dict) -> tuple[int, list]
             raise RuntimeError(f"직접관리 US {ticker} 원화평가금(evlt_amt_krw) 비정상")
         items.append({"market": "US", "ticker": ticker, "qty": qty, "krw": int(amt)})
         total += int(amt)
+    for it in live_order.tr_us.deduction_items(token, us_data.get("result_list") or [],
+                                               lambda: usd_rate, live_order.is_us_protected_ticker):
+        items.append({"market": "US", "ticker": f"TR {it['ticker']}", "qty": it["qty"], "krw": it["krw"]})
+        total += it["krw"]
     return total, items
 
 
@@ -155,7 +163,7 @@ def _load_combined_asset_8042() -> tuple[int, float, int, int]:
         if usd_rate is None:
             raise RuntimeError("USD rate unavailable from ust21120/ust31301; stop rebalancing file generation")
         total = int(snap["combined_total_krw"])
-        manual, manual_items = _manual_managed_value_krw(fx_order, token, snap.get("raw_kr") or {})
+        manual, manual_items = _manual_managed_value_krw(fx_order, token, snap.get("raw_kr") or {}, usd_rate)
 
         # 투자가능자산 = 이 전략이 실제로 회전시킬 수 있는 자산만.
         #   (국내주식 − 직접관리 KR) + 원화예수금 + USD예수금 + (USD주식 − 직접관리 US)
@@ -254,8 +262,9 @@ def _load_actual_8042_positions() -> dict:
         for row in d.get("us_holdings", []):
             if row.get("tag") == "통합ETF":
                 tk = str(row.get("ticker", "")).strip()
-                if tk:
-                    qty_map[tk] = qty_map.get(tk, 0) + int(row.get("quantity", 0))
+                if tk:      # 같은 종목을 미국 TR 도 들고 있으면 그 수량은 뺀다
+                    qty_map[tk] = (qty_map.get(tk, 0) + int(row.get("quantity", 0))
+                                   - int(row.get("tr_quantity") or 0))
     except Exception as e:
         print(f"[연금(YP)실잔고] 읽기 실패(무시): {e}")
     return qty_map

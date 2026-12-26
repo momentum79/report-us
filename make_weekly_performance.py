@@ -816,7 +816,8 @@ def check_position_drift(verbose=True):
 
     # TR 자체장부 미청산분도 실제 보유이므로 합산한다.
     for filename, acct in (("tr_ledger_2773_KR.json", "2773"),
-                           ("tr_ledger_1887_US.json", "1887")):
+                           ("tr_ledger_1887_US.json", "1887"),
+                           ("tr_ledger_8042_US.json", "8042")):     # 2026-12-26~ 미국 TR 신규매수
         path = os.path.join(TR_LEDGER_DIR, filename)
         if not os.path.exists(path):
             continue
@@ -982,7 +983,7 @@ def build_tr_ledger_round_trips():
     trips = []
     cutoff = CUTOFF_DATE if realize_active() else None
     carry = []
-    for filename in ("tr_ledger_2773_KR.json", "tr_ledger_1887_US.json"):
+    for filename in ("tr_ledger_2773_KR.json", "tr_ledger_1887_US.json", "tr_ledger_8042_US.json"):
         path = os.path.join(TR_LEDGER_DIR, filename)
         if not os.path.exists(path):
             continue
