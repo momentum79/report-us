@@ -60,6 +60,20 @@
     .rchart { height:120px; }
   }
 
+[hidden]{display:none!important}
+.chart-grid{--gap:12px;--mid:12px;--w:calc((100% - 3*var(--gap) - var(--mid))/4)}
+.chart-grid>.chart-card:nth-child(4n+2){margin-left:0}
+@media(min-width:769px){.chart-grid{grid-template-columns:var(--w) calc(var(--w) + var(--mid)) var(--w) var(--w);gap:var(--gap)}
+ .chart-grid>.chart-card.c2{margin-left:var(--mid)}}
+.bar{position:sticky;top:0;z-index:20;background:#f0f2f5;padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.bar select,.bar button{font-size:14px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer}
+#cnt{font-weight:700;color:#334155}
+.bdg{font-size:10px;font-weight:700;background:#e0ecff;color:#1d4ed8;border-radius:4px;padding:1px 5px;flex:none}
+.chart-title{overflow:hidden}.nm{overflow:hidden;text-overflow:ellipsis;min-width:40px}
+.tk{flex:none;font-size:15px;font-weight:800;color:#0f172a}.tk~.nm{min-width:0;font-weight:400;color:#64748b}.chart-title .ms{color:#64748b;flex:none}
+.chart-card{content-visibility:auto;contain-intrinsic-size:auto 500px}
+.chart-card.zoom{outline:2px solid #3498db}
+
 .upd{font-size:13px;font-weight:700;color:#334155;margin-bottom:8px}
 .old{color:#dc2626!important;font-weight:700}
 .tbl{overflow-x:auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:1480px}
@@ -78,7 +92,6 @@
 .tbl td:not(:first-child),.tbl thead th:not(:first-child){padding-left:4px}
 .tbl .up,.tbl .up button{color:#16a34a}.tbl .dn,.tbl .dn button,.tbl .dn .z{color:#dc2626}
 .tbl th.ds,.tbl tbody td.ds,.tbl thead td.ds{text-align:left;padding-left:20px!important}.tbl td.ds,.tbl .cnt td.ds{font-weight:400;color:#475569}
-[hidden]{display:none!important}
 #tr{font-weight:700;color:#1d4ed8}#tr.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
 .pop{box-sizing:border-box;max-width:1480px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:10px 14px}
 .pop .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -90,17 +103,8 @@
 .sec{grid-column:1/-1;position:sticky;top:var(--bar,46px);z-index:15;background:#1e3a5f;color:#fff;font-weight:700;font-size:15px;border-radius:6px;padding:8px 12px;margin-top:10px}
 .sec span{font-weight:400;font-size:13px;opacity:.85}
 .hint{font-size:12px;color:#64748b;margin:8px 2px}
-.bar{position:sticky;top:0;z-index:20;background:#f0f2f5;padding:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
-.bar select,.bar button{font-size:14px;padding:5px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer}
-#cnt{font-weight:700;color:#334155}
-.bdg{font-size:10px;font-weight:700;background:#e0ecff;color:#1d4ed8;border-radius:4px;padding:1px 5px;flex:none}
 .mk{flex:none;font-size:11px;font-weight:700;line-height:1;color:#fff;border-radius:3px;padding:3px 4px}
 .dak{background:#7c3aed}.rus{background:#ea580c}
-.chart-title{overflow:hidden}.nm{overflow:hidden;text-overflow:ellipsis;min-width:40px}
-.tk{flex:none;font-size:15px;font-weight:800;color:#0f172a}.tk~.nm{min-width:0;font-weight:400;color:#64748b}.chart-title .ms{color:#64748b;flex:none}
-.chart-grid>.chart-card:nth-child(4n+2){margin-left:0}
-.chart-card{content-visibility:auto;contain-intrinsic-size:auto 500px}
-.chart-card.zoom{outline:2px solid #3498db}
 @media(max-width:768px){.tbl table{font-size:13px}.tbl th,.tbl td{padding:7px 8px}.board{margin-right:-28px}}
 @media(max-width:767px){.tbl th.ds,.tbl tbody td.ds,.tbl thead td.ds{padding-left:8px!important;font-size:11px}}
 @media screen and (max-width:950px) and (orientation:landscape) and (hover:none) and (pointer:coarse){.top-nav-container,.top-nav{display:none!important}}
@@ -110,11 +114,11 @@
 <a href="main_hub.html" class="nav-item">상황판</a>
 <a href="order.html" class="nav-item">주문</a>
 <a href="summary.html" class="nav-item">요약</a>
-<a href="danta_chart.html" class="nav-item">단타</a>
 <a href="kr_chart.html" class="nav-item">차트</a>
 <a href="tr_chart.html" class="nav-item active">TR차트</a>
 <a href="binance_chart.html" class="nav-item">바이낸차트</a>
 <a href="us_summary.html" class="nav-item">미국요약</a>
+<a href="danta_chart.html" class="nav-item">단타</a>
 </div></div>
 <h1>📈 TR차트 (TradingView 스캔 신호)</h1>
 <div class="upd" id="upd">불러오는 중...</div>
@@ -418,6 +422,45 @@ function renderCard(card, raw, isKr){
 
 
 const $=id=>document.getElementById(id);
+let cards=[],live=new Map(),done=true,MOBILE=false,KEEP=Infinity,queued=false;
+const AHEAD=3;                              // 위아래 이만큼의 화면을 미리 그린다
+function drop(c){const chs=live.get(c);if(!chs)return;live.delete(c);
+  chs.forEach(([ch])=>{const k=ALL_CHARTS.findIndex(x=>x[0]===ch);if(k>=0)ALL_CHARTS.splice(k,1);try{ch.remove();}catch(e){}});
+  c.querySelector('.legend').style.display='none';}
+function draw(c){
+  if(live.has(c)||!c._rows.length)return;
+  const k=ALL_CHARTS.length,p=ALL_PRIMS.length;
+  renderCard(c.querySelector('.cwrap'),c._rows,c._kr);
+  const chs=ALL_CHARTS.slice(k);
+  // 휠은 페이지 스크롤이 우선. 차트를 클릭하면 그 차트만 휠 확대, 마우스가 나가면 해제
+  chs.forEach(([ch])=>ch.applyOptions({handleScroll:{mouseWheel:false},handleScale:{mouseWheel:false}}));
+  ALL_PRIMS.length=p;live.set(c,chs);
+}
+function clear(){[...live.keys()].forEach(drop);live=new Map();cards=[];$('grid').textContent='';}
+function startGrid(){clear();done=false;MOBILE=IS_TOUCH||innerWidth<=768;KEEP=MOBILE?5:Infinity;}   // 폰은 5화면보다 먼 차트를 지워 메모리를 아낀다
+// k = 묶음 안에서 몇 번째(0부터, 2열이면 왼쪽을 벌린다), kr = 가격을 정수로, title = 제목 줄 html, last = 마지막 일봉 날짜
+function newCard(k,rows,kr,title,last){
+  const c=document.createElement('div');c.className='chart-card'+(k%4===1?' c2':'');c._rows=rows;c._kr=kr;
+  c.innerHTML='<div class="chart-title">'+title+`<span class="ms" title="마지막 일봉">${last.slice(5)}</span></div>`+
+   (rows.length?'<div class="cwrap"><div class="chartbox"><div class="legend"></div><div class="cchart"></div></div><div class="rlab">RSI(14)</div><div class="rchart"></div></div>':'<div class="empty">일봉 없음</div>');
+  const zoom=on=>{const chs=live.get(c);if(!chs)return;c.classList.toggle('zoom',on);chs.forEach(([ch])=>ch.applyOptions({handleScale:{mouseWheel:on}}));};
+  if(!MOBILE){c.addEventListener('click',()=>zoom(true));c.addEventListener('mouseleave',()=>zoom(false));}
+  $('grid').appendChild(c);cards.push(c);return c;
+}
+const dist=c=>{const r=c.getBoundingClientRect();return r.bottom<0?-r.bottom:r.top>innerHeight?r.top-innerHeight:0;};
+function tick(){
+  queued=false;if(done&&KEEP===Infinity)return;       // 다 그렸으면 스크롤 때 할 일이 없다
+  const ds=cards.map(c=>[dist(c),c]);
+  ds.forEach(([d,c])=>{if(d===0)draw(c);});           // 보이는 건 이번 프레임에 바로
+  if(KEEP<Infinity)ds.forEach(([d,c])=>{if(d>KEEP*innerHeight)drop(c);});
+  const end=performance.now()+10,todo=ds.filter(([d,c])=>!live.has(c)&&c._rows.length&&(KEEP===Infinity||d<=AHEAD*innerHeight)).sort((x,y)=>x[0]-y[0]);
+  let k=0;while(k<todo.length&&performance.now()<end)draw(todo[k++][1]);
+  if(k<todo.length)want();else done=true;
+}
+function want(){if(!queued){queued=true;requestAnimationFrame(tick);}}
+addEventListener('scroll',want,{passive:true});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if($('grid').hidden)return;ALL_CHARTS.forEach(([ch,el])=>ch.applyOptions({width:el.clientWidth,height:el.clientHeight}));want();},150);});
+
 let M=null,ITEMS=[],BUYS=new Set(),src='';                 // src = 표에서 누른 열(코스피·SP500 등), 목록으로 고르면 풀린다
 const MK={ALL:'전체 시장',KR:'한국',US:'미국',UP:'업비트',BN:'바이낸스'};
 const OLD_H=26;                             // 하루 한 번은 스캔하므로 26시간 넘으면 지난 데이터
@@ -526,43 +569,22 @@ function rowsOf(it){
     if(TS[p.t[i]])r.push(TS[p.t[i]]);out.push(r);}
   return it.d=out;
 }
-let cards=[],live=new Map(),done=true,MOBILE=false,KEEP=Infinity,queued=false;
-const AHEAD=3;                              // 위아래 이만큼의 화면을 미리 그린다
-function drop(c){const chs=live.get(c);if(!chs)return;live.delete(c);
-  chs.forEach(([ch])=>{const k=ALL_CHARTS.findIndex(x=>x[0]===ch);if(k>=0)ALL_CHARTS.splice(k,1);try{ch.remove();}catch(e){}});
-  c.querySelector('.legend').style.display='none';}
-function draw(c){
-  if(live.has(c)||!c._rows.length)return;
-  const k=ALL_CHARTS.length,p=ALL_PRIMS.length;
-  renderCard(c.querySelector('.cwrap'),c._rows,c._it.m==='KR'||(c._it.m==='UP'&&c._rows.at(-1)[4]>=100));
-  const chs=ALL_CHARTS.slice(k);
-  // 휠은 페이지 스크롤이 우선. 차트를 클릭하면 그 차트만 휠 확대, 마우스가 나가면 해제
-  chs.forEach(([ch])=>ch.applyOptions({handleScroll:{mouseWheel:false},handleScale:{mouseWheel:false}}));
-  ALL_PRIMS.length=p;live.set(c,chs);
-}
-function clear(){[...live.keys()].forEach(drop);live=new Map();cards=[];$('grid').textContent='';}
 function show(){
   trendOff();
-  clear();done=false;MOBILE=IS_TOUCH||innerWidth<=768;KEEP=MOBILE?5:Infinity;    // 폰은 5화면보다 먼 차트를 지워 메모리를 아낀다
+  startGrid();
   const mk=$('mk').value,sg=$('sg').value;
   $('board').hidden=true;$('back').hidden=false;
   const list=ITEMS.filter(i=>hit(i,mk,src,sg));
   $('cnt').textContent=(src?src+' · ':'')+(sg==='EACH'?'신호별 · ':sg==='BUY'?'매수신호 · ':sg?sg+' · ':'')+list.length+'종목';
   document.documentElement.style.setProperty('--bar',document.querySelector('.bar').offsetHeight+'px');
-  const add=it=>{
-    const c=document.createElement('div');c.className='chart-card';c._it=it;c._rows=rowsOf(it);
+  const add=(it,k)=>{
     // 미국·코인 = 티커(안 잘림) → 러 배지 → 이름(길면 잘림). 한국 = 닥 배지 → 이름 → 코드
     const tk=it.m==='KR'?'':it.m==='UP'?it.s.replace(/KRW$/,''):it.m==='BN'?it.s.replace(/USDT(\.P)?$/,''):it.s;
-    c.innerHTML='<div class="chart-title">'+(tk?'<span class="tk"></span>':'')+(it.src.includes('코스닥150')?'<span class="mk dak" title="코스닥">닥</span>':'')+
-     (it.src.includes('러셀2000')?'<span class="mk rus" title="러셀2000">러</span>':'')+'<span class="nm"></span>'+
-     it.sig.map(s=>`<span class="bdg">${s}</span>`).join('')+`<span class="ms" title="마지막 일봉">${it.last.slice(5)}</span></div>`+
-     (c._rows.length?'<div class="cwrap"><div class="chartbox"><div class="legend"></div><div class="cchart"></div></div><div class="rlab">RSI(14)</div><div class="rchart"></div></div>':'<div class="empty">일봉 없음</div>');
-    const nm=!tk?it.n+' '+it.s:it.n===it.s?'':it.n.split(' / ')[0];
+    const d=rowsOf(it),nm=!tk?it.n+' '+it.s:it.n===it.s?'':it.n.split(' / ')[0];
+    const c=newCard(k,d,it.m==='KR'||(it.m==='UP'&&d.length>0&&d.at(-1)[4]>=100),(tk?'<span class="tk"></span>':'')+(it.src.includes('코스닥150')?'<span class="mk dak" title="코스닥">닥</span>':'')+
+     (it.src.includes('러셀2000')?'<span class="mk rus" title="러셀2000">러</span>':'')+'<span class="nm"></span>'+it.sig.map(s=>`<span class="bdg">${s}</span>`).join(''),it.last);
     if(tk)c.querySelector('.tk').textContent=tk;
-    c.querySelector('.nm').textContent=nm;c.querySelector('.chart-title').title=(tk?tk+' ':'')+nm+' / '+it.src.join(', ');
-    const zoom=on=>{const chs=live.get(c);if(!chs)return;c.classList.toggle('zoom',on);chs.forEach(([ch])=>ch.applyOptions({handleScale:{mouseWheel:on}}));};
-    if(!MOBILE){c.addEventListener('click',()=>zoom(true));c.addEventListener('mouseleave',()=>zoom(false));}
-    $('grid').appendChild(c);cards.push(c);};
+    c.querySelector('.nm').textContent=nm;c.querySelector('.chart-title').title=(tk?tk+' ':'')+nm+' / '+it.src.join(', ');};
   if(sg!=='EACH')list.forEach(add);
   else M.sigs.forEach(s=>{                    // 신호 이름 -> 그 신호 차트들 -> 다음 신호 ... (신호가 여럿인 종목은 여러 번 나온다)
     const g=list.filter(i=>i.sig.includes(s));if(!g.length)return;
@@ -570,19 +592,6 @@ function show(){
   scrollTo(0,0);tick();
 }
 function home(){trendOff();clear();done=true;src='';$('board').hidden=false;$('back').hidden=true;$('cnt').textContent='';options('','');scrollTo(0,0);}
-const dist=c=>{const r=c.getBoundingClientRect();return r.bottom<0?-r.bottom:r.top>innerHeight?r.top-innerHeight:0;};
-function tick(){
-  queued=false;if(done&&KEEP===Infinity)return;       // 다 그렸으면 스크롤 때 할 일이 없다
-  const ds=cards.map(c=>[dist(c),c]);
-  ds.forEach(([d,c])=>{if(d===0)draw(c);});           // 보이는 건 이번 프레임에 바로
-  if(KEEP<Infinity)ds.forEach(([d,c])=>{if(d>KEEP*innerHeight)drop(c);});
-  const end=performance.now()+10,todo=ds.filter(([d,c])=>!live.has(c)&&c._rows.length&&(KEEP===Infinity||d<=AHEAD*innerHeight)).sort((x,y)=>x[0]-y[0]);
-  let k=0;while(k<todo.length&&performance.now()<end)draw(todo[k++][1]);
-  if(k<todo.length)want();else done=true;
-}
-function want(){if(!queued){queued=true;requestAnimationFrame(tick);}}
-addEventListener('scroll',want,{passive:true});
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(popBack)return;ALL_CHARTS.forEach(([ch,el])=>ch.applyOptions({width:el.clientWidth,height:el.clientHeight}));want();},150);});
 const pick=()=>$('mk').value||$('sg').value?show():home();
 $('mk').onchange=()=>{src='';options($('mk').value,$('sg').value);pick();};
 $('sg').onchange=pick;$('back').onclick=home;
