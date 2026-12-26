@@ -988,13 +988,19 @@ def build_vixetf_card_html():
     if d and d.get("rows"):
         for r in d["rows"]:
             lv = r.get("level", "wait")
-            rows += (f'<tr class="vx-{lv}"><td class="vx-tk">{r.get("ticker","")}</td>'
-                     f'<td class="vx-hold">{r.get("hold","")}</td><td class="vx-exit">{r.get("exit","")}</td></tr>')
+            wt = f'{r["weight"]:g}%' if r.get("weight") else "-"
+            qty = f'{r["qty"]:,}{r.get("unit","")}' if r.get("qty") else "-"      # 대기·현금 = 들고 있을 수량 없음
+            rows += (f'<tr class="vx-{lv}"><td class="vx-tk">{r.get("ticker","")}</td><td class="vx-wt">{wt}</td>'
+                     f'<td class="vx-hold">{r.get("hold","")}</td><td class="vx-qty">{qty}</td>'
+                     f'<td class="vx-exit">{r.get("exit","")}</td></tr>')
         bar = d.get("bar", "")
         stale = ' <span class="vx-stale">데이터 미확정</span>' if d.get("stale") else ""
         foot = f'VIX {d.get("vix","-")} · sco {d.get("vix_sco","-")} · {bar[5:].replace("-","/")} 종가{stale}'
+        krw = (d.get("sizing") or {}).get("capital_krw")
+        if krw:                                          # 수량은 실제 잔고가 아니라 이 금액을 규칙대로 나눴을 때 값
+            foot += f' · 수량 {krw / 1e8:g}억 기준(VX=미니)'
     else:
-        rows = '<tr><td colspan="3" class="vx-exit">vix_etf_alert.py 실행 전</td></tr>'
+        rows = '<tr><td colspan="5" class="vx-exit">vix_etf_alert.py 실행 전</td></tr>'
         foot = ""
     vco = (term or {}).get("vco")
     vco_txt = f"{vco:+.1f}" if isinstance(vco, (int, float)) else "-"
@@ -1037,7 +1043,7 @@ def build_vixetf_card_html():
       <div class="meta" style="margin-bottom: 5px;">{foot or "&nbsp;"}</div>
       <div class="section-title">VIX 4종 (QLD · VX선물 · ZVOL · SVXY)</div>
       <table class="trend-table vixetf-table">
-        <thead><tr><th>전략</th><th>보유</th><th>청산 / 다음</th></tr></thead>
+        <thead><tr><th>전략</th><th>비중</th><th>보유</th><th>수량</th><th>청산 / 다음</th></tr></thead>
         <tbody>{rows}</tbody>
       </table>
     </div>
@@ -1487,7 +1493,13 @@ body {{
   min-width: 260px;
 }}
 .vixetf-table {{ min-width: 260px; }}
-.vixetf-table td {{ padding: 4px 10px; font-size: 13px; }}
+.trend-table.vixetf-table th {{ padding: 5px 4px; white-space: nowrap; }}
+.trend-table.vixetf-table td {{ padding: 4px 4px; font-size: 13px; }}   /* 5칸이라 촘촘히 (모바일 .trend-table td 보다 우선) */
+.trend-table.vixetf-table tr > :first-child {{ padding-left: 8px; }}
+.trend-table.vixetf-table tr > :last-child {{ padding-right: 8px; }}
+.vixetf-table td.vx-wt, .vixetf-table td.vx-qty {{ color: #2c3e50; font-size: 12px; white-space: nowrap; }}
+.vixetf-table td.vx-qty {{ font-weight: 700; }}
+.vixetf-table td.vx-tk {{ white-space: nowrap; }}
 .vixetf-table td.vx-tk {{ font-weight: 700; color: #2c3e50; }}
 .vixetf-table td.vx-hold {{ font-weight: 700; white-space: nowrap; }}
 .vixetf-table td.vx-exit {{ text-align: left; color: #555; font-size: 12px; white-space: nowrap; }}
