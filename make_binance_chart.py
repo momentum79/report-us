@@ -97,6 +97,15 @@ def pct(item, key):
     return f'<td class="{"up" if v > 0 else "dn" if v < 0 else ""}">{v:+,.1f}%{warn}</td>'
 
 
+def day_cell(sym, coin):
+    """당일 등락률(KST 09:00 시작가 대비). 여기 값은 만든 시각 기준이고, 페이지가 열리면 브라우저가 새 값으로 바꾼다."""
+    if coin is None or coin.empty:
+        return f'<td class="d1 na" data-sym="{sym}">N/A</td>'
+    o, c = coin["Open"].iloc[-1], coin["Close"].iloc[-1]
+    v = (c / o - 1) * 100
+    return f'<td class="d1 {"up" if v > 0 else "dn" if v < 0 else ""}" data-sym="{sym}">{v:+,.1f}%</td>'
+
+
 def main() -> int:
     t0 = time.time()
     rank = json.loads(RANK.read_text(encoding="utf-8"))
@@ -149,7 +158,8 @@ def main() -> int:
         market[code] = mk
         name = html.escape(i["name"])
         rows.append(f'<tr><td>{i["rank"]}</td><td class="tk" data-ticker="{code}" data-v4-market="{mk}" data-name="{name} · {what}">{sym}</td>'
-                    f'<td class="l">{name}</td><td class="l">{html.escape(i["category"])}</td>'
+                    + day_cell(sym, coin)
+                    + f'<td class="l">{name}</td><td class="l">{html.escape(i["category"])}</td>'
                     + "".join(pct(i, k) for k in ("1w", "1m", "3m", "6m", "12m"))
                     + f'<td class="vol">{i["avg7_amount_eok"]:,.0f}</td></tr>')
     if len(empty) > len(items) * 0.3:
@@ -195,6 +205,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 .tbl .l,.tbl td.tk{text-align:left}
 .tbl td.tk{font-size:inherit;font-weight:700;color:#1d4ed8;cursor:pointer}.tbl td.tk:hover{background:#dbeafe}
 .tbl .up{color:#dc2626}.tbl .dn{color:#2563eb}.tbl .na{color:#94a3b8}.wn{color:#ea580c;margin-left:1px}.tbl .vol{font-weight:700}
+.tbl .d1{font-weight:700}
 .hint{font-size:12px;color:#64748b;margin:8px 2px;line-height:1.6}
 @media(max-width:768px){.board{margin-right:-28px}}
 @media(max-width:767px){.tbl table{font-size:13px}.tbl th,.tbl td{padding:8px 7px}
@@ -204,19 +215,33 @@ TEMPLATE = r"""<!DOCTYPE html>
 __NAV__
 </div></div>
 <h1>📊 바이낸차트 (바이낸스 TradFi 거래대금 순위)</h1>
-<div class="upd" id="upd">순위: __RANKED__ · 차트: __MADE__ · 7일 평균 __MIN__억 이상 __N__종목</div>
+<div class="upd" id="upd">순위: __RANKED__ · 차트: __MADE__ · 7일 평균 __MIN__억 이상 __N__종목 · 당일: <span id="d1t">__MADE__</span></div>
 <div class="bar"><button id="vw">📈 차트 표시</button><span id="cnt"></span></div>
-<div class="board" id="board"><div class="tbl"><table><thead><tr><th>순위</th><th class="l">티커</th><th class="l">종목명</th><th class="l">분류</th><th>1W</th><th>1M</th><th>3M</th><th>6M</th><th>12M</th><th>7vol(억)</th></tr></thead>
+<div class="board" id="board"><div class="tbl"><table><thead><tr><th>순위</th><th class="l">티커</th><th>당일</th><th class="l">종목명</th><th class="l">분류</th><th>1W</th><th>1M</th><th>3M</th><th>6M</th><th>12M</th><th>7vol(억)</th></tr></thead>
 <tbody>
 __ROWS__
 </tbody></table></div>
 <div class="hint">티커에 마우스를 올리면(폰은 누르면) 차트가 나옵니다. 본주가 있으면 본주, 금·원유처럼 없으면 바이낸스 코인 차트입니다.<br>
-수익률은 바이낸스 코인 가격 기준, 7vol은 __PERIOD__ 하루 평균 거래대금입니다. <b class="wn">!</b> = 주식분할 등으로 가격이 끊겨 맞지 않는 수익률.</div></div>
+당일은 한국시간 오전 9시 시작가 대비이고 1분마다 새로 받습니다(바이낸스가 막힌 곳에서는 위에 적힌 시각의 값). 수익률은 모두 바이낸스 코인 가격 기준, 7vol은 __PERIOD__ 하루 평균 거래대금입니다. <b class="wn">!</b> = 주식분할 등으로 가격이 끊겨 맞지 않는 수익률.</div></div>
 <div class="chart-grid" id="grid" hidden></div>
 <script>
 __CORE__
 // 순위는 주말에 한 번 바뀐다. 9일이 넘으면 지난 데이터로 표시
 if(Date.now()-Date.parse('__RANKED__'.replace(' ','T')+':00+09:00')>9*864e5)document.getElementById('upd').insertAdjacentHTML('beforeend',' <span class="old">⚠ 지난 순위 (주말 마스터 실행 필요)</span>');
+// ── 당일 등락률 ── 바이낸스 일봉(09:00 KST 시작)을 직접 받아 1분마다 갱신. 못 받은 칸은 먼저 있던 값을 둔다
+async function day1(){
+  if(document.hidden)return;
+  const ok=await Promise.all([...document.querySelectorAll('td.d1')].map(async td=>{
+    try{
+      const r=await fetch('https://fapi.binance.com/fapi/v1/klines?interval=1d&limit=1&symbol='+encodeURIComponent(td.dataset.sym));
+      if(!r.ok)return false;
+      const k=(await r.json())[0],v=(k[4]/k[1]-1)*100;
+      if(!isFinite(v))return false;
+      td.textContent=(v<0?'':'+')+v.toFixed(1)+'%';td.className='d1 '+(v>0?'up':v<0?'dn':'');return true;
+    }catch(e){return false;}}));
+  if(ok.length&&ok.every(Boolean))document.getElementById('d1t').textContent=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Seoul'});
+}
+day1();setInterval(day1,60000);document.addEventListener('visibilitychange',day1);
 </script>
 __POPUP__
 <script>
