@@ -6,11 +6,12 @@ make_trade_daily_home.py ── 자동일지차트 첫 화면 '날짜별' (2026-
 아래: 고른 날짜의 매매차트를 메뉴(성과 tag)별로 쫙 펼침. 날짜 줄을 누르면 그 날짜로 바뀐다.
       일봉 봇 묶음을 먼저, 5분봉 메뉴(2X단타·삼닉v3·저사다리 …)는 맨 끝에 따로.
 
-손익 숫자의 원천 = 0order/0_trade_master.py 의 Watcher 를 그대로 불러서 '수익금 칸'을
-  날짜(달력일)·시장별로 더한다 — MASTER 창 daily_pnl_lines() 와 같은 규칙(매도·dup 제외).
-  그래서 창과 웹이 늘 같다. 주식은 주문접수 기준(MASTER 와 동일), 체결 기준인 주간성과와 다를 수 있다.
+손익 숫자의 원천 = 0order/0_trade_master.py 의 Watcher 와 auto_pnl_by_day() 를 그대로 부른다.
+  그래서 창과 웹이 늘 같다. 자동매매만이고, 주식은 증권사 실현손익 중 봇이 판 몫이다(2026-12-27).
+  수동매매를 포함한 전체 손익은 MASTER 창에만 있다(이 페이지는 공개 웹이라 싣지 않음).
 월별은 봇 로그가 지워져도 남도록 report-us/daily_pnl_history.json 에 날마다 쌓는다:
   최근 7일은 매번 다시 쓰고, 그보다 옛날은 처음 한 번만 적고 얼린다(로그가 잘려 작아지는 걸 막음).
+  단 국내·미국은 증권사 값이 확정된 날이면 옛날 것도 그 값으로 맞춘다.
 보유 코인 2줄 = coin/0txt/holdings_coin.json 스냅샷(코인 마스터 슬롯마다 갱신). API 호출 없음.
 
 카드 = 게시판 차트 페이지를 iframe 으로 띄운다(?card=1&focus=날짜). 차트 데이터를 따로 저장하지
@@ -48,23 +49,19 @@ def _load_master():
 
 
 def master_pnl_by_day():
-    """MASTER Watcher 로 전 기록을 읽어 {date: {시장: 금액}}, usdkrw."""
+    """MASTER Watcher 로 전 기록을 읽어 {date: {시장: 금액}}, usdkrw, 증권사 값이 확정된 날짜 판정 함수."""
     tm = _load_master()
     w = tm.Watcher(ROOT_DIR)
     w.poll()
-    by_day = {}
-    for e in w.events:
-        if e.side != "SELL" or e.kind not in ("fill", "order") or e.dup:
-            continue
-        v = tm.pnl_amount(e)
-        if v is None:
-            continue
-        d = e.ts.strftime("%Y-%m-%d")
-        by_day.setdefault(d, {})
-        by_day[d][e.market] = by_day[d].get(e.market, 0.0) + v
+    store = tm.TotalStore(ROOT_DIR)
+    store.run()                                        # 증권사 실현손익 새로 받기(조회 전용). 실패하면 직전 값
+    by_day, _pending = tm.auto_pnl_by_day(w.events, store)
     if w.errors:
         print(f"     [손익] MASTER 기록원 오류 {len(w.errors)}건 (나머지는 정상 집계)")
-    return by_day, tm.load_usdkrw(ROOT_DIR)
+
+    def settled(d):
+        return all(store.covers(d, mkt, a) for mkt in ("국내", "미국") for a in tm.TOTAL_ACCTS)
+    return by_day, tm.load_usdkrw(ROOT_DIR), settled
 
 
 def _load_history():
@@ -96,8 +93,19 @@ def _save_history(hist):
     os.replace(tmp, HISTORY_JSON)
 
 
-def update_history(by_day, fx, today):
+def update_history(by_day, fx, today, settled=lambda d: False):
     hist = _load_history()
+    for d, row in list(hist.items()):                  # 옛날 국내·미국 칸을 확정된 증권사 값으로 맞춘다
+        if not settled(d):
+            continue
+        for k in ("국내", "미국"):
+            v = (by_day.get(d) or {}).get(k)
+            if v is None:
+                row.pop(k, None)
+            else:
+                row[k] = round(v, 2)
+        if not any(k != "fx" for k in row):
+            del hist[d]
     fresh_from = (today - timedelta(days=FREEZE_DAYS)).strftime("%Y-%m-%d")
     for d, m in by_day.items():
         if d > today.strftime("%Y-%m-%d"):
@@ -320,7 +328,7 @@ tr.nogo td.d{color:#b0b4ba}
 <body>
 <div class="top">
   <div class="box">
-    <h2>일별 손익 <small>최근 __NDAYS__일 · 수익금 칸 합계 · __FX__ · 주식은 주문접수 기준 · 날짜 누르면 아래 차트 · 글자 = 지수 coloryp(L/G/M중립/P/R · 한국 KODEX200 · 미국 QQQ · 코인 BTC)</small></h2>
+    <h2>일별 손익 <small>최근 __NDAYS__일 · 자동매매 · __FX__ · 날짜 누르면 아래 차트 · 글자 = 지수 coloryp(L/G/M중립/P/R · 한국 KODEX200 · 미국 QQQ · 코인 BTC)</small></h2>
     <table><thead><tr><th>날짜</th><th>합계</th><th class="mk">한국</th><th class="mk">미국</th><th class="mk">업비트</th><th class="mk">바낸</th><th class="mk">차트</th></tr></thead>
     <tbody>__DAYROWS__</tbody></table>
     __HOLD__
@@ -420,11 +428,11 @@ def build(day_cards, boards):
     """day_cards = make_trade_chart_boards.DAY_CARDS, boards = BOARDS. → OUT_HTML 경로."""
     now = datetime.now()
     try:
-        by_day, fx = master_pnl_by_day()
+        by_day, fx, settled = master_pnl_by_day()
     except Exception as e:                       # noqa: BLE001 - 손익표가 죽어도 차트는 나온다
         print(f"     [WARN] MASTER 손익 집계 실패: {type(e).__name__}: {e}")
-        by_day, fx = {}, None
-    hist = update_history(by_day, fx, now) if by_day else _load_history()
+        by_day, fx, settled = {}, None, None
+    hist = update_history(by_day, fx, now, settled) if by_day else _load_history()
     days = [(now - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(PNL_DAYS - 1, -1, -1)]
     first = min(hist) if hist else ""
     month_note = (f"기록 시작 {first} — 그 전 달은 일부 시장만 있다(봇 로그가 남아 있는 범위)."
