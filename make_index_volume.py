@@ -41,6 +41,76 @@ THRESHOLD_TRADE_AMOUNT = 10_000 * 100
 
 
 # ======================= 테마명 축약 규칙 ==========================
+# 오른쪽 칸: 하승훈 최신 특징테마·매매일지 (2026-12-27). 이미지는 ha_toptrader/live/board.py 가
+# ha_latest.json 한 파일로 잠가서 올리고, 여기서는 풀어서 보여주기만 한다. 열쇠는 연결 링크(#ha=...)를 한 번 열면 그 기기가 기억한다.
+HA_CSS = """
+.ha-wrap { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+.ha-left { min-width: 0; max-width: 1070px; }
+.ha-right { min-width: 0; }
+.ha-imgs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; margin-bottom: 14px; }
+.ha-imgs.journal { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+.ha-imgs.journal a { max-width: 810px; }
+.ha-imgs img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.12); }
+.ha-day { font-size: 12px; color: #7f8c8d; margin: 0 0 5px; }
+.ha-lock { font-size: 12px; color: #95a5a6; margin: 0; }
+@media (max-width: 1400px) {
+  .ha-wrap { display: block; }
+  .ha-left { max-width: none; }
+  .ha-right { margin-top: 24px; }
+}
+"""
+HA_PANEL = """
+<aside class="ha-right" id="haPanel"></aside>
+<script>
+(async () => {
+  const box = document.getElementById('haPanel'), KEY = 'haBoardKey';
+  const link = location.hash.match(/^#ha=([\\w-]+)$/);
+  if (link) {
+    try { localStorage.setItem(KEY, link[1]); } catch {}
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  const load = async u => { const r = await fetch(u + '?t=' + Date.now()); if (!r.ok) throw 0; return r.json(); };
+  let doc;
+  try { doc = await load('ha_latest.json'); }
+  catch { try { doc = await load('https://momentum79.github.io/report-us/ha_latest.json'); } catch { return; } }
+  const bin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function open(pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: bin(doc.salt), iterations: doc.iter},
+      base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    return new Uint8Array(await crypto.subtle.decrypt({name: 'AES-GCM', iv: bin(doc.iv)}, key, bin(doc.data)));
+  }
+  function show(plain) {
+    const n = new DataView(plain.buffer).getUint32(0), head = JSON.parse(new TextDecoder().decode(plain.subarray(4, 4 + n)));
+    let at = 4 + n;
+    box.textContent = '';
+    for (const name of ['theme', 'journal']) {
+      const part = head[name];
+      if (!part) continue;
+      const day = document.createElement('p'), list = document.createElement('div');
+      day.className = 'ha-day';
+      day.textContent = part.date.slice(5) + ' (' + '일월화수목금토'[new Date(part.date + 'T00:00:00').getDay()] + ')';
+      list.className = 'ha-imgs ' + name;
+      for (const [mime, size] of part.images) {
+        const a = document.createElement('a'), im = document.createElement('img');
+        a.href = im.src = URL.createObjectURL(new Blob([plain.subarray(at, at + size)], {type: mime}));
+        a.target = '_blank';
+        a.append(im);
+        list.append(a);
+        at += size;
+      }
+      box.append(day, list);
+    }
+  }
+  let saved = link && link[1];
+  try { saved = saved || localStorage.getItem(KEY); } catch {}
+  try { if (saved) return show(await open(saved)); } catch {}
+  box.innerHTML = '<p class="ha-lock">🔒 연결 안 된 기기</p>';
+})();
+</script>
+"""
+
+
 def get_theme_label(thema_nm):
     # #사용자 필터링 - 코스닥_* 는 예외: _ 뒤 부분을 사용
     # 예: 코스닥_히든챔피언 → 히든챔피언, 코스닥_라이징스타 → 라이징스타
@@ -1108,6 +1178,7 @@ h2 {{
 @media screen and (max-width: 950px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {{
   .top-nav-container, .top-nav {{ display: none !important; }}
 }}
+{HA_CSS}
 /* === Chart Popup (V4) CSS는 build_chart_popup()이 주입 === */
 </style>
 </head>
@@ -1127,6 +1198,7 @@ h2 {{
   데이터: {html.escape(update_time)} &nbsp;|&nbsp; 페이지: {now}
 </p>
 
+<div class="ha-wrap"><div class="ha-left">
 <h2 style="font-size: 1.1em; margin-top: 10px; border-bottom: 1px solid #27ae60; padding-bottom: 5px; color: #27ae60;">
   🎯 주도주(A 그룹) <span style="font-size:0.6em; color:#111; font-weight:normal;">당일 거래대금 1조↑ 실시간 주도 + (네이버테마·KR전종목·KR150) 1개↑ 확인 · 종합점수 60↑ · 급락(누적-7%/당일-5%)·외인기관 동시매도 제외</span>
 </h2>
@@ -1156,6 +1228,9 @@ h2 {{
   📈 거래대금 순위 변화 (오늘) <span style="font-size:0.7em; color:#000; font-weight:normal; margin-left:8px;">+4% & TOP30 진입 종목, 빨간박스:5천억, 빨강노랑: 1조</span>
 </h2>
 <div>{intraday_chart_html}</div>
+</div>
+{HA_PANEL}
+</div>
 
 <script>
 let sortCol = -1;
