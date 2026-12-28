@@ -1,16 +1,16 @@
 {
-    "avg_sco": 3.4,
+    "avg_sco": 2.5,
     "total_cnt": 151,
     "valid_cnt": 150,
     "atr_excl_cnt": 0,
-    "sco_pos": 101,
-    "sco_neg": 49,
-    "sco_strong": 27,
-    "sco_zone_neg": 49,
-    "sco_zone_weak": 59,
-    "sco_zone_mid": 15,
-    "sco_zone_strong": 27,
-    "strong_count": 27,
+    "sco_pos": 93,
+    "sco_neg": 57,
+    "sco_strong": 30,
+    "sco_zone_neg": 57,
+    "sco_zone_weak": 51,
+    "sco_zone_mid": 12,
+    "sco_zone_strong": 30,
+    "strong_count": 30,
     "top3_avg_sco": 15.67,
     "top3_avg_pos": 1.0,
     "kospi_trend": "GREEN",
@@ -20,10 +20,10 @@
     "euro_trend": "-",
     "india_trend": "-",
     "nikkei_trend": "-",
-    "kospi_mult": 0.6,
+    "kospi_mult": 0.4,
     "nasdaq_mult": 0.6,
-    "invest_pct": 60.0,
-    "invest_amount_total": 59999997,
+    "invest_pct": 57.1,
+    "invest_amount_total": 57074187,
     "internal_weights": [
         31.0345,
         28.2132,
@@ -43,8 +43,8 @@
         "053800": 18.62,
         "S": 16.93,
         "064400": 12.54,
-        "136540": 6.27,
-        "042510": 5.64
+        "136540": 5.22,
+        "042510": 3.76
     },
     "top3_tickers": [
         "053800",
@@ -58,19 +58,19 @@
         10,
         10
     ],
-    "ai_core_score": 11.59,
-    "ai_core_dedup_score": 10.0,
-    "ai_core_gap": 1.59,
+    "ai_core_score": 11.43,
+    "ai_core_dedup_score": 9.72,
+    "ai_core_gap": 1.71,
     "ai_core_state": "AI Strong",
     "ai_breadth_state": "Negative",
     "ai_breadth_strong": 5,
-    "ai_breadth_mid": 6,
-    "ai_breadth_weak": 17,
-    "ai_breadth_negative": 6,
+    "ai_breadth_mid": 7,
+    "ai_breadth_weak": 14,
+    "ai_breadth_negative": 8,
     "ai_duplicate_impact": {
         "total_entries": 49,
-        "unique_ticker_count": 38,
-        "duplicate_ratio": 0.2245,
+        "unique_ticker_count": 39,
+        "duplicate_ratio": 0.2041,
         "duplicate_level": "보통",
         "top_contributor": "018260",
         "top_contributor_count": 2,
@@ -93,12 +93,12 @@
             {
                 "ticker": "AVGO",
                 "count": 2,
-                "Signal_sco": 13.75
+                "Signal_sco": 14.0
             },
             {
                 "ticker": "GOOGL",
                 "count": 2,
-                "Signal_sco": 3.0
+                "Signal_sco": 2.5
             }
         ]
     },
@@ -106,31 +106,31 @@
         {
             "basket": "AI_CYBER_SECURITY",
             "basket_name_kr": "AI_사이버보안",
-            "score": 15.57,
+            "score": 15.53,
             "valid_count": 12
         },
         {
             "basket": "AI_DATA_IDENTITY_SECURITY",
             "basket_name_kr": "AI_데이터보안",
-            "score": 14.82,
+            "score": 14.49,
             "valid_count": 9
-        },
-        {
-            "basket": "AI_DATA_PIPELINE_DATABASE",
-            "basket_name_kr": "AI_데이터플랫폼",
-            "score": 13.25,
-            "valid_count": 7
         },
         {
             "basket": "AI_NETWORKING_SWITCH_DPU",
             "basket_name_kr": "AI_네트워크",
-            "score": 13.17,
+            "score": 13.12,
             "valid_count": 5
+        },
+        {
+            "basket": "AI_DATA_PIPELINE_DATABASE",
+            "basket_name_kr": "AI_데이터플랫폼",
+            "score": 12.98,
+            "valid_count": 7
         },
         {
             "basket": "AI_SOFTWARE_PLATFORM",
             "basket_name_kr": "AI_소프트웨어",
-            "score": 11.36,
+            "score": 11.38,
             "valid_count": 7
         }
     ],
@@ -139,7 +139,7 @@
             "ticker": "053800",
             "name": "안랩",
             "Signal_sco": 16.0,
-            "return_3m": 370.43,
+            "return_3m": 448.13,
             "Final_score": 1.0,
             "baskets": [
                 "AI_CYBER_SECURITY",
@@ -150,8 +150,8 @@
             "ticker": "S",
             "name": "S",
             "Signal_sco": 16.0,
-            "return_3m": 45.5,
-            "Final_score": 0.9813,
+            "return_3m": 41.18,
+            "Final_score": 0.9886,
             "baskets": [
                 "AI_CYBER_SECURITY"
             ]
@@ -160,8 +160,19 @@
             "ticker": "064400",
             "name": "LG씨엔에스",
             "Signal_sco": 15.0,
-            "return_3m": 50.43,
-            "Final_score": 0.98,
+            "return_3m": 50.87,
+            "Final_score": 0.9804,
+            "baskets": [
+                "AI_DATA_PIPELINE_DATABASE",
+                "AI_SOFTWARE_PLATFORM"
+            ]
+        },
+        {
+            "ticker": "018260",
+            "name": "삼성에스디에스",
+            "Signal_sco": 15.0,
+            "return_3m": 36.84,
+            "Final_score": 0.9782,
             "baskets": [
                 "AI_DATA_PIPELINE_DATABASE",
                 "AI_SOFTWARE_PLATFORM"
@@ -170,31 +181,20 @@
         {
             "ticker": "136540",
             "name": "윈스",
-            "Signal_sco": 15.0,
-            "return_3m": 149.54,
-            "Final_score": 0.98,
+            "Signal_sco": 14.0,
+            "return_3m": 136.77,
+            "Final_score": 0.9607,
             "baskets": [
                 "AI_CYBER_SECURITY",
                 "AI_DATA_IDENTITY_SECURITY"
             ]
         },
         {
-            "ticker": "018260",
-            "name": "삼성에스디에스",
-            "Signal_sco": 15.0,
-            "return_3m": 40.14,
-            "Final_score": 0.9798,
-            "baskets": [
-                "AI_DATA_PIPELINE_DATABASE",
-                "AI_SOFTWARE_PLATFORM"
-            ]
-        },
-        {
             "ticker": "PANW",
             "name": "PANW",
             "Signal_sco": 16.0,
-            "return_3m": 26.09,
-            "Final_score": 0.9418,
+            "return_3m": 26.21,
+            "Final_score": 0.9603,
             "baskets": [
                 "AI_CYBER_SECURITY",
                 "AI_DATA_IDENTITY_SECURITY"
@@ -203,30 +203,20 @@
         {
             "ticker": "203650",
             "name": "드림시큐리티",
-            "Signal_sco": 13.5,
-            "return_3m": 35.52,
-            "Final_score": 0.9418,
+            "Signal_sco": 13.0,
+            "return_3m": 37.87,
+            "Final_score": 0.9407,
             "baskets": [
                 "AI_CYBER_SECURITY",
                 "AI_DATA_IDENTITY_SECURITY"
             ]
         },
         {
-            "ticker": "ANET",
-            "name": "ANET",
-            "Signal_sco": 16.0,
-            "return_3m": 15.2,
-            "Final_score": 0.9353,
-            "baskets": [
-                "AI_NETWORKING_SWITCH_DPU"
-            ]
-        },
-        {
             "ticker": "FTNT",
             "name": "FTNT",
             "Signal_sco": 15.0,
-            "return_3m": 13.08,
-            "Final_score": 0.9328,
+            "return_3m": 13.47,
+            "Final_score": 0.9376,
             "baskets": [
                 "AI_CYBER_SECURITY"
             ]
@@ -235,13 +225,23 @@
             "ticker": "CSCO",
             "name": "CSCO",
             "Signal_sco": 15.0,
-            "return_3m": 24.27,
-            "Final_score": 0.9227,
+            "return_3m": 22.02,
+            "Final_score": 0.9326,
+            "baskets": [
+                "AI_NETWORKING_SWITCH_DPU"
+            ]
+        },
+        {
+            "ticker": "ANET",
+            "name": "ANET",
+            "Signal_sco": 16.0,
+            "return_3m": 14.77,
+            "Final_score": 0.9289,
             "baskets": [
                 "AI_NETWORKING_SWITCH_DPU"
             ]
         }
     ],
     "ai_basket_count": 34,
-    "update_time": "2026-12-28 07:02:48"
+    "update_time": "2026-12-29 07:03:54"
 }
