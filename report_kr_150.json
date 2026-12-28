@@ -1,11 +1,11 @@
 {
-  "update_time": "2026-12-28 12:36:07",
+  "update_time": "2026-12-28 15:30:09",
   "summary": {
     "lime": 0,
     "mom": 1,
     "green": 0,
-    "red": 6,
-    "jung": 2,
+    "red": 8,
+    "jung": 3,
     "spot": 0,
     "leader": 0
   },
@@ -14,8 +14,8 @@
       "type": "JUNG",
       "ticker": "068270",
       "name": "셀트리온",
-      "change": 5.18,
-      "trade_amount": 168681484500,
+      "change": 4.0,
+      "trade_amount": 237428698000,
       "intensity": false,
       "nxt": "NXT선"
     },
@@ -23,10 +23,19 @@
       "type": "JUNG",
       "ticker": "018260",
       "name": "삼성에스디에스",
-      "change": -0.33,
-      "trade_amount": 138124130000,
+      "change": -0.98,
+      "trade_amount": 186509529000,
       "intensity": true,
       "nxt": "NXT"
+    },
+    {
+      "type": "JUNG",
+      "ticker": "032640",
+      "name": "LG유플러스",
+      "change": 0.2,
+      "trade_amount": 5092088850,
+      "intensity": false,
+      "nxt": "NXT선"
     },
     {
       "type": "MOM",
@@ -41,23 +50,37 @@
   "red_signals": [
     {
       "type": "RED",
+      "ticker": "402340",
+      "name": "SK스퀘어",
+      "trade_amount": 228108045000,
+      "nxt": "NXT선"
+    },
+    {
+      "type": "RED",
       "ticker": "006400",
       "name": "삼성SDI",
-      "trade_amount": 155744914000,
+      "trade_amount": 222847893000,
       "nxt": "NXT선"
     },
     {
       "type": "RED",
       "ticker": "042700",
       "name": "한미반도체",
-      "trade_amount": 49493415800,
+      "trade_amount": 85862937000,
+      "nxt": "NXT선"
+    },
+    {
+      "type": "RED",
+      "ticker": "352820",
+      "name": "하이브",
+      "trade_amount": 22432486500,
       "nxt": "NXT선"
     },
     {
       "type": "RED",
       "ticker": "021240",
       "name": "코웨이",
-      "trade_amount": 2314455800,
+      "trade_amount": 5533180000,
       "nxt": "NXT선"
     }
   ],
@@ -67,104 +90,80 @@
       "ticker": "064400",
       "name": "LG씨엔에스",
       "signal_sco": 15.0,
-      "change": 1.34,
-      "final_score": 0.95,
+      "change": 1.53,
+      "final_score": 0.96,
       "new_sig": "-",
       "high_vol": true,
       "nxt": "",
       "fire": 0,
-      "trade_amount": 167393545600
+      "trade_amount": 211860577200
     },
     {
       "ticker": "018260",
       "name": "삼성에스디에스",
       "signal_sco": 16.0,
-      "change": -0.33,
+      "change": -0.98,
       "final_score": 0.93,
       "new_sig": "JUNG",
       "high_vol": true,
       "nxt": "NXT",
       "fire": 0,
-      "trade_amount": 138124130000
+      "trade_amount": 186509529000
     },
     {
       "ticker": "161390",
       "name": "한국타이어앤테크놀로지",
       "signal_sco": 13.5,
-      "change": 0.15,
-      "final_score": 0.87,
+      "change": 0.0,
+      "final_score": 0.88,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT",
       "fire": 0,
-      "trade_amount": 4200770800
+      "trade_amount": 8810634000
     },
     {
       "ticker": "0126Z0",
       "name": "삼성에피스홀딩스",
       "signal_sco": 11.75,
-      "change": 8.77,
+      "change": 9.38,
       "final_score": 0.87,
       "new_sig": "🚀",
       "high_vol": true,
       "nxt": "NXT",
       "fire": 0,
-      "trade_amount": 108561117000
-    },
-    {
-      "ticker": "204320",
-      "name": "HL만도",
-      "signal_sco": 12.0,
-      "change": 1.19,
-      "final_score": 0.85,
-      "new_sig": "-",
-      "high_vol": true,
-      "nxt": "선",
-      "fire": 0,
-      "trade_amount": 15896518200
-    },
-    {
-      "ticker": "004020",
-      "name": "현대제철",
-      "signal_sco": 12.25,
-      "change": 0.32,
-      "final_score": 0.84,
-      "new_sig": "-",
-      "high_vol": false,
-      "nxt": "NXT선",
-      "fire": 0,
-      "trade_amount": 12848127600
+      "trade_amount": 153974672000
     },
     {
       "ticker": "138040",
       "name": "메리츠금융지주",
       "signal_sco": 12.0,
-      "change": 0.45,
-      "final_score": 0.84,
+      "change": 0.67,
+      "final_score": 0.86,
       "new_sig": "🚀🔥",
       "high_vol": false,
       "nxt": "NXT",
       "fire": 1,
-      "trade_amount": 8548932000
+      "trade_amount": 14791130500
     },
     {
-      "ticker": "207940",
-      "name": "삼성바이오로직스",
-      "signal_sco": 10.5,
-      "change": 3.5,
-      "final_score": 0.83,
-      "new_sig": "🚀",
+      "ticker": "004020",
+      "name": "현대제철",
+      "signal_sco": 12.25,
+      "change": 0.0,
+      "final_score": 0.84,
+      "new_sig": "-",
       "high_vol": false,
-      "nxt": "NXT",
+      "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 54774545000
+      "trade_amount": 20104196350
     },
     {
       "ticker": "036460",
       "name": "한국가스공사",
       "signal_sco": 12.5,
       "change": -0.53,
-      "final_score": 0.82,
+      "final_score": 0.83,
       "new_sig": "-",
       "high_vol": true,
       "nxt": "NXT",
@@ -172,119 +171,107 @@
       "trade_amount": 6752325000
     },
     {
-      "ticker": "128820",
-      "name": "서울보증보험",
-      "signal_sco": 10.25,
-      "change": 1.91,
-      "final_score": 0.81,
+      "ticker": "204320",
+      "name": "HL만도",
+      "signal_sco": 12.0,
+      "change": -0.22,
+      "final_score": 0.83,
+      "new_sig": "-",
+      "high_vol": true,
+      "nxt": "선",
+      "fire": 0,
+      "trade_amount": 21117609100
+    },
+    {
+      "ticker": "207940",
+      "name": "삼성바이오로직스",
+      "signal_sco": 10.5,
+      "change": 2.59,
+      "final_score": 0.83,
       "new_sig": "🚀",
       "high_vol": false,
-      "nxt": "",
+      "nxt": "NXT",
       "fire": 0,
-      "trade_amount": 574521525
+      "trade_amount": 84844656000
     },
     {
       "ticker": "086280",
       "name": "현대글로비스",
       "signal_sco": 14.5,
-      "change": -4.26,
+      "change": -4.69,
       "final_score": 0.81,
       "new_sig": "-",
-      "high_vol": false,
+      "high_vol": true,
       "nxt": "NXT",
       "fire": 0,
-      "trade_amount": 24570402500
+      "trade_amount": 46884936000
     },
     {
-      "ticker": "012330",
-      "name": "현대모비스",
-      "signal_sco": 12.0,
-      "change": -0.98,
-      "final_score": 0.79,
-      "new_sig": "-",
-      "high_vol": true,
-      "nxt": "NXT선",
+      "ticker": "128820",
+      "name": "서울보증보험",
+      "signal_sco": 10.0,
+      "change": 0.36,
+      "final_score": 0.78,
+      "new_sig": "🚀",
+      "high_vol": false,
+      "nxt": "",
       "fire": 0,
-      "trade_amount": 154961845000
+      "trade_amount": 808568390
     },
     {
       "ticker": "011170",
       "name": "롯데케미칼",
       "signal_sco": 9.0,
-      "change": 3.28,
+      "change": 2.93,
       "final_score": 0.78,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 10587924000
-    },
-    {
-      "ticker": "012630",
-      "name": "한화엔진",
-      "signal_sco": 10.0,
-      "change": 0.63,
-      "final_score": 0.78,
-      "new_sig": "-",
-      "high_vol": false,
-      "nxt": "NXT선",
-      "fire": 0,
-      "trade_amount": 716464250
+      "trade_amount": 15889274400
     },
     {
       "ticker": "028050",
       "name": "삼성E&A",
       "signal_sco": 12.5,
-      "change": -2.12,
-      "final_score": 0.77,
+      "change": -2.4,
+      "final_score": 0.78,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "선",
       "fire": 0,
-      "trade_amount": 36785470000
+      "trade_amount": 64234761600
     },
     {
-      "ticker": "307950",
-      "name": "현대오토에버",
+      "ticker": "012330",
+      "name": "현대모비스",
       "signal_sco": 12.0,
-      "change": -1.81,
-      "final_score": 0.76,
-      "new_sig": "🆕LIME",
+      "change": -2.28,
+      "final_score": 0.77,
+      "new_sig": "-",
       "high_vol": true,
-      "nxt": "NXT",
+      "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 71921256000
+      "trade_amount": 198498630000
     },
     {
       "ticker": "051910",
       "name": "LG화학",
       "signal_sco": 8.25,
-      "change": 3.05,
+      "change": 2.48,
       "final_score": 0.75,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 28012230000
-    },
-    {
-      "ticker": "272210",
-      "name": "한화시스템",
-      "signal_sco": 8.75,
-      "change": 0.42,
-      "final_score": 0.73,
-      "new_sig": "-",
-      "high_vol": false,
-      "nxt": "NXT선",
-      "fire": 0,
-      "trade_amount": 25279455600
+      "trade_amount": 40922890500
     },
     {
       "ticker": "029780",
       "name": "삼성카드",
       "signal_sco": 10.0,
       "change": -0.67,
-      "final_score": 0.73,
+      "final_score": 0.75,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT선",
@@ -292,136 +279,172 @@
       "trade_amount": 1177532200
     },
     {
-      "ticker": "443060",
-      "name": "HD현대마린솔루션",
-      "signal_sco": 7.25,
-      "change": 1.71,
-      "final_score": 0.71,
-      "new_sig": "-",
-      "high_vol": false,
+      "ticker": "307950",
+      "name": "현대오토에버",
+      "signal_sco": 12.0,
+      "change": -3.21,
+      "final_score": 0.75,
+      "new_sig": "🆕LIME",
+      "high_vol": true,
       "nxt": "NXT",
       "fire": 0,
-      "trade_amount": 3171910500
+      "trade_amount": 92306592500
+    },
+    {
+      "ticker": "002380",
+      "name": "KCC",
+      "signal_sco": 10.5,
+      "change": -1.6,
+      "final_score": 0.75,
+      "new_sig": "-",
+      "high_vol": false,
+      "nxt": "NXT선",
+      "fire": 0,
+      "trade_amount": 14288695000
+    },
+    {
+      "ticker": "012630",
+      "name": "한화엔진",
+      "signal_sco": 10.0,
+      "change": -1.26,
+      "final_score": 0.74,
+      "new_sig": "-",
+      "high_vol": false,
+      "nxt": "NXT선",
+      "fire": 0,
+      "trade_amount": 1372517500
     },
     {
       "ticker": "005830",
       "name": "DB손해보험",
       "signal_sco": 7.25,
-      "change": 1.14,
-      "final_score": 0.7,
+      "change": 1.94,
+      "final_score": 0.72,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 9028416000
+      "trade_amount": 17614859200
+    },
+    {
+      "ticker": "443060",
+      "name": "HD현대마린솔루션",
+      "signal_sco": 7.25,
+      "change": 1.22,
+      "final_score": 0.72,
+      "new_sig": "-",
+      "high_vol": false,
+      "nxt": "NXT",
+      "fire": 0,
+      "trade_amount": 5778460000
     },
     {
       "ticker": "011200",
       "name": "HMM",
       "signal_sco": 9.0,
       "change": -0.84,
-      "final_score": 0.7,
+      "final_score": 0.72,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 8367701100
+      "trade_amount": 15041163500
     },
     {
-      "ticker": "002380",
-      "name": "KCC",
-      "signal_sco": 10.0,
-      "change": -1.92,
+      "ticker": "272210",
+      "name": "한화시스템",
+      "signal_sco": 8.75,
+      "change": -1.27,
       "final_score": 0.7,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 7339134000
+      "trade_amount": 34127379000
     },
     {
       "ticker": "068270",
       "name": "셀트리온",
       "signal_sco": 5.25,
-      "change": 5.18,
+      "change": 4.0,
       "final_score": 0.67,
       "new_sig": "🚀JUNG",
       "high_vol": false,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 168681484500
+      "trade_amount": 237428698000
     },
     {
       "ticker": "011780",
       "name": "금호석유화학",
       "signal_sco": 5.0,
-      "change": 5.74,
+      "change": 5.93,
       "final_score": 0.66,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT",
       "fire": 0,
-      "trade_amount": 11825047000
-    },
-    {
-      "ticker": "003550",
-      "name": "LG",
-      "signal_sco": 7.25,
-      "change": -1.2,
-      "final_score": 0.63,
-      "new_sig": "-",
-      "high_vol": false,
-      "nxt": "NXT선",
-      "fire": 0,
-      "trade_amount": 5197742400
+      "trade_amount": 18919404900
     },
     {
       "ticker": "039490",
       "name": "키움증권",
       "signal_sco": 8.25,
-      "change": -2.53,
-      "final_score": 0.63,
+      "change": -2.34,
+      "final_score": 0.65,
       "new_sig": "-",
-      "high_vol": false,
+      "high_vol": true,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 38087000000
+      "trade_amount": 70705378500
     },
     {
       "ticker": "000810",
       "name": "삼성화재",
       "signal_sco": 5.25,
-      "change": 0.33,
-      "final_score": 0.63,
+      "change": 0.67,
+      "final_score": 0.65,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 13142668000
+      "trade_amount": 24472755000
     },
     {
-      "ticker": "323410",
-      "name": "카카오뱅크",
+      "ticker": "010130",
+      "name": "고려아연",
       "signal_sco": 4.5,
-      "change": 0.69,
-      "final_score": 0.61,
+      "change": 0.41,
+      "final_score": 0.62,
+      "new_sig": "-",
+      "high_vol": true,
+      "nxt": "NXT선",
+      "fire": 0,
+      "trade_amount": 44322045000
+    },
+    {
+      "ticker": "003550",
+      "name": "LG",
+      "signal_sco": 6.5,
+      "change": -2.13,
+      "final_score": 0.6,
       "new_sig": "-",
       "high_vol": false,
       "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 3698048200
+      "trade_amount": 10401409600
     },
     {
-      "ticker": "012450",
-      "name": "한화에어로스페이스",
-      "signal_sco": 4.0,
-      "change": 0.95,
+      "ticker": "005940",
+      "name": "NH투자증권",
+      "signal_sco": 6.0,
+      "change": -1.96,
       "final_score": 0.6,
-      "new_sig": "🆕GRN",
+      "new_sig": "-",
       "high_vol": false,
-      "nxt": "NXT",
+      "nxt": "NXT선",
       "fire": 0,
-      "trade_amount": 33909400000
+      "trade_amount": 6531475000
     }
   ],
   "rank_maps": {
@@ -958,22 +981,22 @@
     "total": 138,
     "analyzed": 130,
     "strong": 11,
-    "neutral": 67,
-    "weak": 52,
+    "neutral": 64,
+    "weak": 55,
     "strong_pct": 8.5,
-    "neutral_pct": 51.5,
-    "weak_pct": 40.0
+    "neutral_pct": 49.2,
+    "weak_pct": 42.3
   },
   "market_temp": {
-    "today": 36.54,
-    "ema5": 31.74,
-    "ema20": 27.44,
+    "today": 35.38,
+    "ema5": 31.35,
+    "ema20": 27.33,
     "status": "중립",
     "distribution": {
       "H": 12,
       "W": 10,
-      "N": 56,
-      "C": 52,
+      "N": 53,
+      "C": 55,
       "total": 130
     },
     "history": [
@@ -1569,13 +1592,13 @@
       },
       {
         "date": "2026-12-28",
-        "MT": 36.54,
-        "ema5": 31.74,
-        "ema20": 27.44,
+        "MT": 35.38,
+        "ema5": 31.35,
+        "ema20": 27.33,
         "H": 12,
         "W": 10,
-        "N": 56,
-        "C": 52
+        "N": 53,
+        "C": 55
       }
     ]
   }
