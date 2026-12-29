@@ -1,17 +1,17 @@
 {
   "account": "8042",
-  "updated": "2026-12-28 16:20:05",
+  "updated": "2026-12-29 12:49:08",
   "success": true,
   "error": null,
   "summary": {
-    "total_asset": 68703768,
+    "total_asset": 68984465,
     "tot_pur_amt": 9349364,
-    "tot_evlt_amt": 9163920,
-    "tot_evlt_pl": -198282,
-    "tot_prft_rt": -2.12,
-    "stock_ratio": 13.338307732990714,
-    "cash": 61284690,
-    "tdy_realized_pl": -608
+    "tot_evlt_amt": 9442650,
+    "tot_evlt_pl": 80219,
+    "tot_prft_rt": 0.86,
+    "stock_ratio": 13.688081802185465,
+    "cash": 61046170,
+    "tdy_realized_pl": 0
   },
   "holdings": [
     {
@@ -19,11 +19,11 @@
       "stock_name": "KODEX 레버리지",
       "quantity": 78,
       "avg_price": 0,
-      "current_price": 52740,
-      "profit_rate": -1.06,
-      "eval_amount": 4113720,
+      "current_price": 55175,
+      "profit_rate": 3.51,
+      "eval_amount": 4303650,
       "nxt": "",
-      "cntr_str": 92.47,
+      "cntr_str": 93.09,
       "candle": "분봉",
       "tag": "2x단타"
     },
@@ -32,11 +32,11 @@
       "stock_name": "삼성전자",
       "quantity": 22,
       "avg_price": 0,
-      "current_price": 178600,
-      "profit_rate": -2.16,
-      "eval_amount": 3929200,
+      "current_price": 180500,
+      "profit_rate": -1.12,
+      "eval_amount": 3971000,
       "nxt": "N선",
-      "cntr_str": 91.73,
+      "cntr_str": 108.88,
       "candle": "",
       "tag": ""
     },
@@ -45,42 +45,82 @@
       "stock_name": "SK하이닉스",
       "quantity": 1,
       "avg_price": 0,
-      "current_price": 1121000,
-      "profit_rate": -5.7,
-      "eval_amount": 1121000,
+      "current_price": 1168000,
+      "profit_rate": -1.74,
+      "eval_amount": 1168000,
       "nxt": "N선",
-      "cntr_str": 115.18,
+      "cntr_str": 94.81,
       "candle": "",
       "tag": ""
     }
   ],
-  "us_holdings": [],
+  "us_holdings": [
+    {
+      "ticker": "CIBR",
+      "stock_name": "나스닥 사이버보안 퍼스트 트러스트 ETF",
+      "quantity": 102,
+      "avg_price": 118.61,
+      "current_price": 119.59,
+      "profit_rate": 0.68,
+      "eval_amount_usd": 12198.18,
+      "eval_amount": 16356539,
+      "buy_date": "2026-09-21",
+      "candle": "일봉",
+      "tag": "통합ETF"
+    },
+    {
+      "ticker": "XLC",
+      "stock_name": "통신 미디어 서비스 SPDR ETF",
+      "quantity": 81,
+      "avg_price": 117.25,
+      "current_price": 117.0276,
+      "profit_rate": -0.32,
+      "eval_amount_usd": 9479.2356,
+      "eval_amount": 12710707,
+      "buy_date": "2026-12-28",
+      "candle": "일봉",
+      "tag": "통합ETF"
+    },
+    {
+      "ticker": "ITA",
+      "stock_name": "항공우주 및 방산주 아이셰어즈 ETF",
+      "quantity": 104,
+      "avg_price": 75.85,
+      "current_price": 75.55,
+      "profit_rate": -0.53,
+      "eval_amount_usd": 7857.2,
+      "eval_amount": 10535719,
+      "buy_date": "2026-12-28",
+      "candle": "일봉",
+      "tag": "통합ETF"
+    }
+  ],
   "us_summary": {
-    "us_stock_krw": 0,
-    "usd_cash": 4779.35,
-    "usd_cash_krw": 6382343,
-    "rate": 1335.4,
-    "total_asset_total": 67667033,
-    "eval_pl_usd": 0.0,
-    "eval_pl_krw": 0,
+    "us_stock_krw": 39602965,
+    "usd_cash": -24725.14,
+    "usd_cash_krw": -33050094,
+    "rate": 1336.7,
+    "total_asset_total": 67474996,
+    "eval_pl_usd": 50.75,
+    "eval_pl_krw": 67837,
     "tdy_realized_pl_usd": 0.0,
     "tdy_realized_pl_krw": 0,
-    "won_entr": 61284690,
+    "won_entr": 61046170,
     "fx": {
       "USD": {
-        "cash_krw": 6382343,
-        "stock_krw": 0,
-        "rate": 1335.4
+        "cash_krw": -33050094,
+        "stock_krw": 39478920,
+        "rate": 1336.7
       },
       "JPY": {
         "cash_krw": 0,
         "stock_krw": 0,
-        "rate": 824.5
+        "rate": 821.7
       },
       "CNY": {
         "cash_krw": 0,
         "stock_krw": 0,
-        "rate": 199.72
+        "rate": 199.91
       }
     },
     "fx_other_krw": 0,

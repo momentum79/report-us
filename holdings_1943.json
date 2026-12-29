@@ -1,15 +1,15 @@
 {
   "account": "1943",
-  "updated": "2026-12-28 16:20:14",
+  "updated": "2026-12-29 12:49:16",
   "success": true,
   "error": null,
   "summary": {
-    "total_asset": 16357282,
+    "total_asset": 16475562,
     "tot_pur_amt": 12742518,
-    "tot_evlt_amt": 12146600,
-    "tot_evlt_pl": -599618,
-    "tot_prft_rt": -4.71,
-    "stock_ratio": 74.25805827643003,
+    "tot_evlt_amt": 12264400,
+    "tot_evlt_pl": -481838,
+    "tot_prft_rt": -3.78,
+    "stock_ratio": 74.43994930188117,
     "cash": 4212482,
     "tdy_realized_pl": 0
   },
@@ -19,63 +19,103 @@
       "stock_name": "KODEX 200타겟위클리커버드콜",
       "quantity": 330,
       "avg_price": 0,
-      "current_price": 14135,
-      "profit_rate": -16.09,
-      "eval_amount": 4664550,
+      "current_price": 14450,
+      "profit_rate": -14.22,
+      "eval_amount": 4768500,
       "nxt": "",
-      "cntr_str": 88.36
+      "cntr_str": 141.44
     },
     {
       "stock_code": "069500",
       "stock_name": "KODEX 200",
       "quantity": 50,
       "avg_price": 0,
-      "current_price": 79630,
-      "profit_rate": 9.65,
-      "eval_amount": 3981500,
+      "current_price": 80775,
+      "profit_rate": 11.23,
+      "eval_amount": 4038750,
       "nxt": "",
-      "cntr_str": 99.04
+      "cntr_str": 110.12
     },
     {
       "stock_code": "494300",
       "stock_name": "KODEX 미국나스닥100데일리커버드콜OTM",
       "quantity": 330,
       "avg_price": 0,
-      "current_price": 7575,
-      "profit_rate": -1.97,
-      "eval_amount": 2499750,
+      "current_price": 7475,
+      "profit_rate": -3.27,
+      "eval_amount": 2466750,
       "nxt": "",
-      "cntr_str": 97.91
+      "cntr_str": 72.53
     },
     {
       "stock_code": "0198A0",
       "stock_name": "KIWOOM 코스닥150커버드콜액티브",
       "quantity": 160,
       "avg_price": 0,
-      "current_price": 6255,
-      "profit_rate": -0.57,
-      "eval_amount": 1000800,
+      "current_price": 6190,
+      "profit_rate": -1.6,
+      "eval_amount": 990400,
       "nxt": "",
-      "cntr_str": 73.76
+      "cntr_str": 108.46
     }
   ],
-  "us_holdings": [],
+  "us_holdings": [
+    {
+      "ticker": "CIBR",
+      "stock_name": "나스닥 사이버보안 퍼스트 트러스트 ETF",
+      "quantity": 8,
+      "avg_price": 118.61,
+      "current_price": 119.59,
+      "profit_rate": 0.68,
+      "eval_amount_usd": 956.72,
+      "eval_amount": 1282865,
+      "buy_date": "",
+      "candle": "",
+      "tag": ""
+    },
+    {
+      "ticker": "XLC",
+      "stock_name": "통신 미디어 서비스 SPDR ETF",
+      "quantity": 6,
+      "avg_price": 117.25,
+      "current_price": 117.0276,
+      "profit_rate": -0.32,
+      "eval_amount_usd": 702.1656,
+      "eval_amount": 941533,
+      "buy_date": "",
+      "candle": "",
+      "tag": ""
+    },
+    {
+      "ticker": "ITA",
+      "stock_name": "항공우주 및 방산주 아이셰어즈 ETF",
+      "quantity": 8,
+      "avg_price": 75.85,
+      "current_price": 75.55,
+      "profit_rate": -0.53,
+      "eval_amount_usd": 604.4,
+      "eval_amount": 810439,
+      "buy_date": "",
+      "candle": "",
+      "tag": ""
+    }
+  ],
   "us_summary": {
-    "us_stock_krw": 0,
-    "usd_cash": 1084.18,
-    "usd_cash_krw": 1447813,
-    "rate": 1335.4,
-    "total_asset_total": 5660295,
-    "eval_pl_usd": 0.0,
-    "eval_pl_krw": 0,
+    "us_stock_krw": 3034837,
+    "usd_cash": -1175.97,
+    "usd_cash_krw": -1571919,
+    "rate": 1336.7,
+    "total_asset_total": 5665896,
+    "eval_pl_usd": 4.11,
+    "eval_pl_krw": 5493,
     "tdy_realized_pl_usd": 0.0,
     "tdy_realized_pl_krw": 0,
     "won_entr": 4212482,
     "fx": {
       "USD": {
-        "cash_krw": 1447813,
-        "stock_krw": 0,
-        "rate": 1335.4
+        "cash_krw": -1571919,
+        "stock_krw": 3025333,
+        "rate": 1336.7
       }
     },
     "fx_other_krw": 0,
