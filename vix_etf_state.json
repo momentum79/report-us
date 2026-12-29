@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-29 07:01",
- "bar": "2026-12-24",
+ "updated": "2026-12-30 07:01",
+ "bar": "2026-12-28",
  "stale": true,
- "vix": 14.82,
- "vix_sco": -8.25,
+ "vix": 15.43,
+ "vix_sco": -9.75,
  "rows": [
   {
    "ticker": "QLD",
-   "hold": "매수",
-   "level": "buy",
-   "exit": "12/28 시가 매수",
+   "hold": "보유",
+   "level": "hold",
+   "exit": "다음 판정 12/31(목) 종가",
    "weight": 50.0,
    "qty": 488,
    "unit": "주"
   },
   {
    "ticker": "VX선물",
-   "hold": "환매",
-   "level": "sell",
-   "exit": "12/28 08:00 KST 환매",
+   "hold": "대기",
+   "level": "wait",
+   "exit": "sco 8↓ 신호 시 숏",
    "weight": 25.0,
-   "qty": 8,
+   "qty": null,
    "unit": "계약"
   },
   {
@@ -44,70 +44,62 @@
  ],
  "sizing": {
   "capital_krw": 100000000,
-  "usdkrw": 1335.4,
+  "usdkrw": 1336.7,
   "QLD": {
    "entry": "2026-12-28",
-   "filled": false,
+   "filled": true,
    "price": 76.71,
    "usdkrw": 1335.4,
    "weight": 50.0,
    "qty": 488
-  },
-  "VX선물": {
-   "entry": "2026-12-18",
-   "filled": true,
-   "price": 20.9,
-   "usdkrw": 1338.2,
-   "weight": 25.0,
-   "qty": 8
   }
  },
  "term": {
-  "date": "2026-12-24",
-  "vix": 14.82,
-  "vco": 26.42,
+  "date": "2026-12-28",
+  "vix": 15.43,
+  "vco": 28.23,
   "rows": [
    {
     "m": "M1",
     "exp": "2027-01-20",
-    "days": 27,
-    "price": 18.55,
-    "settle": 18.5566
+    "days": 23,
+    "price": 17.82,
+    "settle": 17.8561
    },
    {
     "m": "M2",
     "exp": "2027-02-17",
-    "days": 55,
-    "price": 19.6,
-    "settle": 19.5977
+    "days": 51,
+    "price": 18.85,
+    "settle": 18.8672
    },
    {
     "m": "M3",
     "exp": "2027-03-17",
-    "days": 83,
-    "price": 20.07,
-    "settle": 20.1106
+    "days": 79,
+    "price": 19.4,
+    "settle": 19.483
    },
    {
     "m": "M4",
     "exp": "2027-04-21",
-    "days": 118,
-    "price": 20.73,
-    "settle": 20.7382
+    "days": 114,
+    "price": 20.15,
+    "settle": 20.2002
    },
    {
     "m": "M5",
     "exp": "2027-05-18",
-    "days": 145,
-    "price": 21.02,
-    "settle": 21.05
+    "days": 141,
+    "price": 20.5,
+    "settle": 20.5517
    },
    {
     "m": "M6",
     "exp": "2027-06-16",
-    "days": 174,
-    "price": 21.24,
-    "settle": 21.309
+    "days": 170,
+    "price": 20.85,
+    "settle": 20.8502
    }
   ],
   "missing": []
