@@ -41,6 +41,47 @@ FIXED = {"KODEX200": "069500.KS", "MINIMAX": "0100.HK", "ZHIPU": "2513.HK", "TEN
          "BYD": "1211.HK", "MEITUAN": "3690.HK", "KUAISHOU": "1024.HK", "POPMART": "9992.HK"}
 HKD = 7.78                                             # 달러 고정환율제라 상수로 충분하다 (가격 대조에만 씀)
 
+# 이 게시판만의 팝업 동작 (2026-12-30 사용자 요청). chart_popup_v4 코드 맨 끝에 붙어 같은 이름의 함수를 바꿔 끼운다 - 다른 게시판은 그대로.
+# 자리 = 위쪽 고정, '당일' 열 바로 오른쪽(티커·당일을 안 가림). 크기 = 남는 자리에 맞춰 자동이라 집·회사 모니터가 달라도 안 잘린다.
+# 창 너비 1000px 이하(폰·태블릿)는 원래 화면 그대로.
+DOCK_JS = r"""
+const DOCK={top:8,gap:10,edge:8,max:1.6,tall:1.08};      // max=원래 크기(가로 1060)의 최대 배율, tall=가로보다 세로를 조금 더 키우는 비율
+function dock(){
+  const st=pop.style,cc=pop.querySelectorAll('.cchart'),rc=pop.querySelectorAll('.rchart'),em=pop.querySelector('.empty');
+  const size=(c,r)=>{cc.forEach(e=>e.style.height=c);rc.forEach(e=>e.style.height=r);};
+  if(window.innerWidth<=1000){st.width=st.maxHeight=st.left=st.top='';size('','');return;}
+  const left=Math.ceil(document.querySelector('.tbl th:nth-child(3)').getBoundingClientRect().right)+DOCK.gap;
+  const maxH=window.innerHeight-DOCK.top-DOCK.edge;
+  st.transform='none';st.left=left+'px';st.top=DOCK.top+'px';st.maxHeight=maxH+'px';
+  size('300px','100px');if(em)em.style.display='none';
+  const frame=pop.offsetHeight-400,fitH=(maxH-frame)/400;  // 제목줄·라벨을 뺀, 차트가 쓸 수 있는 높이
+  const kw=Math.min((window.innerWidth-left-DOCK.edge)/1060,DOCK.max,fitH*1.15),kh=Math.min(kw*DOCK.tall,fitH);
+  st.width=Math.floor(1060*kw)+'px';size(Math.floor(300*kh)+'px',Math.floor(100*kh)+'px');
+  if(em){em.style.display='';em.style.height=Math.floor(400*kh)+'px';}
+}
+placePop=function(){};                                     // 마우스를 따라가지 않는다
+const showBase=showChart;let shown=['',''];
+showChart=function(tk,name){
+  if(!name&&shown[0]===tk)name=shown[1];                  // a키·창 크기 변경 때도 제목에 종목명 유지
+  shown=[tk,name];
+  dock();showBase(tk,name);
+  if(pop.querySelector('.empty'))dock();
+  document.querySelectorAll('td.tk').forEach(td=>td.parentNode.classList.toggle('cur',codeFromEl(td)===tk));
+};
+// 팝업이 티커에서 떨어져 있으므로 건너갈 시간을 준다 (원래 0.22초)
+scheduleClose=function(){cancelClose();closeTimer=setTimeout(()=>{if(!pinned)closePop();},700);};
+// s·d 로 넘길 때 표가 스크롤되면 마우스가 가만히 있어도 '마우스 들어옴'이 생겨 엉뚱한 종목으로 튄다 -> 실제로 움직였을 때만 받는다
+let mx=-1,my=-1,keyed=false;
+document.addEventListener('keydown',()=>{keyed=true;},true);
+document.addEventListener('mousemove',e=>{if(e.clientX!==mx||e.clientY!==my){mx=e.clientX;my=e.clientY;keyed=false;}},true);
+document.addEventListener('mouseenter',e=>{
+  if(keyed&&e.clientX===mx&&e.clientY===my&&e.target.matches&&e.target.matches(TRIGGER_SELECTOR))e.stopPropagation();},true);
+const unpinBase=unpinOnMove;
+unpinOnMove=function(e){                                   // 티커 위에서 손이 살짝 움직인 것으로는 안 닫는다
+  if(keyed||(e.target.closest&&e.target.closest(TRIGGER_SELECTOR)))return;
+  document.removeEventListener('mousemove',unpinOnMove);unpinBase(e);};
+"""
+
 
 def underlying(items):
     """코인 티커 -> 본주 야후 심볼 후보 (없으면 빠진다)"""
@@ -168,7 +209,7 @@ def main() -> int:
 
     from chart_popup_v4 import build_chart_popup
     from make_tr_chart import chart_core
-    popup = build_chart_popup(list(market), market_map=market, ohlcv=ohlcv, links=links, keep_daily=KEEP_DAILY, share_daily=True)
+    popup = build_chart_popup(list(market), market_map=market, ohlcv=ohlcv, links=links, keep_daily=KEEP_DAILY, share_daily=True, extra_js=DOCK_JS)
     css, core = chart_core()
     if not core:
         print("[실패] make_us_chart_display.py 구조가 바뀌어 그리기 함수를 못 가져옴")
@@ -206,6 +247,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 .tbl td.tk{font-size:inherit;font-weight:700;color:#1d4ed8;cursor:pointer}.tbl td.tk:hover{background:#dbeafe}
 .tbl .up{color:#dc2626}.tbl .dn{color:#2563eb}.tbl .na{color:#94a3b8}.wn{color:#ea580c;margin-left:1px}.tbl .vol{font-weight:700}
 .tbl .d1{font-weight:700}
+body.v4-open .tbl tr.cur td:nth-child(-n+3){background:#dbeafe}
+@media(min-width:1001px){.tbl th:nth-child(-n+3){width:1%}}   /* 앞 세 열을 글자 폭만큼만 -> 남는 폭은 고정 차트가 쓴다 */
 .hint{font-size:12px;color:#64748b;margin:8px 2px;line-height:1.6}
 @media(max-width:768px){.board{margin-right:-28px}}
 @media(max-width:767px){.tbl table{font-size:13px}.tbl th,.tbl td{padding:8px 7px}

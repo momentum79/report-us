@@ -1124,10 +1124,11 @@ def _fetch_kospi_daily(days_back=80):
 
 def build_chart_popup(tickers, auto_ticker=None, market="US", market_map=None,
                       trigger_attr="data-ticker", include_kospi=False, track_dates=None,
-                      ohlcv=None, links=None, keep_daily=None, share_daily=False):
+                      ohlcv=None, links=None, keep_daily=None, share_daily=False, extra_js=""):
     """ohlcv={티커: 일봉 DataFrame(COLS, 날짜 index)} 를 주면 그 종목은 캐시 대신 이 일봉을 쓴다(메모리만, 캐시 파일 무관).
     links={티커: '차트' 링크 주소}, keep_daily=싣는 일봉 수,
-    share_daily=True 면 페이지에서 window.v4Daily 로 같은 일봉을 쓸 수 있다. 넷 다 안 주면 기존과 같다. (2026-12-26 바이낸차트용)"""
+    share_daily=True 면 페이지에서 window.v4Daily 로 같은 일봉을 쓸 수 있다. extra_js=팝업 코드 맨 끝에 붙일 그 게시판만의 코드(2026-12-30).
+    다 안 주면 기존과 같다. (2026-12-26 바이낸차트용)"""
     def _norm(t, m):
         return str(t).strip().upper().zfill(6) if str(m).upper() == "KR" else str(t).strip().upper()
     raw_map = market_map or {}
@@ -1175,6 +1176,8 @@ def build_chart_popup(tickers, auto_ticker=None, market="US", market_map=None,
                 f"openPop();pinned=true;showChart('{at}');}});")
     if share_daily:
         auto += "\nwindow.v4Daily=DAILY;"
+    if extra_js:
+        auto += "\n" + extra_js
     kospi_daily = _fetch_kospi_daily() if include_kospi and kr_tickers else {}
     track_dates = track_dates or {}
     js = (POPUP_JS

@@ -1,26 +1,26 @@
 {
-    "avg_sco": 1.7,
+    "avg_sco": 1.1,
     "total_cnt": 130,
     "valid_cnt": 130,
     "atr_excl_cnt": 0,
-    "sco_pos": 89,
-    "sco_neg": 41,
-    "sco_strong": 7,
-    "sco_zone_neg": 41,
-    "sco_zone_weak": 71,
-    "sco_zone_mid": 11,
-    "sco_zone_strong": 7,
-    "strong_count": 6,
-    "top3_avg_sco": 14.67,
-    "top3_avg_pos": 1.33,
+    "sco_pos": 85,
+    "sco_neg": 45,
+    "sco_strong": 4,
+    "sco_zone_neg": 45,
+    "sco_zone_weak": 67,
+    "sco_zone_mid": 14,
+    "sco_zone_strong": 4,
+    "strong_count": 3,
+    "top3_avg_sco": 13.42,
+    "top3_avg_pos": 2.33,
     "kospi_trend": "-",
-    "kosdaq_trend": "-",
+    "kosdaq_trend": "GREEN",
     "sp500_trend": "GREEN",
     "nasdaq_trend": "GREEN",
-    "kospi_sco": -3.5,
-    "kosdaq_sco": -3.25,
-    "sp500_sco": 5.0,
-    "nasdaq_sco": 2.5,
+    "kospi_sco": -5.0,
+    "kosdaq_sco": -1.25,
+    "sp500_sco": 3.5,
+    "nasdaq_sco": 1.75,
     "euro_trend": "GREEN",
     "india_trend": "RED",
     "nikkei_trend": "GREEN",
@@ -28,38 +28,34 @@
     "hongkong_trend": "GREEN",
     "brazil_trend": "GREEN",
     "kospi_mult": 0.2,
-    "nasdaq_mult": 0.5,
-    "invest_pct": 53.1,
-    "invest_amount_total": 53139840,
+    "nasdaq_mult": 0.4,
+    "invest_pct": 48.0,
+    "invest_amount_total": 47953971,
     "internal_weights": [
-        31.3984,
-        31.6623,
-        26.3852,
-        10.5541
+        42.2652,
+        31.4917,
+        26.2431
     ],
-    "n_holdings": 4,
+    "n_holdings": 3,
     "holdings_tickers": [
         "CIBR",
-        "XLC",
         "VNQ",
-        "ITA"
+        "XLC"
     ],
     "final_ratios": {
-        "CIBR": 18.84,
-        "XLC": 15.83,
-        "VNQ": 13.19,
-        "ITA": 5.28
+        "CIBR": 25.1,
+        "VNQ": 12.47,
+        "XLC": 10.39
     },
     "top3_tickers": [
         "CIBR",
-        "XLC",
-        "VNQ"
+        "VNQ",
+        "XLC"
     ],
     "allocation_map_used": [
-        35,
+        45,
         30,
-        25,
-        10
+        25
     ],
     "score_model": {
         "name": "vol_stability_v1",
@@ -67,12 +63,12 @@
         "stability": "downside_vol63_45 + mdd126_35 + vol_spike_20",
         "final": "base * (0.80 + 0.20 * stability) * atr_penalty"
     },
-    "update_time": "2026-12-30 07:03:08",
+    "update_time": "2026-12-31 07:03:08",
     "liq_rejected": [
         {
             "ticker": "091180",
             "name": "자동차",
-            "avg_tv_eok": 27.8,
+            "avg_tv_eok": 27.5,
             "min_tv_eok": 7.4,
             "min_eok": 200,
             "min_day_eok": 80,
@@ -85,6 +81,6 @@
         "KR_min_day": 80,
         "US_min_day": 400,
         "lookback": 20,
-        "usd_krw": 1346.7
+        "usd_krw": 1342.8
     }
 }
