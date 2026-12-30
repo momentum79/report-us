@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 07:12:03",
+  "updated": "2026-12-30 17:39:11",
   "weeks_limit": 8,
   "week_keys": [
     "2026-11-09",
@@ -200,10 +200,10 @@
           "expectancy": null,
           "expectancy_amt": null,
           "profit_factor": null,
-          "sum_pnl_amt": -34918,
-          "sum_pnl_gross": -33684,
-          "sum_fee_tax": 1234,
-          "sell_events": 4,
+          "sum_pnl_amt": -46690,
+          "sum_pnl_gross": -44797,
+          "sum_fee_tax": 1893,
+          "sell_events": 6,
           "week": "2026-12-28",
           "label": "12/28~01/01",
           "fx_usdkrw": 1349.0
@@ -222,10 +222,10 @@
         "expectancy": -1.163,
         "expectancy_amt": -20531,
         "profit_factor": 0.18,
-        "sum_pnl_amt": -621515,
-        "sum_pnl_gross": -606240,
-        "sum_fee_tax": 15276,
-        "sell_events": 229,
+        "sum_pnl_amt": -633287,
+        "sum_pnl_gross": -617353,
+        "sum_fee_tax": 15935,
+        "sell_events": 231,
         "week": "TOTAL",
         "label": "최근 8주"
       }
@@ -8585,10 +8585,10 @@
           "expectancy": null,
           "expectancy_amt": null,
           "profit_factor": null,
-          "sum_pnl_amt": 0,
-          "sum_pnl_gross": 0,
-          "sum_fee_tax": 0,
-          "sell_events": 0,
+          "sum_pnl_amt": -11772,
+          "sum_pnl_gross": -11113,
+          "sum_fee_tax": 659,
+          "sell_events": 2,
           "week": "2026-12-28",
           "label": "12/28~01/01",
           "fx_usdkrw": 1349.0
@@ -8607,10 +8607,10 @@
         "expectancy": null,
         "expectancy_amt": null,
         "profit_factor": null,
-        "sum_pnl_amt": 0,
-        "sum_pnl_gross": 0,
-        "sum_fee_tax": 0,
-        "sell_events": null,
+        "sum_pnl_amt": -11772,
+        "sum_pnl_gross": -11113,
+        "sum_fee_tax": 659,
+        "sell_events": 2,
         "week": "TOTAL",
         "label": "최근 8주"
       }
@@ -11172,10 +11172,10 @@
         "expectancy": -0.743,
         "expectancy_amt": -7062,
         "profit_factor": 0.49,
-        "sum_pnl_amt": -1740847,
-        "sum_pnl_gross": -1639488,
-        "sum_fee_tax": 101359,
-        "sell_events": 634,
+        "sum_pnl_amt": -1752618,
+        "sum_pnl_gross": -1650600,
+        "sum_fee_tax": 102018,
+        "sell_events": 636,
         "key": "통합",
         "group": "bot",
         "unit": "혼합",
@@ -11634,10 +11634,10 @@
         "expectancy": -3.133,
         "expectancy_amt": -95612,
         "profit_factor": 0.0,
-        "sum_pnl_amt": -191223,
-        "sum_pnl_gross": -184319,
-        "sum_fee_tax": 6904,
-        "sell_events": 3,
+        "sum_pnl_amt": -202995,
+        "sum_pnl_gross": -195431,
+        "sum_fee_tax": 7564,
+        "sell_events": 5,
         "key": "업비트국면v6",
         "group": "bot",
         "unit": "일",
@@ -11734,10 +11734,10 @@
     ]
   },
   "drift": {
-    "count": 59,
+    "count": 58,
     "ghost": 48,
     "cutoff": "2026-08-17",
-    "checked_at": "2026-12-30 07:12",
+    "checked_at": "2026-12-30 17:39",
     "rows": [
       {
         "acct": "8042",
@@ -11860,7 +11860,7 @@
         "ghost": true
       }
     ],
-    "more": 44,
+    "more": 43,
     "fix_hint": "python 0order/make_position_baseline.py --apply"
   },
   "retired_tags": [
@@ -11870,11 +11870,11 @@
   ],
   "coin_week": {
     "label": "12/28~1/3",
-    "total": 0,
-    "up_total": 0,
+    "total": -11772,
+    "up_total": -11772,
     "bn_total": 0,
     "usdkrw": 1349.0,
-    "has_data": false,
+    "has_data": true,
     "days": [
       {
         "label": "12/28 월",
@@ -11890,9 +11890,9 @@
       },
       {
         "label": "12/30 수",
-        "up": null,
+        "up": -11772,
         "bn": null,
-        "sum": null
+        "sum": -11772
       },
       {
         "label": "12/31 목",
@@ -11919,7 +11919,13 @@
         "sum": null
       }
     ],
-    "bots": []
+    "bots": [
+      {
+        "venue": "업비트",
+        "bot": "국면v6",
+        "amt": -11772
+      }
+    ]
   },
   "us_vcp": {
     "has_data": true,

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 07:12:02",
+  "updated": "2026-12-30 17:39:10",
   "weeks_limit": null,
   "week_keys": [
     "2026-06-08",
@@ -728,10 +728,10 @@
           "expectancy": null,
           "expectancy_amt": null,
           "profit_factor": null,
-          "sum_pnl_amt": -34918,
-          "sum_pnl_gross": -33684,
-          "sum_fee_tax": 1234,
-          "sell_events": 4,
+          "sum_pnl_amt": -46690,
+          "sum_pnl_gross": -44797,
+          "sum_fee_tax": 1893,
+          "sell_events": 6,
           "week": "2026-12-28",
           "label": "12/28~01/01",
           "fx_usdkrw": 1349.0
@@ -750,10 +750,10 @@
         "expectancy": -0.037,
         "expectancy_amt": -1557,
         "profit_factor": 0.84,
-        "sum_pnl_amt": -1293099,
-        "sum_pnl_gross": -1079196,
-        "sum_fee_tax": 213903,
-        "sell_events": 920,
+        "sum_pnl_amt": -1304871,
+        "sum_pnl_gross": -1090309,
+        "sum_fee_tax": 214562,
+        "sell_events": 922,
         "week": "TOTAL",
         "label": "전체"
       }
@@ -30950,10 +30950,10 @@
           "expectancy": null,
           "expectancy_amt": null,
           "profit_factor": null,
-          "sum_pnl_amt": 0,
-          "sum_pnl_gross": 0,
-          "sum_fee_tax": 0,
-          "sell_events": 0,
+          "sum_pnl_amt": -11772,
+          "sum_pnl_gross": -11113,
+          "sum_fee_tax": 659,
+          "sell_events": 2,
           "week": "2026-12-28",
           "label": "12/28~01/01",
           "fx_usdkrw": 1349.0
@@ -30972,10 +30972,10 @@
         "expectancy": -3.133,
         "expectancy_amt": -95612,
         "profit_factor": 0.0,
-        "sum_pnl_amt": -191223,
-        "sum_pnl_gross": -184319,
-        "sum_fee_tax": 6904,
-        "sell_events": 3,
+        "sum_pnl_amt": -202995,
+        "sum_pnl_gross": -195432,
+        "sum_fee_tax": 7563,
+        "sell_events": 5,
         "week": "TOTAL",
         "label": "전체"
       }
@@ -45456,10 +45456,10 @@
         "expectancy": -0.743,
         "expectancy_amt": -7062,
         "profit_factor": 0.49,
-        "sum_pnl_amt": -1740847,
-        "sum_pnl_gross": -1639488,
-        "sum_fee_tax": 101359,
-        "sell_events": 634,
+        "sum_pnl_amt": -1752618,
+        "sum_pnl_gross": -1650600,
+        "sum_fee_tax": 102018,
+        "sell_events": 636,
         "key": "통합",
         "group": "bot",
         "unit": "혼합",
@@ -45918,10 +45918,10 @@
         "expectancy": -3.133,
         "expectancy_amt": -95612,
         "profit_factor": 0.0,
-        "sum_pnl_amt": -191223,
-        "sum_pnl_gross": -184319,
-        "sum_fee_tax": 6904,
-        "sell_events": 3,
+        "sum_pnl_amt": -202995,
+        "sum_pnl_gross": -195431,
+        "sum_fee_tax": 7564,
+        "sell_events": 5,
         "key": "업비트국면v6",
         "group": "bot",
         "unit": "일",
@@ -46018,10 +46018,10 @@
     ]
   },
   "drift": {
-    "count": 59,
+    "count": 58,
     "ghost": 48,
     "cutoff": "2026-08-17",
-    "checked_at": "2026-12-30 07:12",
+    "checked_at": "2026-12-30 17:39",
     "rows": [
       {
         "acct": "8042",
@@ -46144,7 +46144,7 @@
         "ghost": true
       }
     ],
-    "more": 44,
+    "more": 43,
     "fix_hint": "python 0order/make_position_baseline.py --apply"
   },
   "daily": {
@@ -46282,7 +46282,8 @@
       "2026-12-21",
       "2026-12-25",
       "2026-12-28",
-      "2026-12-29"
+      "2026-12-29",
+      "2026-12-30"
     ],
     "today": "2026-12-30",
     "realize_from": "2026-08-17",
@@ -58431,6 +58432,57 @@
             "unit": "일",
             "day": "2026-12-29",
             "label": "12/29(화)"
+          }
+        ]
+      },
+      "2026-12-30": {
+        "label": "12/30(수)",
+        "rows": [
+          {
+            "trades": 0,
+            "winrate": null,
+            "pl_ratio": null,
+            "avg_win": null,
+            "avg_loss": null,
+            "max_win": null,
+            "max_loss": null,
+            "hold_win": null,
+            "hold_loss": null,
+            "expectancy": null,
+            "expectancy_amt": null,
+            "profit_factor": null,
+            "sum_pnl_amt": -11772,
+            "sum_pnl_gross": -11113,
+            "sum_fee_tax": 659,
+            "sell_events": 2,
+            "key": "통합",
+            "group": "bot",
+            "unit": "혼합",
+            "day": "2026-12-30",
+            "label": "12/30(수)"
+          },
+          {
+            "trades": 0,
+            "winrate": null,
+            "pl_ratio": null,
+            "avg_win": null,
+            "avg_loss": null,
+            "max_win": null,
+            "max_loss": null,
+            "hold_win": null,
+            "hold_loss": null,
+            "expectancy": null,
+            "expectancy_amt": null,
+            "profit_factor": null,
+            "sum_pnl_amt": -11772,
+            "sum_pnl_gross": -11113,
+            "sum_fee_tax": 659,
+            "sell_events": 2,
+            "key": "업비트국면v6",
+            "group": "bot",
+            "unit": "일",
+            "day": "2026-12-30",
+            "label": "12/30(수)"
           }
         ]
       }
