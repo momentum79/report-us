@@ -224,7 +224,7 @@ def build_content():
     # 6+7) 해선 주문용 Top4 | 미ETF 주문 목록 (나란히)
     parts.append(
         '<div class="section"><div class="cols-tight">'
-        f'<div><h2>🎯 해선 주문용 Top4</h2>{fut}</div>'
+        f'<div class="fut-top4"><h2>🎯 해선 주문용 Top4</h2>{fut}</div>'
         f'<div><h2>🎯 미ETF 주문 목록</h2>{us_etf}</div>'
         '</div></div>'
     )
@@ -286,6 +286,12 @@ td[data-code] + td:hover { background:#e8f4f8 !important; }
   .pc-only { display:none !important; }
   #orderCountryTable { min-width:min(340px, calc(100vw - 24px)); }
 }
+
+/* 해선 Top4 신호 글자색 (🆕GRN / 🆕LIME / 🆕RED) */
+.fut-top4 .trend-badge { font-weight:bold; }
+.fut-top4 .trend-green { color:#15803d; }
+.fut-top4 .trend-lime { color:#32cd32; }
+.fut-top4 .trend-red { color:#e74c3c; }
 
 /* ── 국가별 랭킹 col-* ── */
 .col-score { text-align:right; font-weight:bold; font-family:monospace; font-size:13px; color:#2c3e50; }

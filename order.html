@@ -53,6 +53,12 @@ td[data-code] + td:hover { background:#e8f4f8 !important; }
   #orderCountryTable { min-width:min(340px, calc(100vw - 24px)); }
 }
 
+/* 해선 Top4 신호 글자색 (🆕GRN / 🆕LIME / 🆕RED) */
+.fut-top4 .trend-badge { font-weight:bold; }
+.fut-top4 .trend-green { color:#15803d; }
+.fut-top4 .trend-lime { color:#32cd32; }
+.fut-top4 .trend-red { color:#e74c3c; }
+
 /* ── 국가별 랭킹 col-* ── */
 .col-score { text-align:right; font-weight:bold; font-family:monospace; font-size:13px; color:#2c3e50; }
 .col-ticker { font-weight:bold; color:#2980b9; text-align:left; }
@@ -232,7 +238,7 @@ td[data-code] + td:hover { background:#e8f4f8 !important; }
 <a href="danta_chart.html" class="nav-item">단타</a>
 </div></div>
 
-<div class="update-bar">📡 업데이트: 2026-12-31 07:17:42　(주문용 조각 통합)</div>
+<div class="update-bar">📡 업데이트: 2026-12-31 17:25:45　(주문용 조각 통합)</div>
 
 <div class="section"><table style="border-collapse:separate;border-spacing:3px;margin-bottom:6px;width:auto;"><tr><td class="index-trigger" data-index-code="KOSPI" data-index-scope="kr" title="코: -" style="background:#95a5a6;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">코</td><td class="index-trigger" data-index-code="KOSDAQ" data-index-scope="kr" title="닥: GREEN" style="background:#27ae60;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">닥</td><td class="index-trigger" data-index-code="SPI@SPX" data-index-scope="world" title="미: GREEN" style="background:#27ae60;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">미</td><td class="index-trigger" data-index-code="NAS@IXIC" data-index-scope="world" title="나: GREEN" style="background:#27ae60;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">나</td><td class="index-trigger" data-index-code="NII@NI225" data-index-scope="world" title="일: GREEN" style="background:#27ae60;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">일</td><td class="index-trigger" data-index-code="STX@SX5E" data-index-scope="world" title="유: GREEN" style="background:#27ae60;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">유</td><td class="index-trigger" data-index-code="INI@BSE30" data-index-scope="world" title="인: RED" style="background:#e74c3c;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">인</td><td class="index-trigger" data-index-code="SHS@000001" data-index-scope="world" title="상: GREEN" style="background:#27ae60;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">상</td><td class="index-trigger" data-index-code="HSI@HSCE" data-index-scope="world" title="홍: GREEN" style="background:#27ae60;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">홍</td><td class="index-trigger" data-index-code="BRI@BVSP" data-index-scope="world" title="브: GREEN" style="background:#27ae60;color:white;font-weight:bold;padding:3px 8px;text-align:center;border-radius:4px;font-size:0.95em;white-space:nowrap;cursor:pointer;">브</td></tr></table></div>
 <div class="ord-shell"><main class="ord-main"><div class="section"><div class="cols-tight"><div><h2>🧾 주문용 최종 보유 목록 (48.0%) <span style="font-size:0.7em; color:#000; font-weight:normal;">- 총자산 7,532만원 − 직접관리/전략외 2,099만원 = 기준 5,433만원 → 목표 2,607만원</span></h2>
@@ -313,7 +319,7 @@ td[data-code] + td:hover { background:#e8f4f8 !important; }
 </div>
   </div>
 </div></div></div></div>
-<div class="section"><div class="cols-tight"><div><h2>🎯 해선 주문용 Top4</h2><table class="styled-table">
+<div class="section"><div class="cols-tight"><div class="fut-top4"><h2>🎯 해선 주문용 Top4</h2><table class="styled-table">
 <thead><tr><th>Ticker</th><th>위치</th><th>Sco</th><th>3M(%)</th><th>Score</th><th>신호</th></tr></thead>
 <tbody>
 <tr><td class="ticker-col chart-trigger" data-ticker="LE" data-v4-code="LE" data-v4-market="US" data-name="LE" style="background-color:#8DCF8C; color:black; font-weight:bold; cursor:pointer;">LE</td><td><span class="pos-badge pos-1">1</span></td><td>6.5</td><td class="sig-up">4.98</td><td>100.00</td><td><span class="trend-badge trend-green">🆕GRN</span></td></tr>

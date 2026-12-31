@@ -19,6 +19,7 @@ from board_nav import nav_items   # 상단 메뉴 단일 원천 (2026-12-25)
 BASE       = Path(__file__).resolve().parent
 STATS_FILE = BASE / "kr_signal_stats_total.json"
 TRACK_FILE = BASE / "top3_etf_track_total.json"
+WORLD_TRACK_FILE = BASE / "world_sco_track.json"    # 날짜별 spy_sco (usa_jasantop4_world.py 기록)
 PNG_FILE   = BASE / "market_regime_total.png"
 PNG_HIST   = BASE / "market_regime_history_total.png"
 OUT_HTML   = BASE / "main_hub.html"
@@ -604,6 +605,36 @@ def build_auto_trade_recent_html():
     )
 
 
+def load_sco_by_date(path, key):
+    """이미 기록된 날짜별 지수 sco {미국 거래일: 값}. 새로 계산하지 않는다. 기록이 없는 날은 빠진다. 2026-12-31
+    SPY = world_sco_track.json 의 spy_sco, 나스닥(QQQ) = top3_etf_track_total.json 의 nasdaq_sco (둘 다 키 = 미국 거래일)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        out = {str(d)[:10]: safe_float(r.get(key)) for d, r in data.items()}
+    except Exception as e:  # noqa: BLE001
+        print(f"[지수 sco] {path.name} 읽기 실패 → 생략: {e!r}")
+        return {}
+    return {d: v for d, v in out.items() if v is not None}
+
+
+def _sco_td(v):
+    """sco 칸. 음수 = 빨강, 기록 없는 날 = '-'."""
+    if v is None:
+        return '<td class="n sco">-</td>'
+    return f'<td class="n sco{" neg" if v < 0 else ""}">{v:.2f}</td>'
+
+
+def _qqq_sco_html():
+    """AI Core Regime 카드 맨 왼쪽: 최근 기록 7일 날짜 / 나스닥(QQQ) sco."""
+    sco = load_sco_by_date(TRACK_FILE, "nasdaq_sco")
+    rows = "".join(f'<tr class="{"cur" if i == 0 else ""}"><td>{d[5:].replace("-", "/")}</td>{_sco_td(sco[d])}</tr>'
+                   for i, d in enumerate(sorted(sco)[-VTS_RECENT_DAYS:][::-1]))
+    if not rows:
+        return ""
+    return ('<div class="ai-core-qqq" title="나스닥(QQQ) sco · 통합ETF 기록값"><table class="day-tbl">'
+            f'<tr><th>날짜</th><th class="n">QQQ sco</th></tr>{rows}</table></div>')
+
+
 def build_ai_core_html():
     """AI 관찰판(total_etf_combined_AI.html)의 AI Core Regime 카드
     (좌: Regime + 우: 🏆 Top AI Baskets)를 통째로 추출."""
@@ -620,7 +651,9 @@ def build_ai_core_html():
     j = h.find('<div class="basket-flow-card">', i)
     seg = h[i:j] if j > 0 else h[i:]
     k = seg.rfind('</div>')
-    return _ai_core_move_extra((seg[:k + 6] if k >= 0 else seg).rstrip())
+    card = _ai_core_move_extra((seg[:k + 6] if k >= 0 else seg).rstrip())
+    head = '<div class="ai-core-card">'
+    return card.replace(head, head + "\n  " + _qqq_sco_html(), 1)
 
 
 def _ai_core_move_extra(card):
@@ -1076,17 +1109,19 @@ def _mon_chart_meta(vmon):
 
 
 def _vts_band_panel_html(recent):
-    """VTS 점수 해석표(현재 구간 테두리) + 최근 7거래일 VTS. recent = [[날짜, VTS], ...] 최신순."""
+    """VTS 점수 해석표(현재 구간 테두리) + 최근 7거래일 VTS·SPY sco. recent = [[날짜, VTS], ...] 최신순."""
     if not recent:
         body = '<div class="vxt-empty">VTS 데이터 없음</div>'
     else:
         now = _vts_band(recent[0][1])
         bands = "".join(f'<tr class="{"cur" if b is now else ""}" style="background:{b[3]}"><td class="n">{b[1]}</td>'
                         f'<td>{b[2]}{" ◀" if b is now else ""}</td></tr>' for b in reversed(VTS_BANDS))
-        days = "".join(f'<tr class="{"cur" if i == 0 else ""}" style="background:{_vts_band(v)[3]}">'
-                       f'<td>{d[5:].replace("-", "/")}</td><td class="n">{v:.1f}</td></tr>' for i, (d, v) in enumerate(recent))
+        spy = load_sco_by_date(WORLD_TRACK_FILE, "spy_sco")
+        # 배경색 = VTS 구간 색이라 날짜·VTS 칸에만 칠한다 (SPY sco 는 색 없음)
+        days = "".join(f'<tr class="{"cur" if i == 0 else ""}"><td style="background:{_vts_band(v)[3]}">{d[5:].replace("-", "/")}</td>'
+                       f'<td class="n" style="background:{_vts_band(v)[3]}">{v:.1f}</td>{_sco_td(spy.get(d))}</tr>' for i, (d, v) in enumerate(recent))
         body = (f'<table class="vts-bands">{bands}</table>'
-                f'<table class="vts-days"><tr><th>날짜</th><th class="n">VTS</th></tr>{days}</table>')
+                f'<table class="vts-days day-tbl"><tr><th>날짜</th><th class="n">VTS</th><th class="n" title="S&amp;P500(SPY) sco · 국가별 기록값">SPY</th></tr>{days}</table>')
     meta = f'{recent[0][0][5:].replace("-", "/")} 기준 · 높을수록 위험' if recent else "&nbsp;"
     return f"""<div class="vts-panel">
       <div class="meta" style="margin-bottom: 5px;">{meta}</div>
@@ -1552,11 +1587,16 @@ body {{
 .vts-box {{ display: flex; gap: 10px; padding: 8px 10px; }}
 .vts-box table {{ border-collapse: collapse; height: 100%; }}
 .vts-bands {{ flex: 0 0 auto; font-size: 13px; }}
-.vts-days {{ flex: 0 0 130px; font-size: 12px; font-variant-numeric: tabular-nums; }}
-.vts-box td {{ border-bottom: 2px solid #fff; padding: 2px 8px; white-space: nowrap; color: #191919; }}
-.vts-box th {{ font-size: 11px; color: #7f8c8d; text-align: left; padding: 0 8px 2px; }}
-.vts-box .n {{ text-align: right; }}
-.vts-box tr.cur td {{ font-weight: 700; }}
+.vts-days {{ flex: 0 0 auto; }}
+.day-tbl {{ border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }}   /* 날짜별 값 표 (VTS·SPY / QQQ sco 공용) */
+.vts-box td, .day-tbl td {{ border-bottom: 2px solid #fff; padding: 2px 8px; white-space: nowrap; color: #191919; }}
+.vts-box th, .day-tbl th {{ font-size: 11px; color: #7f8c8d; text-align: left; padding: 0 8px 2px; white-space: nowrap; }}
+.vts-box .n, .day-tbl .n {{ text-align: right; }}
+.vts-box tr.cur td, .day-tbl tr.cur td {{ font-weight: 700; }}
+.day-tbl td.sco.neg {{ color: #c0392b; }}
+.ai-core-qqq {{ flex: 0 0 auto; margin: 0 -8px 0 -8px; }}   /* AI 카드 맨 왼쪽, 여백 최소 */
+.ai-core-qqq .day-tbl td {{ padding: 1px 5px; border-bottom-width: 1px; }}
+.ai-core-qqq .day-tbl th {{ padding: 0 5px 1px; }}
 .vts-bands tr.cur {{ outline: 2px solid #191919; outline-offset: -2px; }}
 .mon-canvas {{ position: relative; min-height: 215px; }}
 .mon-canvas canvas {{ position: absolute; inset: 0; }}
@@ -1597,6 +1637,13 @@ body {{
 .row-1 .ai-core-extra > div {{ margin: 0; white-space: nowrap; flex: 0 0 auto; }}
 .row-1 .ai-core-extra > .ai-core-dup-contrib {{ flex: 0 1 auto; min-width: 0; }}
 @media (max-width: 767px) {{ .row-1 .ai-core-extra {{ flex-wrap: wrap; }} }}
+/* TODAY'S REGIME 은 PC 에서 촘촘히: 줄인 폭을 AI 카드의 QQQ sco 칸에 준다. 코멘트는 카드 폭을 늘리지 않고 줄바꿈. 2026-12-31 */
+@media (min-width: 901px) {{
+  .top-summary-row .regime-summary-card {{ padding: 12px 10px; }}
+  .top-summary-row .regime-card-grid {{ gap: 5px; }}
+  .top-summary-row .regime-metric-card {{ padding: 8px 7px; white-space: nowrap; }}
+  .top-summary-row .regime-comment {{ width: 0; min-width: 100%; padding: 5px 8px; line-height: 1.4; }}
+}}
 .row-1 .ai-core-help {{ width: 0; min-width: 100%; }}   /* 설명 문구가 카드 폭을 늘리지 않게 줄바꿈 */
 /* 넓은 화면(집 2560px): 날마다 글자 길이가 달라져도 한 줄 유지. 넘치면 레짐 카드 코멘트가 줄바꿈되며 줄어든다 */
 @media (min-width: 2200px) {{
@@ -2320,7 +2367,7 @@ if (typeof Chart !== 'undefined' && typeof ChartDataLabels !== 'undefined') {{
     }}
     draw('monContango', [['M1M2', 'M1→M2 콘탱고', '#257de0', 1.8], ['VX30VIX', 'VX30:VIX 롤수익', '#f47230', 1.8], ['M4M7', 'M4→M7', '#00b894', 1.5]], 1, [0], 10);
     draw('monVix', [['VIX', 'VIX', '#4a4a4a', 1.8], ['VIX3M', 'VIX3M', '#257de0', 1.5]], 1, [20, 30]);
-    draw('monQqq', [['QQQ_Close', 'QQQ', '#4a4a4a', 1.8], ['QQQ_MA20', 'MA20', '#257de0', 1.5], ['QQQ_MA60', 'MA60', '#f47230', 1.5], ['QQQ_MA200', 'MA200', '#a77d00', 1.5]], 0, []);
+    draw('monQqq', [['QQQ_Close', 'QQQ', '#4a4a4a', 1.8], ['QQQ_MA20', 'MA20', '#f47230', 1.5], ['QQQ_MA60', 'MA60', '#2D9D5F', 1.5], ['QQQ_MA200', 'MA200', '#a77d00', 1.5]], 0, []);
 }})();
 
 // ── TODAY'S TOP3 LEADERSHIP 도넛 2개 ──
